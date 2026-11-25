@@ -429,6 +429,18 @@ export function isPenelusuranTerisi(penelusuran) {
   return !!status && status !== 'tidak_diketahui'
 }
 
+/** Ubah teks bebas jadi bagian nama file yang aman (huruf/angka/strip). */
+export function safeFilePart(value, max = 40) {
+  const cleaned = String(value || '')
+    .normalize('NFKD')
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+  return cleaned.slice(0, max) || ''
+}
+
 export function downloadBlobFile(blob, filename) {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')

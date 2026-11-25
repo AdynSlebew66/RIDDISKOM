@@ -295,7 +295,8 @@ import {
   maskNik,
   programTahun,
   errorMessage,
-  downloadBlobFile
+  downloadBlobFile,
+  safeFilePart
 } from '../blkAdminApi'
 
 const emptyForm = () => ({
@@ -582,7 +583,16 @@ export default {
           q: this.filters.q.trim(),
           nik_valid: this.filters.nik_valid
         })
-        downloadBlobFile(result.blob, result.filename || `Data_Peserta_BLK_${new Date().toISOString().slice(0, 10)}.xlsx`)
+        // Nama file dari server tidak menyertakan filter program, jadi susun
+        // sendiri bila export dipersempit ke satu program.
+        let filename = result.filename
+        if (this.filters.program_id) {
+          const program = this.programs.find((row) => String(row.id) === String(this.filters.program_id))
+          const namePart = safeFilePart(program && program.nama_program) || `Program_${this.filters.program_id}`
+          const yearPart = this.filters.tahun ? `_${this.filters.tahun}` : ''
+          filename = `Peserta_${namePart}${yearPart}.xlsx`
+        }
+        downloadBlobFile(result.blob, filename || `Data_Peserta_BLK_${new Date().toISOString().slice(0, 10)}.xlsx`)
         this.flash('File peserta (PII) berhasil diunduh. Simpan dan bagikan dengan hati-hati.')
       } catch (err) {
         if (err && err.status === 401) {

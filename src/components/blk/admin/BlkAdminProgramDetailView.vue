@@ -512,7 +512,8 @@ import {
   isPenelusuranTerisi,
   programStatusLabel,
   errorMessage,
-  downloadBlobFile
+  downloadBlobFile,
+  safeFilePart
 } from '../blkAdminApi'
 
 const emptyModal = () => ({
@@ -760,7 +761,12 @@ export default {
       this.errorMessage = ''
       try {
         const result = await exportPeserta({ program_id: this.programId })
-        downloadBlobFile(result.blob, result.filename || `Peserta_Program_${this.programId}.xlsx`)
+        const namePart = safeFilePart(this.program && this.program.nama_program)
+        const yearPart = (this.program && this.program.tahun) || ''
+        const filename = namePart
+          ? `Peserta_Program_${namePart}${yearPart ? `_${yearPart}` : ''}.xlsx`
+          : `Peserta_Program_${this.programId}.xlsx`
+        downloadBlobFile(result.blob, filename)
         this.flash('File peserta program (PII) berhasil diunduh.')
       } catch (err) {
         if (err && err.status === 401) {

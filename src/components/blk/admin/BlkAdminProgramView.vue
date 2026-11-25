@@ -262,7 +262,8 @@ import {
   programTahun,
   programKejuruanName,
   errorMessage,
-  downloadBlobFile
+  downloadBlobFile,
+  safeFilePart
 } from '../blkAdminApi'
 
 const emptyModal = () => ({
@@ -442,7 +443,15 @@ export default {
       if (this.filters.q.trim()) query.q = this.filters.q.trim()
       try {
         const result = await exportProgramRekap(query)
-        downloadBlobFile(result.blob, result.filename || `Rekap_Program_BLK_${new Date().toISOString().slice(0, 10)}.xlsx`)
+        const parts = ['Rekap_Program_BLK']
+        if (this.filters.tahun) parts.push(this.filters.tahun)
+        if (this.filters.kejuruan_id) {
+          const kj = this.kejuruanList.find((row) => String(row.id) === String(this.filters.kejuruan_id))
+          parts.push(safeFilePart(kj && kj.nama) || `Kejuruan_${this.filters.kejuruan_id}`)
+        }
+        parts.push(new Date().toISOString().slice(0, 10))
+        const filename = Object.keys(query).length ? `${parts.join('_')}.xlsx` : (result.filename || `${parts.join('_')}.xlsx`)
+        downloadBlobFile(result.blob, filename)
         this.flash('File Excel rekap program berhasil diunduh.')
       } catch (err) {
         if (err && err.status === 401) {
