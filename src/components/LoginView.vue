@@ -131,16 +131,21 @@ export default {
 
         // Akun Sekretariat langsung ke dashboard Pegawai,
         // akun PHIJS ke dashboard PHIJS,
+        // akun BLK ke dashboard BLK,
         // akun P3TK ke dashboard Pencaker,
         // akun lain tetap ke Dashboard Admin UMKM.
         const isPhijs = ['phijs', 'hubungan industrial', 'jaminan sosial']
           .some((key) => userRole.includes(key) || userEmail.includes(key))
-        const isP3tk = ['p3tk', 'pencaker', 'naker', 'tenaga kerja', 'tenagakerja', 'blk', 'pelatihan', 'penempatan', 'migran']
+        const isBlk = ['blk', 'balai latihan kerja', 'blk uptd']
+          .some((key) => userRole.includes(key) || userEmail.includes(key))
+        const isP3tk = ['p3tk', 'pencaker', 'naker', 'tenaga kerja', 'tenagakerja', 'pelatihan', 'penempatan', 'migran']
           .some((key) => userRole.includes(key) || userEmail.includes(key))
         if (userRole.includes('sekretariat') || userEmail.includes('sekretariat')) {
           this.$router.push('/admin/pegawai')
         } else if (isPhijs) {
           this.$router.push('/admin/phijs')
+        } else if (isBlk) {
+          this.$router.push('/admin/blk')
         } else if (isP3tk) {
           this.$router.push('/admin/p3tk')
         } else if (userRole.includes('umkm') || userEmail.includes('umkm') || userRole === '' || userRole.includes('admin')) {

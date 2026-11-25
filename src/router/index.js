@@ -30,6 +30,19 @@ import PhijsAdminView from '../components/PhijsAdminView.vue'
 import PhijsDashboardView from '../components/PhijsDashboardView.vue'
 import PengaduanPublicView from '../components/PengaduanPublicView.vue'
 import PengaduanAdminView from '../components/PengaduanAdminView.vue'
+import BlkHomeView from '../components/blk/BlkHomeView.vue'
+import BlkProgramView from '../components/blk/BlkProgramView.vue'
+import BlkProgramDetailView from '../components/blk/BlkProgramDetailView.vue'
+import BlkStatistikView from '../components/blk/BlkStatistikView.vue'
+import BlkAlumniView from '../components/blk/BlkAlumniView.vue'
+import BlkAdminDashboard from '../components/blk/admin/BlkAdminDashboard.vue'
+import BlkAdminTahunView from '../components/blk/admin/BlkAdminTahunView.vue'
+import BlkAdminProgramView from '../components/blk/admin/BlkAdminProgramView.vue'
+import BlkAdminProgramDetailView from '../components/blk/admin/BlkAdminProgramDetailView.vue'
+import BlkAdminPesertaView from '../components/blk/admin/BlkAdminPesertaView.vue'
+import BlkAdminPenelusuranView from '../components/blk/admin/BlkAdminPenelusuranView.vue'
+import BlkAdminImportView from '../components/blk/admin/BlkAdminImportView.vue'
+import BlkAdminKejuruanView from '../components/blk/admin/BlkAdminKejuruanView.vue'
 
 const routes = [
   {
@@ -69,9 +82,33 @@ const routes = [
   },
   {
     path: '/p3tk',
-    alias: '/blk',
     name: 'P3tkPublic',
     component: P3tkPublicView
+  },
+  {
+    path: '/blk',
+    name: 'BlkPublicHome',
+    component: BlkHomeView
+  },
+  {
+    path: '/blk/program',
+    name: 'BlkPublicProgram',
+    component: BlkProgramView
+  },
+  {
+    path: '/blk/program/:id',
+    name: 'BlkProgramDetail',
+    component: BlkProgramDetailView
+  },
+  {
+    path: '/blk/statistik',
+    name: 'BlkPublicStatistik',
+    component: BlkStatistikView
+  },
+  {
+    path: '/blk/alumni',
+    name: 'BlkPublicAlumni',
+    component: BlkAlumniView
   },
   {
     path: '/phijs',
@@ -189,6 +226,46 @@ const routes = [
     path: '/admin/p3tk',
     name: 'AdminP3tkDashboard',
     component: P3tkDashboardView
+  },
+  {
+    path: '/admin/blk',
+    name: 'AdminBlkDashboard',
+    component: BlkAdminDashboard
+  },
+  {
+    path: '/admin/blk/tahun',
+    name: 'AdminBlkTahun',
+    component: BlkAdminTahunView
+  },
+  {
+    path: '/admin/blk/program',
+    name: 'AdminBlkProgram',
+    component: BlkAdminProgramView
+  },
+  {
+    path: '/admin/blk/program/:id',
+    name: 'AdminBlkProgramDetail',
+    component: BlkAdminProgramDetailView
+  },
+  {
+    path: '/admin/blk/peserta',
+    name: 'AdminBlkPeserta',
+    component: BlkAdminPesertaView
+  },
+  {
+    path: '/admin/blk/penelusuran',
+    name: 'AdminBlkPenelusuran',
+    component: BlkAdminPenelusuranView
+  },
+  {
+    path: '/admin/blk/import',
+    name: 'AdminBlkImport',
+    component: BlkAdminImportView
+  },
+  {
+    path: '/admin/blk/kejuruan',
+    name: 'AdminBlkKejuruan',
+    component: BlkAdminKejuruanView
   },
   // Alias lama / halaman setelah login — arahkan ke dashboard admin UMKM
   // Sebelumnya '/dashboard' tidak terdaftar sehingga halaman blank putih.
