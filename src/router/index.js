@@ -1,15 +1,15 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import PublicDashboard from '../components/Dashboard.vue'
 import LoginView from '../components/LoginView.vue'
-import UmkmView from '../components/UmkmView.vue'
-import UmkmPublicView from '../components/UmkmPublicView.vue'
-import DataUmkmView from '../components/DataUmkmView.vue'
-import RasioUmkmView from '../components/RasioUmkmView.vue'
-import KegiatanView from '../components/KegiatanView.vue'
-import LayananUmkmView from '../components/LayananUmkmView.vue'
-import GaleriView from '../components/GaleriView.vue' // 1. Import komponen Galeri
-import JadwalView from '../components/JadwalView.vue'
-import JadwalAdminView from '../components/JadwalAdminView.vue'
+import UmkmHomeView from '../components/umkm/UmkmHomeView.vue'
+import UmkmLayananView from '../components/umkm/UmkmLayananView.vue'
+import UmkmJadwalView from '../components/umkm/UmkmJadwalView.vue'
+import UmkmGaleriView from '../components/umkm/UmkmGaleriView.vue'
+import UmkmAdminDashboard from '../components/umkm/admin/UmkmAdminDashboard.vue'
+import UmkmAdminDataView from '../components/umkm/admin/UmkmAdminDataView.vue'
+import UmkmAdminRasioView from '../components/umkm/admin/UmkmAdminRasioView.vue'
+import UmkmAdminJadwalView from '../components/umkm/admin/UmkmAdminJadwalView.vue'
+import UmkmAdminKegiatanView from '../components/umkm/admin/UmkmAdminKegiatanView.vue'
 import PegawaiAdminView from '../components/PegawaiAdminView.vue'
 import StrukturOrganisasiView from '../components/profil/StrukturOrganisasiView.vue'
 import VisiMisiView from '../components/profil/VisiMisiView.vue'
@@ -70,22 +70,22 @@ const routes = [
   {
     path: '/umkm',
     name: 'UmkmPublic',
-    component: UmkmPublicView
+    component: UmkmHomeView
   },
   {
     path: '/layanan',
     name: 'LayananUmkm',
-    component: LayananUmkmView
+    component: UmkmLayananView
   },
   {
     path: '/galeri',
     name: 'Galeri',
-    component: GaleriView // 2. Route menu Galeri
+    component: UmkmGaleriView
   },
   {
     path: '/jadwal',
     name: 'Jadwal',
-    component: JadwalView
+    component: UmkmJadwalView
   },
   {
     path: '/sekretariat',
@@ -197,27 +197,27 @@ const routes = [
     path: '/admin/umkm',
     alias: '/umkm-dashboard',
     name: 'UmkmDashboard',
-    component: UmkmView
+    component: UmkmAdminDashboard
   },
   {
     path: '/admin/data',
     name: 'AdminData',
-    component: DataUmkmView
+    component: UmkmAdminDataView
   },
   {
     path: '/admin/rasio',
     name: 'AdminRasio',
-    component: RasioUmkmView
+    component: UmkmAdminRasioView
   },
   {
     path: '/admin/kegiatan',
     name: 'AdminKegiatan',
-    component: KegiatanView
+    component: UmkmAdminKegiatanView
   },
   {
     path: '/admin/jadwal',
     name: 'AdminJadwal',
-    component: JadwalAdminView
+    component: UmkmAdminJadwalView
   },
   {
     path: '/admin/pegawai',

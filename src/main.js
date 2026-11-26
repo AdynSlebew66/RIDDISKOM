@@ -5,6 +5,8 @@ import './assets/portal.css'
 import './components/blk/blk.css'
 import './components/blk/blkAdmin.css'
 import './components/koperasi/koperasi.css'
+import './components/umkm/umkm.css'
+import './components/umkm/admin/umkmAdmin.css'
 
 const app = createApp(App)
 

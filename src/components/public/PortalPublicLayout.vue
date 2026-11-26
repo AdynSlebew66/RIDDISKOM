@@ -89,7 +89,7 @@ export default {
       menuOpen: false,
       menu: [
         { to: '/', label: 'Beranda', key: 'beranda' },
-        { to: '/koperasi/ringkasan', label: 'Data', key: 'data' },
+        { to: '/umkm', label: 'Data', key: 'data' },
         { to: '/layanan', label: 'Layanan', key: 'layanan' },
         { to: '/jadwal', label: 'Jadwal', key: 'jadwal' },
         { to: '/galeri', label: 'Galeri', key: 'galeri' }
@@ -101,6 +101,7 @@ export default {
       if (this.active) return this.active
       const path = this.$route.path
       if (path.startsWith('/koperasi')) return 'data'
+      if (path.startsWith('/umkm')) return 'data'
       if (path.startsWith('/layanan')) return 'layanan'
       if (path.startsWith('/jadwal')) return 'jadwal'
       if (path.startsWith('/galeri')) return 'galeri'
