@@ -1,84 +1,64 @@
 <template>
-  <div class="login-viewport">
-    <!-- Main Background Area -->
-    <div class="hero-wrapper">
-      <div class="overlay">
-        
-        <!-- Header / Navbar -->
-        <header class="navbar">
-          <div class="brand" @click="$router.push('/')">
-            <img src="../assets/logo.png" alt="Logo DISKOPUMKER" class="logo" />
-          </div>
-          
-          <!-- Tombol Kembali ke Beranda -->
-          <button class="back-btn" @click="$router.push('/')">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            Beranda
-          </button>
-        </header>
+  <div class="lg-page">
+    <button class="lg-back" type="button" @click="$router.push('/')">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12" />
+        <polyline points="12 19 5 12 12 5" />
+      </svg>
+      Kembali ke beranda
+    </button>
 
-        <!-- Main Content: Card Login -->
-        <main class="login-container">
-          <div class="login-card animate-card-pop">
-            
-            <!-- Header Card (Logo & Judul) -->
-            <div class="card-header">
-              <img src="../assets/logo2.png" alt="Logo DISKOPUMKER" class="card-logo" />
-              <h1 class="portal-title">PORTAL LAYANAN TERPADU</h1>
-            </div>
-
-            <!-- Box Form Login -->
-            <div class="form-box">
-              <h2 class="form-title">Masuk ke Akun Anda</h2>
-              
-              <!-- Alert Error Pesan -->
-              <div v-if="errorMessage" class="error-alert">
-                {{ errorMessage }}
-              </div>
-
-              <form @submit.prevent="handleLogin">
-                <!-- Input Email -->
-                <div class="form-group">
-                  <label for="email">Email</label>
-                  <input 
-                    type="email" 
-                    id="email" 
-                    v-model="email" 
-                    placeholder="Salam@gmail.com..." 
-                    :disabled="loading"
-                    required 
-                  />
-                </div>
-
-                <!-- Input Password -->
-                <div class="form-group">
-                  <label for="password">Password</label>
-                  <input 
-                    type="password" 
-                    id="password" 
-                    v-model="password" 
-                    placeholder="Pasword...." 
-                    :disabled="loading"
-                    required 
-                  />
-                </div>
-
-                <!-- Tombol Masuk -->
-                <button type="submit" class="btn-submit" :disabled="loading">
-                  <span v-if="loading">Memproses...</span>
-                  <span v-else>Masuk</span>
-                </button>
-              </form>
-            </div>
-
-          </div>
-        </main>
-
+    <main class="lg-card">
+      <div class="lg-brand">
+        <span class="lg-mark">D</span>
+        <span class="lg-brand-text">Admin Diskopumker</span>
       </div>
-    </div>
+
+      <h1 class="lg-title">Masuk ke portal</h1>
+      <p class="lg-sub">Gunakan email dan password yang diberikan pengelola.</p>
+
+      <div v-if="errorMessage" class="lg-alert" role="alert" aria-live="polite">
+        {{ errorMessage }}
+      </div>
+
+      <form class="lg-form" @submit.prevent="handleLogin">
+        <div class="lg-field">
+          <label class="lg-label" for="email">Email</label>
+          <input
+            id="email"
+            v-model="email"
+            class="lg-input"
+            type="email"
+            name="email"
+            autocomplete="username"
+            placeholder="nama@banjarmasinkota.go.id"
+            :disabled="loading"
+            required
+          />
+        </div>
+
+        <div class="lg-field">
+          <label class="lg-label" for="password">Password</label>
+          <input
+            id="password"
+            v-model="password"
+            class="lg-input"
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            placeholder="Masukkan password"
+            :disabled="loading"
+            required
+          />
+        </div>
+
+        <p class="lg-hint">Lupa password tidak tersedia — hubungi pengelola akun.</p>
+
+        <button class="lg-submit" type="submit" :disabled="loading">
+          {{ loading ? 'Memproses...' : 'Masuk' }}
+        </button>
+      </form>
+    </main>
   </div>
 </template>
 
@@ -172,320 +152,213 @@ export default {
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-
-/* Viewport Full Screen */
-.login-viewport {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+/* Halaman login: latar navy penuh, satu kartu terpusat.
+   Netral memakai token portal agar seragam dengan halaman lain. */
+.lg-page {
+  min-height: 100vh;
   min-height: 100dvh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  background-color: #1a1a1a;
   display: flex;
   flex-direction: column;
-  font-family: 'Poppins', sans-serif;
-  box-sizing: border-box;
-}
-
-/* Area Gambar Latar */
-.hero-wrapper {
-  flex: 1;
-  background-image: url('../assets/background.jpg');
-  background-size: cover;
-  background-position: center;
-  position: relative;
-}
-
-/* Overlay Hitam Transparan */
-.overlay {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.65);
-  display: flex;
-  flex-direction: column;
-}
-
-/* Navbar */
-.navbar {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 30px 50px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.logo {
-  height: 60px;
-  width: auto;
-  cursor: pointer;
-}
-
-/* Tombol Kembali ke Beranda */
-.back-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
-  border: 2px solid #ffffff;
-  color: #ffffff;
-  padding: 8px 18px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  font-family: 'Poppins', sans-serif;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.back-btn:hover {
-  background-color: #ffffff;
-  color: #1a1a1a;
-}
-
-/* Container Tengah */
-.login-container {
-  flex: 1;
-  display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 20px 16px 40px 16px;
+  gap: 16px;
+  padding: 40px 24px;
   box-sizing: border-box;
-  width: 100%;
+  background:
+    radial-gradient(900px 520px at 50% -10%, #1e3a5f 0%, rgba(30, 58, 95, 0) 62%),
+    linear-gradient(165deg, #16243d 0%, #13233d 52%, #0f1c31 100%);
+  font-family: var(--ds-sans);
+  color: var(--ds-text);
 }
 
-/* Card Utama Login */
-.login-card {
-  background-color: rgba(245, 245, 242, 0.92);
-  backdrop-filter: blur(8px);
-  width: 90%;
-  max-width: 480px;
-  padding: 35px 30px;
-  border-radius: 12px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
+.lg-back {
+  display: inline-flex;
   align-items: center;
-  box-sizing: border-box;
-}
-
-/* Header Card */
-.card-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 25px;
-  text-align: center;
-}
-
-.card-logo {
-  height: 90px;
-  width: auto;
-  margin-bottom: 12px;
-}
-
-.portal-title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: #222222;
-  letter-spacing: 0.5px;
-  margin: 0;
-}
-
-/* Box Form White Container */
-.form-box {
-  background-color: #f7f7f5;
-  width: 100%;
-  padding: 24px 22px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  box-sizing: border-box;
-}
-
-.form-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #1a1a1a;
-  text-align: center;
-  margin-top: 0;
-  margin-bottom: 18px;
-}
-
-/* Alert Error */
-.error-alert {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
-  padding: 10px 12px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  margin-bottom: 14px;
-  text-align: center;
-  font-weight: 500;
-}
-
-/* Styling Input */
-.form-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 14px;
-}
-
-.form-group label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #2b2b2b;
-  margin-bottom: 6px;
-}
-
-.form-group input {
-  padding: 10px 14px;
-  border: 1px solid #cccccc;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  background-color: #ededed;
-  outline: none;
-  font-family: 'Poppins', sans-serif;
-  transition: all 0.2s ease;
-}
-
-.form-group input:focus {
-  border-color: #333333;
-  background-color: #ffffff;
-}
-
-.form-group input:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.form-group input::placeholder {
-  color: #888888;
-}
-
-/* Tombol Masuk */
-.btn-submit {
-  width: 100%;
-  padding: 11px;
-  background-color: #24272c;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  font-family: 'Poppins', sans-serif;
+  gap: 7px;
+  width: min(100%, 460px);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
   cursor: pointer;
-  margin-top: 8px;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition: color 0.15s ease;
 }
 
-.btn-submit:hover:not(:disabled) {
-  background-color: #111316;
+.lg-back:hover {
+  color: #fff;
 }
 
-.btn-submit:disabled {
-  opacity: 0.7;
+.lg-card {
+  width: min(100%, 460px);
+  background: var(--ds-surface);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+  padding: 34px 36px 30px;
+  box-sizing: border-box;
+}
+
+.lg-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 26px;
+}
+
+.lg-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--ds-red);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.lg-brand-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  letter-spacing: -0.1px;
+}
+
+.lg-title {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+  color: var(--ds-ink);
+}
+
+.lg-sub {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ds-muted);
+}
+
+.lg-alert {
+  margin-top: 18px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid #f5d9d4;
+  background: #fdf0ee;
+  color: #9c3427;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.lg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.lg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lg-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #77808f;
+}
+
+.lg-input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ds-ink);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 0 12px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lg-input:focus {
+  border-color: var(--ds-navy-soft);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+}
+
+.lg-input::placeholder {
+  color: #a9ada6;
+}
+
+.lg-input:disabled {
+  background: var(--ds-surface-muted);
+  opacity: 0.75;
   cursor: not-allowed;
 }
 
-.btn-submit:active:not(:disabled) {
-  transform: scale(0.98);
+.lg-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ds-muted-2);
 }
 
-/* Animasi */
-.animate-card-pop {
-  opacity: 0;
-  animation: cardPop 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.lg-submit {
+  width: 100%;
+  height: 43px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ds-navy);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  transition: background 0.15s ease;
 }
 
-@keyframes cardPop {
-  0% {
-    opacity: 0;
-    transform: translateY(40px) scale(0.95);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.lg-submit:hover:not(:disabled) {
+  background: var(--ds-navy-soft);
 }
 
-/* Responsive Mobile */
-@media (max-width: 768px) {
-  .navbar {
-    padding: 16px 20px;
-  }
-
-  .logo {
-    height: 42px;
-  }
-
-  .back-btn {
-    padding: 7px 14px;
-    font-size: 0.85rem;
-  }
-
-  .login-card {
-    width: 100%;
-    max-width: 420px;
-    padding: 26px 20px;
-  }
-
-  .card-logo {
-    height: 68px;
-  }
-
-  .portal-title {
-    font-size: 1.15rem;
-  }
-
-  .form-box {
-    padding: 20px 16px;
-  }
+.lg-submit:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
 }
 
-@media (max-width: 480px) {
-  .navbar {
-    padding: 14px 16px;
+@media (max-width: 560px) {
+  .lg-page {
+    justify-content: flex-start;
+    padding: 26px 16px 36px;
+    gap: 14px;
   }
 
-  .logo {
-    height: 38px;
+  .lg-card {
+    padding: 26px 22px 24px;
+    border-radius: var(--ds-radius);
   }
 
-  .back-btn {
-    padding: 6px 12px;
-    font-size: 0.8rem;
-    gap: 6px;
+  .lg-title {
+    font-size: 23px;
   }
 
-  .login-container {
-    padding: 12px 12px 28px 12px;
-    align-items: flex-start;
-  }
-
-  .login-card {
-    padding: 22px 16px;
-    border-radius: 10px;
-  }
-
-  .card-logo {
-    height: 60px;
-  }
-
-  .portal-title {
-    font-size: 1rem;
-  }
-
-  .form-title {
-    font-size: 0.88rem;
-  }
-
-  .form-group input {
-    font-size: 0.85rem;
+  .lg-brand {
+    margin-bottom: 20px;
   }
 }
 </style>
