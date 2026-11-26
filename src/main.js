@@ -9,6 +9,8 @@ import './components/umkm/umkm.css'
 import './components/umkm/admin/umkmAdmin.css'
 import './components/sekretariat/sekretariat.css'
 import './components/sekretariat/admin/sekretariatAdmin.css'
+import './components/p3tk/p3tk.css'
+import './components/p3tk/admin/p3tkAdmin.css'
 
 const app = createApp(App)
 

@@ -115,11 +115,11 @@ const SECTIONS = {
     {
       title: 'MENU',
       items: [
-        { to: '/admin/p3tk', label: 'Dashboard', icon: ICON_DASHBOARD },
-        { to: '/admin/pencaker', label: 'Pencaker', icon: ICON_USER },
-        { to: '/admin/pmi', label: 'PMI', icon: ICON_GLOBE },
-        { to: '/admin/ditempatkan', label: 'Pekerja Ditempatkan', icon: ICON_USER },
-        { to: '/admin/bkk', label: 'BKK', icon: ICON_BRIEFCASE }
+        { to: '/admin/p3tk', label: 'Dashboard', icon: ICON_DASHBOARD, exact: true },
+        { to: '/admin/p3tk/pencaker', label: 'Pencaker', icon: ICON_USER },
+        { to: '/admin/p3tk/pmi', label: 'PMI', icon: ICON_GLOBE },
+        { to: '/admin/p3tk/ditempatkan', label: 'Pekerja Ditempatkan', icon: ICON_USER },
+        { to: '/admin/p3tk/bkk', label: 'BKK', icon: ICON_BRIEFCASE }
       ]
     }
   ],

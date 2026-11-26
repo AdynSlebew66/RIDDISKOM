@@ -22,12 +22,16 @@ import SekretariatLayananView from '../components/sekretariat/SekretariatLayanan
 import SekretariatStrukturView from '../components/sekretariat/SekretariatStrukturView.vue'
 import SekretariatAdminDashboard from '../components/sekretariat/admin/SekretariatAdminDashboard.vue'
 import SekretariatAdminDataView from '../components/sekretariat/admin/SekretariatAdminDataView.vue'
-import P3tkPublicView from '../components/P3tkPublicView.vue'
-import PencakerAdminView from '../components/PencakerAdminView.vue'
-import PmiAdminView from '../components/PmiAdminView.vue'
-import DitempatkanAdminView from '../components/DitempatkanAdminView.vue'
-import BkkAdminView from '../components/BkkAdminView.vue'
-import P3tkDashboardView from '../components/P3tkDashboardView.vue'
+import P3tkHomeView from '../components/p3tk/P3tkHomeView.vue'
+import P3tkPencakerView from '../components/p3tk/P3tkPencakerView.vue'
+import P3tkPmiView from '../components/p3tk/P3tkPmiView.vue'
+import P3tkDitempatkanView from '../components/p3tk/P3tkDitempatkanView.vue'
+import P3tkBkkView from '../components/p3tk/P3tkBkkView.vue'
+import P3tkAdminDashboard from '../components/p3tk/admin/P3tkAdminDashboard.vue'
+import P3tkAdminPencakerView from '../components/p3tk/admin/P3tkAdminPencakerView.vue'
+import P3tkAdminPmiView from '../components/p3tk/admin/P3tkAdminPmiView.vue'
+import P3tkAdminDitempatkanView from '../components/p3tk/admin/P3tkAdminDitempatkanView.vue'
+import P3tkAdminBkkView from '../components/p3tk/admin/P3tkAdminBkkView.vue'
 import PhijsPublicView from '../components/PhijsPublicView.vue'
 import PhijsAdminView from '../components/PhijsAdminView.vue'
 import PhijsDashboardView from '../components/PhijsDashboardView.vue'
@@ -108,7 +112,27 @@ const routes = [
   {
     path: '/p3tk',
     name: 'P3tkPublic',
-    component: P3tkPublicView
+    component: P3tkHomeView
+  },
+  {
+    path: '/p3tk/pencaker',
+    name: 'P3tkPublicPencaker',
+    component: P3tkPencakerView
+  },
+  {
+    path: '/p3tk/pmi',
+    name: 'P3tkPublicPmi',
+    component: P3tkPmiView
+  },
+  {
+    path: '/p3tk/ditempatkan',
+    name: 'P3tkPublicDitempatkan',
+    component: P3tkDitempatkanView
+  },
+  {
+    path: '/p3tk/bkk',
+    name: 'P3tkPublicBkk',
+    component: P3tkBkkView
   },
   {
     path: '/blk',
@@ -248,18 +272,15 @@ const routes = [
   },
   {
     path: '/admin/pencaker',
-    name: 'AdminPencaker',
-    component: PencakerAdminView
+    redirect: '/admin/p3tk/pencaker'
   },
   {
     path: '/admin/pmi',
-    name: 'AdminPmi',
-    component: PmiAdminView
+    redirect: '/admin/p3tk/pmi'
   },
   {
     path: '/admin/ditempatkan',
-    name: 'AdminDitempatkan',
-    component: DitempatkanAdminView
+    redirect: '/admin/p3tk/ditempatkan'
   },
   {
     path: '/admin/phijs',
@@ -283,13 +304,32 @@ const routes = [
   },
   {
     path: '/admin/bkk',
-    name: 'AdminBkk',
-    component: BkkAdminView
+    redirect: '/admin/p3tk/bkk'
   },
   {
     path: '/admin/p3tk',
     name: 'AdminP3tkDashboard',
-    component: P3tkDashboardView
+    component: P3tkAdminDashboard
+  },
+  {
+    path: '/admin/p3tk/pencaker',
+    name: 'AdminP3tkPencaker',
+    component: P3tkAdminPencakerView
+  },
+  {
+    path: '/admin/p3tk/pmi',
+    name: 'AdminP3tkPmi',
+    component: P3tkAdminPmiView
+  },
+  {
+    path: '/admin/p3tk/ditempatkan',
+    name: 'AdminP3tkDitempatkan',
+    component: P3tkAdminDitempatkanView
+  },
+  {
+    path: '/admin/p3tk/bkk',
+    name: 'AdminP3tkBkk',
+    component: P3tkAdminBkkView
   },
   {
     path: '/admin/blk',
