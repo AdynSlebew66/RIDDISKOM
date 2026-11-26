@@ -3,34 +3,40 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar" :class="{ closed: !sidebarOpen }">
       <div class="sidebar-brand">
-        <img src="../assets/logo.png" alt="Logo DISKOPUMKER" class="brand-logo" />
+        <span class="brand-mark">D</span>
+        <span class="brand-text">
+          <span class="brand-name">DISKOPUMKER</span>
+          <span class="brand-sub">{{ profileName }}</span>
+        </span>
       </div>
-      <nav class="sidebar-nav">
-        <div v-if="group === 'blk'" class="sidebar-section">MENU</div>
-        <router-link
-          v-for="item in menu"
-          :key="item.to"
-          :to="item.to"
-          class="sidebar-link"
-          active-class="active"
-        >
-          <span class="sidebar-icon" v-html="item.icon"></span>
-          <span class="sidebar-label">{{ item.label }}</span>
-        </router-link>
 
-        <template v-if="group === 'blk'">
-          <div class="sidebar-section">AKUN</div>
-          <a class="sidebar-link" href="/blk" target="_blank" rel="noopener">
-            <span class="sidebar-icon" v-html="ICON_EXTERNAL"></span>
-            <span class="sidebar-label">Lihat Situs Publik</span>
-          </a>
-          <button type="button" class="sidebar-link sidebar-link--button" @click="handleLogout">
-            <span class="sidebar-icon" v-html="ICON_LOGOUT"></span>
-            <span class="sidebar-label">Keluar</span>
-          </button>
+      <nav class="sidebar-nav">
+        <template v-for="section in sections" :key="section.title">
+          <div class="sidebar-section">{{ section.title }}</div>
+          <router-link
+            v-for="item in section.items"
+            :key="item.to"
+            :to="item.to"
+            class="sidebar-link"
+            active-class="active"
+          >
+            <span class="sidebar-icon" v-html="item.icon"></span>
+            <span class="sidebar-label">{{ item.label }}</span>
+          </router-link>
         </template>
+
+        <div class="sidebar-section">AKUN</div>
+        <a class="sidebar-link" :href="publicPath" target="_blank" rel="noopener">
+          <span class="sidebar-icon" v-html="ICON_EXTERNAL"></span>
+          <span class="sidebar-label">Lihat Situs Publik</span>
+        </a>
+        <button type="button" class="sidebar-link sidebar-link--button" @click="handleLogout">
+          <span class="sidebar-icon" v-html="ICON_LOGOUT"></span>
+          <span class="sidebar-label">Keluar</span>
+        </button>
       </nav>
-      <div v-if="group === 'blk'" class="sidebar-foot">BLK V1.0 &middot; UPTD BLK Banjarmasin</div>
+
+      <div class="sidebar-foot">{{ profileName }} &middot; v1.0</div>
     </aside>
 
     <!-- Backdrop (mobile saat sidebar terbuka) -->
@@ -43,19 +49,21 @@
           <button class="hamburger-btn" @click="toggleSidebar" aria-label="Buka/tutup menu">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
           </button>
-          <span class="topbar-title">{{ title }}</span>
+          <span class="topbar-title">{{ title || profileName }}</span>
         </div>
         <div class="topbar-right">
           <div class="profile-container">
             <div class="user-profile" @click.stop="toggleDropdown">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              <span>{{ profileName }}</span>
+              <span class="user-avatar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </span>
+              <span class="user-name">{{ profileName }}</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" :class="{ 'rotate-icon': showDropdown }"><path d="M6 9l6 6 6-6"/></svg>
             </div>
             <transition name="dropdown-fade">
               <div v-if="showDropdown" class="profile-dropdown">
                 <button @click="handleLogout" class="dropdown-item logout-btn">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2 2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                   Keluar / Logout
                 </button>
               </div>
@@ -72,63 +80,121 @@
 </template>
 
 <script>
-const ICON_HOME = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>'
-const ICON_USER = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>'
-const ICON_GLOBE = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>'
-const ICON_BRIEFCASE = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>'
-const ICON_DATABASE = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>'
-const ICON_CHART = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>'
-const ICON_IMAGE = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>'
-const ICON_CALENDAR = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'
-const ICON_DASHBOARD = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>'
-const ICON_LIST = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>'
-const ICON_USERS = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>'
-const ICON_SEARCH = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'
-const ICON_UPLOAD = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>'
-const ICON_DIAMOND = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 20.8 12 12 20.8 3.2 12z"></path></svg>'
-const ICON_EXTERNAL = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>'
-const ICON_LOGOUT = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>'
+const ICON_HOME = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>'
+const ICON_USER = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>'
+const ICON_GLOBE = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>'
+const ICON_BRIEFCASE = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>'
+const ICON_DATABASE = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>'
+const ICON_CHART = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>'
+const ICON_IMAGE = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>'
+const ICON_CALENDAR = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'
+const ICON_DASHBOARD = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>'
+const ICON_LIST = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>'
+const ICON_SEARCH = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'
+const ICON_UPLOAD = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>'
+const ICON_DIAMOND = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 20.8 12 12 20.8 3.2 12z"></path></svg>'
+const ICON_LAYERS = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>'
+const ICON_EXTERNAL = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>'
+const ICON_LOGOUT = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>'
 
-const MENUS = {
+const SECTIONS = {
   umkm: [
-    { to: '/admin/umkm', label: 'Dashboard', icon: ICON_HOME },
-    { to: '/admin/data', label: 'Data UMKM', icon: ICON_DATABASE },
-    { to: '/admin/rasio', label: 'Rasio Kewirausahaan', icon: ICON_CHART },
-    { to: '/admin/kegiatan', label: 'Galeri', icon: ICON_IMAGE },
-    { to: '/admin/jadwal', label: 'Jadwal', icon: ICON_CALENDAR }
+    {
+      title: 'MENU',
+      items: [
+        { to: '/admin/umkm', label: 'Dashboard', icon: ICON_DASHBOARD },
+        { to: '/admin/data', label: 'Data UMKM', icon: ICON_DATABASE },
+        { to: '/admin/rasio', label: 'Rasio Kewirausahaan', icon: ICON_CHART },
+        { to: '/admin/jadwal', label: 'Jadwal', icon: ICON_CALENDAR },
+        { to: '/admin/kegiatan', label: 'Galeri', icon: ICON_IMAGE }
+      ]
+    }
   ],
   p3tk: [
-    { to: '/admin/p3tk', label: 'Dashboard', icon: ICON_HOME },
-    { to: '/admin/pencaker', label: 'Pencari Kerja', icon: ICON_USER },
-    { to: '/admin/pmi', label: 'Pekerja Migran Indonesia', icon: ICON_GLOBE },
-    { to: '/admin/bkk', label: 'Bursa Kerja Khusus', icon: ICON_BRIEFCASE },
-    { to: '/admin/ditempatkan', label: 'Pencari Kerja Ditempatkan', icon: ICON_USER }
+    {
+      title: 'MENU',
+      items: [
+        { to: '/admin/p3tk', label: 'Dashboard', icon: ICON_DASHBOARD },
+        { to: '/admin/pencaker', label: 'Pencaker', icon: ICON_USER },
+        { to: '/admin/pmi', label: 'PMI', icon: ICON_GLOBE },
+        { to: '/admin/ditempatkan', label: 'Pekerja Ditempatkan', icon: ICON_USER },
+        { to: '/admin/bkk', label: 'BKK', icon: ICON_BRIEFCASE }
+      ]
+    }
   ],
   phijs: [
-    { to: '/admin/phijs', label: 'Dashboard', icon: ICON_HOME },
-    { to: '/admin/phijs/data', label: 'Data PHIJS', icon: ICON_DATABASE },
-    { to: '/admin/phijs/pengaduan', label: 'Pengaduan Perselisihan', icon: ICON_BRIEFCASE }
+    {
+      title: 'MENU',
+      items: [
+        { to: '/admin/phijs', label: 'Dashboard', icon: ICON_DASHBOARD },
+        { to: '/admin/phijs/data', label: 'Data PHIJS', icon: ICON_DATABASE },
+        { to: '/admin/phijs/pengaduan', label: 'Pengaduan Perselisihan', icon: ICON_BRIEFCASE }
+      ]
+    }
   ],
   pegawai: [
-    { to: '/admin/pegawai', label: 'Dashboard', icon: ICON_HOME }
+    {
+      title: 'MENU',
+      items: [
+        { to: '/admin/pegawai', label: 'Dashboard', icon: ICON_DASHBOARD }
+      ]
+    }
   ],
   blk: [
-    { to: '/admin/blk', label: 'Dashboard', icon: ICON_DASHBOARD },
-    { to: '/admin/blk/tahun', label: 'Tahun Anggaran', icon: ICON_CALENDAR },
-    { to: '/admin/blk/program', label: 'Program', icon: ICON_LIST },
-    { to: '/admin/blk/peserta', label: 'Peserta', icon: ICON_USER },
-    { to: '/admin/blk/penelusuran', label: 'Penelusuran', icon: ICON_SEARCH },
-    { to: '/admin/blk/import', label: 'Import / Export', icon: ICON_UPLOAD },
-    { to: '/admin/blk/kejuruan', label: 'Kejuruan', icon: ICON_DIAMOND }
+    {
+      title: 'MENU',
+      items: [
+        { to: '/admin/blk', label: 'Dashboard', icon: ICON_DASHBOARD },
+        { to: '/admin/blk/tahun', label: 'Tahun Anggaran', icon: ICON_CALENDAR },
+        { to: '/admin/blk/program', label: 'Program', icon: ICON_LIST },
+        { to: '/admin/blk/peserta', label: 'Peserta', icon: ICON_USER },
+        { to: '/admin/blk/penelusuran', label: 'Penelusuran', icon: ICON_SEARCH },
+        { to: '/admin/blk/kejuruan', label: 'Kejuruan', icon: ICON_DIAMOND }
+      ]
+    },
+    {
+      title: 'DATA',
+      items: [
+        { to: '/admin/blk/import', label: 'Import / Export', icon: ICON_UPLOAD }
+      ]
+    }
+  ],
+  koperasi: [
+    {
+      title: 'MENU',
+      items: [
+        { to: '/admin/koperasi', label: 'Dashboard', icon: ICON_DASHBOARD },
+        { to: '/admin/koperasi/data', label: 'Koperasi', icon: ICON_DATABASE },
+        { to: '/admin/koperasi/statistik', label: 'Statistik', icon: ICON_CHART },
+        { to: '/admin/koperasi/kelompok-usaha', label: 'Kelompok Usaha', icon: ICON_LAYERS }
+      ]
+    },
+    {
+      title: 'DATA',
+      items: [
+        { to: '/admin/koperasi/periode', label: 'Periode', icon: ICON_CALENDAR },
+        { to: '/admin/koperasi/import', label: 'Import / Export', icon: ICON_UPLOAD }
+      ]
+    }
   ]
 }
 
 const PROFILE_NAMES = {
-  umkm: 'AdminUMKM',
-  p3tk: 'AdminP3TK',
-  phijs: 'AdminPHIJS',
-  pegawai: 'AdminSekretariat',
-  blk: 'Admin BLK'
+  umkm: 'Admin Usaha Mikro',
+  p3tk: 'Admin P3TK',
+  phijs: 'Admin Hubungan & Jamsos',
+  pegawai: 'Admin Sekretariat',
+  blk: 'Admin BLK',
+  koperasi: 'Admin Koperasi'
+}
+
+const PUBLIC_PATHS = {
+  umkm: '/',
+  p3tk: '/p3tk',
+  phijs: '/phijs',
+  pegawai: '/sekretariat',
+  blk: '/blk',
+  koperasi: '/koperasi'
 }
 
 const STORAGE_KEY = 'admin-sidebar-open'
@@ -139,7 +205,7 @@ export default {
     group: {
       type: String,
       default: 'umkm',
-      validator: (v) => ['umkm', 'p3tk', 'phijs', 'pegawai', 'blk'].includes(v)
+      validator: (v) => ['umkm', 'p3tk', 'phijs', 'pegawai', 'blk', 'koperasi'].includes(v)
     },
     title: {
       type: String,
@@ -155,11 +221,14 @@ export default {
     }
   },
   computed: {
-    menu() {
-      return MENUS[this.group] || MENUS.umkm
+    sections() {
+      return SECTIONS[this.group] || SECTIONS.umkm
     },
     profileName() {
       return PROFILE_NAMES[this.group] || PROFILE_NAMES.umkm
+    },
+    publicPath() {
+      return PUBLIC_PATHS[this.group] || '/'
     }
   },
   created() {
@@ -211,59 +280,31 @@ export default {
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 .admin-shell {
+  --ad-navy: #13233d;
+  --ad-navy-deep: #0f1c31;
+  --ad-navy-bar: #16243d;
+  --ad-bg: #f5f5f1;
+  --ad-red: #b93a2b;
+
   min-height: 100vh;
-  background-color: #f4f5f7;
-  font-family: 'Poppins', sans-serif;
+  background-color: var(--ad-bg);
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: #1e293b;
   display: flex;
   align-items: stretch;
 }
 
-/* ===== Tema BLK (navy P3TK Style) ===== */
-.admin-shell--blk {
-  background-color: #f5f5f1;
-}
-
-.admin-shell--blk .admin-sidebar {
-  background-color: #13233d;
-}
-
-.admin-shell--blk .admin-topbar {
-  background-color: #1a365d;
-}
-
-.sidebar-section {
-  font-size: 9px;
-  letter-spacing: 1.2px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.42);
-  padding: 13px 12px 6px;
-  text-transform: uppercase;
-}
-
-.sidebar-link--button {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  text-align: left;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.sidebar-foot {
-  margin-top: auto;
-  padding: 16px 20px 18px;
-  font-size: 9px;
-  color: rgba(255, 255, 255, 0.38);
-  letter-spacing: 0.2px;
-  line-height: 1.5;
+.admin-shell *,
+.admin-shell *::before,
+.admin-shell *::after {
+  box-sizing: border-box;
 }
 
 /* ===== Sidebar ===== */
 .admin-sidebar {
-  width: 248px;
+  width: 260px;
   flex-shrink: 0;
-  background-color: #0f2440;
+  background-color: var(--ad-navy);
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -277,50 +318,109 @@ export default {
 }
 
 .admin-sidebar.closed {
-  margin-left: -248px;
+  margin-left: -260px;
 }
 
 .sidebar-brand {
-  padding: 18px 20px 14px 20px;
   display: flex;
   align-items: center;
+  gap: 11px;
+  padding: 22px 20px 18px;
 }
 
-.brand-logo {
-  height: 40px;
-  max-width: 100%;
-  object-fit: contain;
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--ad-red);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #fff;
+}
+
+.brand-sub {
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 2px;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 6px 12px 20px 12px;
+  gap: 2px;
+  padding: 4px 12px 16px;
+}
+
+.sidebar-section {
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.38);
+  padding: 16px 10px 7px;
+  text-transform: uppercase;
 }
 
 .sidebar-link {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: #cbd5e1;
+  gap: 11px;
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
-  font-weight: 600;
-  font-size: 0.88rem;
-  padding: 10px 12px;
-  border-radius: 8px;
+  font-weight: 500;
+  font-size: 12.5px;
+  padding: 9px 11px;
+  border-radius: 7px;
   transition: background-color 0.15s ease, color 0.15s ease;
   line-height: 1.35;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
 }
 
 .sidebar-link:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.07);
   color: #ffffff;
 }
 
 .sidebar-link.active {
-  background-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.1);
   color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--ad-red);
 }
 
 .sidebar-icon {
@@ -328,6 +428,20 @@ export default {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.sidebar-link.active .sidebar-icon {
+  opacity: 1;
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  padding: 16px 20px 18px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.32);
+  letter-spacing: 0.2px;
+  line-height: 1.5;
 }
 
 /* ===== Kolom utama ===== */
@@ -343,8 +457,9 @@ export default {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 12px 24px;
-  background-color: #1e385c;
+  padding: 0 24px;
+  height: 58px;
+  background-color: var(--ad-navy-bar);
   color: #ffffff;
   position: sticky;
   top: 0;
@@ -377,7 +492,7 @@ export default {
 
 .topbar-title {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -394,18 +509,30 @@ export default {
 .user-profile {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   cursor: pointer;
   color: #ffffff;
-  padding: 6px 12px;
-  border-radius: 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
   user-select: none;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 12.5px;
+  transition: background-color 0.15s ease;
 }
 
 .user-profile:hover {
-  background-color: #27272a;
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+.user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .rotate-icon {
@@ -415,14 +542,14 @@ export default {
 
 .profile-dropdown {
   position: absolute;
-  top: 110%;
+  top: 118%;
   right: 0;
   min-width: 200px;
-  background-color: #27272a;
-  border: 1px solid #3f3f46;
+  background-color: #ffffff;
+  border: 1px solid #e5e4dc;
   border-radius: 8px;
   padding: 6px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 28px rgba(15, 28, 49, 0.18);
   z-index: 70;
 }
 
@@ -433,18 +560,17 @@ export default {
   width: 100%;
   background: transparent;
   border: none;
-  color: #f87171;
-  padding: 10px 12px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.85rem;
+  color: #b93a2b;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 12px;
   font-weight: 600;
   border-radius: 6px;
   cursor: pointer;
 }
 
 .dropdown-item:hover {
-  background-color: #ef4444;
-  color: #ffffff;
+  background-color: #fdf0ee;
 }
 
 .dropdown-fade-enter-active,
@@ -492,11 +618,15 @@ export default {
   }
 
   .admin-topbar {
-    padding: 10px 14px;
+    padding: 0 12px;
   }
 
   .topbar-title {
-    font-size: 0.85rem;
+    font-size: 12.5px;
+  }
+
+  .user-name {
+    display: none;
   }
 }
 </style>

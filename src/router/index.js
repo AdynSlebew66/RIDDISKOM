@@ -43,6 +43,18 @@ import BlkAdminPesertaView from '../components/blk/admin/BlkAdminPesertaView.vue
 import BlkAdminPenelusuranView from '../components/blk/admin/BlkAdminPenelusuranView.vue'
 import BlkAdminImportView from '../components/blk/admin/BlkAdminImportView.vue'
 import BlkAdminKejuruanView from '../components/blk/admin/BlkAdminKejuruanView.vue'
+import KoperasiHomeView from '../components/koperasi/KoperasiHomeView.vue'
+import KoperasiRingkasanView from '../components/koperasi/KoperasiRingkasanView.vue'
+import KoperasiKecamatanView from '../components/koperasi/KoperasiKecamatanView.vue'
+import KoperasiKelompokView from '../components/koperasi/KoperasiKelompokView.vue'
+import KoperasiStatistikView from '../components/koperasi/KoperasiStatistikView.vue'
+import KoperasiLayananView from '../components/koperasi/KoperasiLayananView.vue'
+import KoperasiAdminDashboard from '../components/koperasi/admin/KoperasiAdminDashboard.vue'
+import KoperasiAdminDataView from '../components/koperasi/admin/KoperasiAdminDataView.vue'
+import KoperasiAdminPeriodeView from '../components/koperasi/admin/KoperasiAdminPeriodeView.vue'
+import KoperasiAdminKelompokView from '../components/koperasi/admin/KoperasiAdminKelompokView.vue'
+import KoperasiAdminImportView from '../components/koperasi/admin/KoperasiAdminImportView.vue'
+import KoperasiAdminStatistikView from '../components/koperasi/admin/KoperasiAdminStatistikView.vue'
 
 const routes = [
   {
@@ -109,6 +121,36 @@ const routes = [
     path: '/blk/alumni',
     name: 'BlkPublicAlumni',
     component: BlkAlumniView
+  },
+  {
+    path: '/koperasi',
+    name: 'KoperasiPublicHome',
+    component: KoperasiHomeView
+  },
+  {
+    path: '/koperasi/ringkasan',
+    name: 'KoperasiPublicRingkasan',
+    component: KoperasiRingkasanView
+  },
+  {
+    path: '/koperasi/kecamatan',
+    name: 'KoperasiPublicKecamatan',
+    component: KoperasiKecamatanView
+  },
+  {
+    path: '/koperasi/kelompok-usaha',
+    name: 'KoperasiPublicKelompok',
+    component: KoperasiKelompokView
+  },
+  {
+    path: '/koperasi/statistik',
+    name: 'KoperasiPublicStatistik',
+    component: KoperasiStatistikView
+  },
+  {
+    path: '/koperasi/layanan',
+    name: 'KoperasiPublicLayanan',
+    component: KoperasiLayananView
   },
   {
     path: '/phijs',
@@ -266,6 +308,36 @@ const routes = [
     path: '/admin/blk/kejuruan',
     name: 'AdminBlkKejuruan',
     component: BlkAdminKejuruanView
+  },
+  {
+    path: '/admin/koperasi',
+    name: 'AdminKoperasiDashboard',
+    component: KoperasiAdminDashboard
+  },
+  {
+    path: '/admin/koperasi/data',
+    name: 'AdminKoperasiData',
+    component: KoperasiAdminDataView
+  },
+  {
+    path: '/admin/koperasi/periode',
+    name: 'AdminKoperasiPeriode',
+    component: KoperasiAdminPeriodeView
+  },
+  {
+    path: '/admin/koperasi/kelompok-usaha',
+    name: 'AdminKoperasiKelompok',
+    component: KoperasiAdminKelompokView
+  },
+  {
+    path: '/admin/koperasi/import',
+    name: 'AdminKoperasiImport',
+    component: KoperasiAdminImportView
+  },
+  {
+    path: '/admin/koperasi/statistik',
+    name: 'AdminKoperasiStatistik',
+    component: KoperasiAdminStatistikView
   },
   // Alias lama / halaman setelah login — arahkan ke dashboard admin UMKM
   // Sebelumnya '/dashboard' tidak terdaftar sehingga halaman blank putih.

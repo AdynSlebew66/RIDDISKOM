@@ -1,8 +1,10 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router/index.js' // Pastikan baris ini ada
+import './assets/portal.css'
 import './components/blk/blk.css'
 import './components/blk/blkAdmin.css'
+import './components/koperasi/koperasi.css'
 
 const app = createApp(App)
 
