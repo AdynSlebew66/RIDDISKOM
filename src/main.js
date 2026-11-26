@@ -13,6 +13,7 @@ import './components/p3tk/p3tk.css'
 import './components/p3tk/admin/p3tkAdmin.css'
 import './components/phijs/phijs.css'
 import './components/phijs/admin/phijsAdmin.css'
+import './components/profil/profil.css'
 
 const app = createApp(App)
 

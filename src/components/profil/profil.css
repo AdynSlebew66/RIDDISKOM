@@ -1,0 +1,494 @@
+/* =========================================================
+   Modul Profil Instansi - publik
+   Prefix kelas: .pr-
+   Dipakai oleh ProfilShell (tata letak) dan keenam halaman
+   profil (kartu konten). Gaya bersifat global karena isi
+   halaman dikirim lewat <slot>.
+   ========================================================= */
+
+/* ---------- Kerangka halaman ---------- */
+.pr-page {
+  padding-top: 26px;
+  padding-bottom: 64px;
+}
+
+.pr-crumb {
+  margin-top: 0;
+}
+
+.pr-title {
+  margin-top: 14px;
+}
+
+.pr-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.pr-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ---------- Kartu konten ---------- */
+.pr-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line-soft);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+  padding: 26px 28px;
+}
+
+.pr-card--accent {
+  border-top: 3px solid var(--ds-red);
+}
+
+.pr-card--center {
+  text-align: center;
+}
+
+.pr-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ds-red);
+  background: var(--ds-red-soft);
+  border: 1px solid #f0c9c2;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.pr-org {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ds-muted-2);
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+
+.pr-quote {
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ds-red);
+  opacity: 0.25;
+  margin: 0;
+}
+
+.pr-lead {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ds-ink);
+  letter-spacing: -0.2px;
+  margin: 0;
+}
+
+.pr-divider {
+  width: 64px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ds-red);
+  margin: 18px auto;
+}
+
+/* ---------- Daftar butir (misi, nilai, tata tertib, kode etik) ---------- */
+.pr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pr-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--ds-surface-muted);
+  border: 1px solid var(--ds-line-soft);
+  border-radius: var(--ds-radius-sm);
+  padding: 12px 14px;
+}
+
+.pr-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ds-navy);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pr-num--red {
+  background: var(--ds-red);
+}
+
+.pr-item-body {
+  min-width: 0;
+}
+
+.pr-item-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--ds-navy);
+  line-height: 1.5;
+}
+
+/* Huruf akronim IKHLAS menyatu dengan kata, bukan badge terpisah */
+.pr-acronym {
+  color: var(--ds-red);
+  font-size: 15px;
+  margin-right: 1px;
+}
+
+.pr-item-text {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ds-text);
+}
+
+.pr-empty {
+  border: 1px dashed var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+  padding: 34px 20px;
+  text-align: center;
+  color: var(--ds-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- Sidebar ---------- */
+.pr-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 18px;
+}
+
+.pr-side-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line-soft);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+  padding: 18px 18px 20px;
+}
+
+.pr-side-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  margin: 0 0 12px;
+  letter-spacing: -0.1px;
+}
+
+.pr-side-title + .pr-side-title {
+  margin-top: 20px;
+}
+
+.pr-side-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pr-side-item {
+  padding-top: 12px;
+  border-top: 1px solid var(--ds-line-soft);
+}
+
+.pr-side-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pr-side-item-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.pr-side-item-desc {
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--ds-muted);
+  margin: 2px 0 0;
+}
+
+.pr-side-item-date {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ds-red);
+  margin: 4px 0 0;
+}
+
+.pr-side-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ds-red);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pr-side-link:hover {
+  text-decoration: underline;
+}
+
+.pr-side-sosmed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-sm);
+  text-decoration: none;
+  color: var(--ds-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.pr-side-sosmed:hover {
+  border-color: #e1306c;
+  background: #fdf0f5;
+}
+
+/* ---------- Struktur organisasi ---------- */
+.pr-leaders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pr-leader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ds-green-pale);
+  border: 1px solid #cfe3d6;
+  border-radius: var(--ds-radius-sm);
+  padding: 12px 16px;
+  min-width: 0;
+  flex: 1 1 300px;
+}
+
+.pr-units-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.pr-units-sub {
+  font-size: 11.5px;
+  color: var(--ds-muted);
+  margin: 0;
+}
+
+.pr-units {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pr-unit-card {
+  background: var(--ds-surface-muted);
+  border: 1px solid var(--ds-line-soft);
+  border-radius: var(--ds-radius-sm);
+  padding: 14px 14px 10px;
+  min-width: 0;
+}
+
+.pr-unit-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.pr-unit-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ds-navy);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.pr-unit-count {
+  flex-shrink: 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ds-navy);
+  background: #e4eaf4;
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+.pr-members-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+  gap: 2px 6px;
+}
+
+.pr-member {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 6px;
+  border-radius: 6px;
+  min-width: 0;
+}
+
+.pr-member:hover {
+  background: var(--ds-surface);
+}
+
+.pr-photo {
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ds-green-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--ds-green-dark);
+}
+
+.pr-photo--lg {
+  width: 52px;
+  height: 52px;
+  font-size: 13px;
+}
+
+.pr-photo--sm {
+  width: 30px;
+  height: 30px;
+  font-size: 9.5px;
+}
+
+.pr-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pr-person-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.pr-person-name {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pr-leader .pr-person-name {
+  font-size: 13px;
+}
+
+.pr-person-role {
+  margin: 1px 0 0;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ds-muted);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pr-leader .pr-person-role {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ds-green-dark);
+}
+
+.pr-person-nip {
+  margin: 2px 0 0;
+  font-size: 9.5px;
+  color: var(--ds-muted-2);
+  letter-spacing: 0.4px;
+}
+/* ---------- Responsif ---------- */
+@media (max-width: 1100px) {
+  .pr-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pr-side {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .pr-page {
+    padding-top: 18px;
+    padding-bottom: 44px;
+  }
+
+  .pr-card {
+    padding: 20px 18px;
+  }
+
+  .pr-lead {
+    font-size: 16px;
+  }
+
+  .pr-quote {
+    font-size: 34px;
+  }
+
+  /* Kartu unit kerja: satu kolom anggota di layar kecil */
+  .pr-members-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pr-leader {
+    flex: 1 1 100%;
+  }
+}
