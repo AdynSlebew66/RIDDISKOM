@@ -127,9 +127,18 @@ const SECTIONS = {
     {
       title: 'MENU',
       items: [
-        { to: '/admin/phijs', label: 'Dashboard', icon: ICON_DASHBOARD },
-        { to: '/admin/phijs/data', label: 'Data PHIJS', icon: ICON_DATABASE },
-        { to: '/admin/phijs/pengaduan', label: 'Pengaduan Perselisihan', icon: ICON_BRIEFCASE }
+        { to: '/admin/phijs', label: 'Dashboard', icon: ICON_DASHBOARD, exact: true },
+        { to: '/admin/phijs/perusahaan', label: 'Perusahaan', icon: ICON_BRIEFCASE },
+        { to: '/admin/phijs/klasifikasi', label: 'Klasifikasi', icon: ICON_LAYERS },
+        { to: '/admin/phijs/hubungan-industrial', label: 'Hubungan Industrial', icon: ICON_DIAMOND },
+        { to: '/admin/phijs/pengaduan', label: 'Pengaduan', icon: ICON_USER }
+      ]
+    },
+    {
+      title: 'DATA',
+      items: [
+        { to: '/admin/phijs/periode', label: 'Periode', icon: ICON_CALENDAR },
+        { to: '/admin/phijs/import', label: 'Import / Export', icon: ICON_UPLOAD }
       ]
     }
   ],

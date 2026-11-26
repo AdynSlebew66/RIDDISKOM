@@ -11,6 +11,8 @@ import './components/sekretariat/sekretariat.css'
 import './components/sekretariat/admin/sekretariatAdmin.css'
 import './components/p3tk/p3tk.css'
 import './components/p3tk/admin/p3tkAdmin.css'
+import './components/phijs/phijs.css'
+import './components/phijs/admin/phijsAdmin.css'
 
 const app = createApp(App)
 

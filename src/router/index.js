@@ -32,11 +32,23 @@ import P3tkAdminPencakerView from '../components/p3tk/admin/P3tkAdminPencakerVie
 import P3tkAdminPmiView from '../components/p3tk/admin/P3tkAdminPmiView.vue'
 import P3tkAdminDitempatkanView from '../components/p3tk/admin/P3tkAdminDitempatkanView.vue'
 import P3tkAdminBkkView from '../components/p3tk/admin/P3tkAdminBkkView.vue'
-import PhijsPublicView from '../components/PhijsPublicView.vue'
-import PhijsAdminView from '../components/PhijsAdminView.vue'
-import PhijsDashboardView from '../components/PhijsDashboardView.vue'
-import PengaduanPublicView from '../components/PengaduanPublicView.vue'
-import PengaduanAdminView from '../components/PengaduanAdminView.vue'
+import PhijsHomeView from '../components/phijs/PhijsHomeView.vue'
+import PhijsLayananView from '../components/phijs/PhijsLayananView.vue'
+import PhijsDashboardView from '../components/phijs/PhijsDashboardView.vue'
+import PhijsTenagaKerjaView from '../components/phijs/PhijsTenagaKerjaView.vue'
+import PhijsKlasifikasiView from '../components/phijs/PhijsKlasifikasiView.vue'
+import PhijsHubunganView from '../components/phijs/PhijsHubunganView.vue'
+import PengaduanFormView from '../components/phijs/PengaduanFormView.vue'
+import PengaduanSuksesView from '../components/phijs/PengaduanSuksesView.vue'
+import PengaduanLacakView from '../components/phijs/PengaduanLacakView.vue'
+import PhijsAdminDashboard from '../components/phijs/admin/PhijsAdminDashboard.vue'
+import PhijsAdminPerusahaanView from '../components/phijs/admin/PhijsAdminPerusahaanView.vue'
+import PhijsAdminPeriodeView from '../components/phijs/admin/PhijsAdminPeriodeView.vue'
+import PhijsAdminImportView from '../components/phijs/admin/PhijsAdminImportView.vue'
+import PhijsAdminKlasifikasiView from '../components/phijs/admin/PhijsAdminKlasifikasiView.vue'
+import PhijsAdminHubunganView from '../components/phijs/admin/PhijsAdminHubunganView.vue'
+import PhijsAdminPengaduanView from '../components/phijs/admin/PhijsAdminPengaduanView.vue'
+import PhijsAdminRekapView from '../components/phijs/admin/PhijsAdminRekapView.vue'
 import BlkHomeView from '../components/blk/BlkHomeView.vue'
 import BlkProgramView from '../components/blk/BlkProgramView.vue'
 import BlkProgramDetailView from '../components/blk/BlkProgramDetailView.vue'
@@ -193,7 +205,32 @@ const routes = [
     path: '/phijs',
     alias: '/hubungan',
     name: 'PhijsPublic',
-    component: PhijsPublicView
+    component: PhijsHomeView
+  },
+  {
+    path: '/phijs/layanan',
+    name: 'PhijsPublicLayanan',
+    component: PhijsLayananView
+  },
+  {
+    path: '/phijs/dashboard',
+    name: 'PhijsPublicDashboard',
+    component: PhijsDashboardView
+  },
+  {
+    path: '/phijs/tenaga-kerja',
+    name: 'PhijsPublicTenagaKerja',
+    component: PhijsTenagaKerjaView
+  },
+  {
+    path: '/phijs/klasifikasi',
+    name: 'PhijsPublicKlasifikasi',
+    component: PhijsKlasifikasiView
+  },
+  {
+    path: '/phijs/hubungan-industrial',
+    name: 'PhijsPublicHubungan',
+    component: PhijsHubunganView
   },
   {
     path: '/profil/visi-misi',
@@ -285,22 +322,61 @@ const routes = [
   {
     path: '/admin/phijs',
     name: 'AdminPhijs',
-    component: PhijsDashboardView
+    component: PhijsAdminDashboard
   },
   {
     path: '/admin/phijs/data',
-    name: 'AdminPhijsData',
-    component: PhijsAdminView
+    redirect: '/admin/phijs/perusahaan'
+  },
+  {
+    path: '/admin/phijs/perusahaan',
+    name: 'AdminPhijsPerusahaan',
+    component: PhijsAdminPerusahaanView
+  },
+  {
+    path: '/admin/phijs/periode',
+    name: 'AdminPhijsPeriode',
+    component: PhijsAdminPeriodeView
+  },
+  {
+    path: '/admin/phijs/import',
+    name: 'AdminPhijsImport',
+    component: PhijsAdminImportView
+  },
+  {
+    path: '/admin/phijs/klasifikasi',
+    name: 'AdminPhijsKlasifikasi',
+    component: PhijsAdminKlasifikasiView
+  },
+  {
+    path: '/admin/phijs/hubungan-industrial',
+    name: 'AdminPhijsHubungan',
+    component: PhijsAdminHubunganView
   },
   {
     path: '/admin/phijs/pengaduan',
     name: 'AdminPhijsPengaduan',
-    component: PengaduanAdminView
+    component: PhijsAdminPengaduanView
+  },
+  {
+    path: '/admin/phijs/rekap',
+    name: 'AdminPhijsRekap',
+    component: PhijsAdminRekapView
   },
   {
     path: '/pengaduan',
     name: 'PengaduanPublic',
-    component: PengaduanPublicView
+    component: PengaduanFormView
+  },
+  {
+    path: '/pengaduan/sukses',
+    name: 'PengaduanPublicSukses',
+    component: PengaduanSuksesView
+  },
+  {
+    path: '/pengaduan/lacak',
+    name: 'PengaduanPublicLacak',
+    component: PengaduanLacakView
   },
   {
     path: '/admin/bkk',
