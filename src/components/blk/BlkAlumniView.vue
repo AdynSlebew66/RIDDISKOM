@@ -1,21 +1,30 @@
 <template>
-  <BlkPublicLayout active="alumni">
+  <PortalPublicLayout active="data">
     <main class="blk-container blk-page">
-      <div class="blk-topbar">
-        <div class="blk-breadcrumb">
-          <span>BLK</span>
-          <span>\</span>
-          <strong>Penelusuran Kerja Alumni</strong>
-        </div>
-      </div>
+      <nav class="ds-breadcrumb" aria-label="Breadcrumb">
+        <button class="ds-crumb-back" type="button" @click="go('/')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          Kembali
+        </button>
+        <span>Data</span>
+        <span>\</span>
+        <button type="button" class="blk-crumb-link" @click="go('/blk')">BLK</button>
+        <span>\</span>
+        <strong>Penelusuran Kerja Alumni</strong>
+      </nav>
 
-      <h1 class="blk-page-title">
+      <h1 class="ds-page-title blk-page-title">
         Penelusuran <span class="is-green">Kerja</span> <span class="is-orange">Alumni</span>
       </h1>
-      <p class="blk-page-desc">
+      <p class="ds-page-sub blk-page-desc">
         Status kerja alumni {{ selected }}. Angka ini bukan tingkat penempatan resmi — cakupan data dan
         catatan metodologi ditampilkan bersama angka.
       </p>
+
+      <BlkSubnav active="alumni" />
 
       <div v-if="tahunList.length" class="blk-tabs">
         <button
@@ -114,11 +123,12 @@
         </div>
       </template>
     </main>
-  </BlkPublicLayout>
+  </PortalPublicLayout>
 </template>
 
 <script>
-import BlkPublicLayout from './BlkPublicLayout.vue'
+import PortalPublicLayout from '../public/PortalPublicLayout.vue'
+import BlkSubnav from './BlkSubnav.vue'
 import {
   getTahunList,
   getPenelusuran,
@@ -130,7 +140,7 @@ import {
 
 export default {
   name: 'BlkAlumniView',
-  components: { BlkPublicLayout },
+  components: { PortalPublicLayout, BlkSubnav },
   data() {
     return {
       loading: true,
@@ -196,6 +206,9 @@ export default {
     fmtNum,
     fmtDecimal,
     fmtRupiah,
+    go(path) {
+      if (this.$route.path !== path) this.$router.push(path)
+    },
     async selectYear(year) {
       this.selected = year
       const query = { ...this.$route.query }

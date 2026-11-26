@@ -3,15 +3,19 @@
    Semua kelas berprefix .blk- agar tidak bentrok dengan portal
    ========================================================= */
 
-.blk-app {
-  --blk-bg: #f7f7f5;
-  --blk-surface: #f2f2ed;
+/* Variabel tema BLK. Halaman memakai PortalPublicLayout, jadi
+   token dideklarasikan di :root (bukan pembungkus .blk-app).
+   Netral memakai token portal agar menyatu; hijau & oranye
+   dipertahankan sebagai aksen identitas BLK. */
+:root {
+  --blk-bg: var(--ds-bg);
+  --blk-surface: var(--ds-surface-muted);
   --blk-surface-2: #eceae4;
-  --blk-ink: #1a1a1a;
-  --blk-muted: #6b6b6b;
-  --blk-line: #e2e0d8;
-  --blk-red: #c0392b;
-  --blk-red-dark: #a93226;
+  --blk-ink: var(--ds-ink);
+  --blk-muted: var(--ds-muted);
+  --blk-line: var(--ds-line);
+  --blk-red: var(--ds-red);
+  --blk-red-dark: var(--ds-red-dark);
   --blk-green: #2e7d32;
   --blk-green-soft: #a8cfa9;
   --blk-green-pale: #d9e8d9;
@@ -19,278 +23,21 @@
   --blk-amber-ink: #b9770e;
   --blk-dark: #15181c;
   --blk-dark-2: #1a1a1a;
-  --blk-radius: 18px;
+  --blk-radius: var(--ds-radius);
   --blk-radius-sm: 10px;
   --blk-shadow: 0 1px 2px rgba(26, 26, 26, 0.04);
-
-  min-height: 100vh;
-  background: var(--blk-bg);
-  color: var(--blk-ink);
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
 }
 
-.blk-app *,
-.blk-app *::before,
-.blk-app *::after {
-  box-sizing: border-box;
-}
-
-.blk-app a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.blk-app button {
-  font-family: inherit;
-}
-
+/* Tepi konten disamakan dengan .ds-container agar sejajar
+   dengan header dan footer portal. */
 .blk-container {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 130px;
+  padding: 0 150px;
 }
 
-/* ---------------- Header ---------------- */
-.blk-header {
-  width: 100%;
-  background: var(--blk-bg);
-  border-bottom: 1px solid transparent;
-  position: relative;
-  z-index: 20;
-}
-
-.blk-header--dark {
-  background: transparent;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  border-bottom: 0;
-  color: #fff;
-}
-
-.blk-header-inner {
-  height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.blk-header-left {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  min-width: 0;
-}
-
-.blk-back-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--blk-line);
-  background: #fff;
-  color: var(--blk-ink);
-  border-radius: 8px;
-  padding: 8px 13px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.15s ease;
-}
-
-.blk-back-home:hover {
-  border-color: #bdbdb4;
-  background: #f4f4f0;
-}
-
-.blk-header--dark .blk-back-home {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #fff;
-}
-
-.blk-header--dark .blk-back-home:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.blk-brand-img {
-  height: 52px;
-  width: auto;
-  display: block;
-}
-
-.blk-footer-brand .blk-brand-img {
-  height: 52px;
-}
-
-.blk-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.blk-brand-mark {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--blk-red);
-  color: #fff;
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  letter-spacing: -0.5px;
-}
-
-.blk-brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.blk-brand-name {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
-
-.blk-brand-sub {
-  font-size: 10.5px;
-  color: var(--blk-muted);
-  margin-top: 2px;
-}
-
-.blk-header--dark .blk-brand-sub {
-  color: rgba(255, 255, 255, 0.62);
-}
-
-.blk-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.blk-nav-link {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--blk-ink);
-  cursor: pointer;
-  padding: 6px 0;
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.blk-nav-link:hover {
-  color: var(--blk-green);
-}
-
-.blk-nav-link.is-active {
-  color: var(--blk-green);
-  border-bottom-color: var(--blk-green);
-}
-
-.blk-header--dark .blk-nav-link {
-  color: rgba(255, 255, 255, 0.92);
-  border-bottom-color: transparent;
-}
-
-.blk-header--dark .blk-nav-link:hover,
-.blk-header--dark .blk-nav-link.is-active {
-  color: #fff;
-  border-bottom-color: #fff;
-}
-
-.blk-login-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1.5px solid var(--blk-ink);
-  background: transparent;
-  color: var(--blk-ink);
-  font-weight: 600;
-  font-size: 14px;
-  padding: 10px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.blk-login-btn:hover {
-  background: var(--blk-ink);
-  color: #fff;
-}
-
-.blk-header--dark .blk-login-btn {
-  border-color: #fff;
-  color: #fff;
-}
-
-.blk-header--dark .blk-login-btn:hover {
-  background: #fff;
-  color: var(--blk-ink);
-}
-
-.blk-menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-  padding: 4px;
-}
-
-/* ---------------- Footer ---------------- */
-.blk-footer {
-  margin-top: auto;
-  background: #fff;
-  border-top: 1px solid var(--blk-line);
-}
-
-.blk-footer-inner {
-  min-height: 110px;
-  display: flex;
-  align-items: center;
-  gap: 60px;
-  padding-top: 22px;
-  padding-bottom: 22px;
-}
-
-.blk-footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.blk-footer-info {
-  font-size: 12px;
-  color: var(--blk-muted);
-  line-height: 1.7;
-}
-
-.blk-footer-info a {
-  color: var(--blk-muted);
-}
-
-.blk-footer-copy {
-  margin-left: auto;
-  font-size: 11px;
-  color: #9a9a92;
-  text-align: right;
-}
+/* ---------------- Tombol ---------------- */
 
 /* ---------------- Buttons ---------------- */
 .blk-btn {
@@ -359,26 +106,10 @@
 }
 
 /* ---------------- Shared headings ---------------- */
-.blk-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12.5px;
-  color: var(--blk-muted);
-  flex-wrap: wrap;
-}
-
-.blk-breadcrumb strong {
-  color: var(--blk-ink);
-  font-weight: 600;
-}
-
+/* Judul memakai .ds-page-title dari portal; di sini hanya aksen
+   warna khas BLK dan jarak vertikal. */
 .blk-page-title {
-  font-size: 40px;
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.8px;
-  margin: 22px 0 12px;
+  margin: 18px 0 10px;
 }
 
 .blk-page-title .is-green {
@@ -390,11 +121,57 @@
 }
 
 .blk-page-desc {
-  font-size: 14px;
-  line-height: 1.75;
-  color: var(--blk-muted);
   max-width: 720px;
-  margin: 0;
+}
+
+/* Tautan breadcrumb berbentuk tombol agar tetap bisa dinavigasi */
+.blk-crumb-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--blk-ink);
+  cursor: pointer;
+}
+
+.blk-crumb-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------------- Subnavigasi modul BLK ---------------- */
+.blk-subnav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--blk-line);
+  margin: 22px 0 24px;
+}
+
+.blk-subnav-link {
+  position: relative;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--blk-muted);
+  padding: 11px 14px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.blk-subnav-link:hover {
+  color: var(--blk-ink);
+}
+
+.blk-subnav-link.is-active {
+  color: var(--blk-ink);
+  border-bottom-color: var(--blk-green);
 }
 
 .blk-section-title {
@@ -812,14 +589,13 @@
 
 /* ---------------- Katalog ---------------- */
 .blk-page {
-  padding-top: 30px;
-  padding-bottom: 44px;
+  padding-top: 26px;
+  padding-bottom: 48px;
 }
 
-.blk-topbar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+/* Jarak subnav di halaman yang memakai hero (beranda BLK) */
+.blk-subnav--after-hero {
+  margin-top: 26px;
 }
 
 .blk-filterbar {
@@ -1281,51 +1057,6 @@
     padding: 0 24px;
   }
 
-  .blk-header-inner {
-    height: 78px;
-  }
-
-  .blk-menu-toggle {
-    display: inline-flex;
-  }
-
-  .blk-nav {
-    display: none;
-    position: absolute;
-    top: 78px;
-    left: 0;
-    right: 0;
-    background: #fff;
-    color: var(--blk-ink);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 16px 24px 20px;
-    border-bottom: 1px solid var(--blk-line);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
-  }
-
-  .blk-header--dark .blk-nav {
-    background: #1a1a1a;
-    color: #fff;
-    border-bottom-color: #333;
-  }
-
-  .blk-nav.is-open {
-    display: flex;
-  }
-
-  .blk-nav-link {
-    color: inherit;
-    width: 100%;
-    padding: 10px 0;
-    border-bottom: 0;
-  }
-
-  .blk-header--dark .blk-nav-link {
-    color: #fff;
-  }
-
   .blk-hero {
     padding: 90px 0 110px;
   }
@@ -1378,22 +1109,11 @@
   .blk-summary-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .blk-footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .blk-footer-copy {
-    margin-left: 0;
-    text-align: left;
-  }
 }
 
 @media (max-width: 640px) {
-  .blk-page-title {
-    font-size: 30px;
+  .blk-container {
+    padding: 0 16px;
   }
 
   .blk-kpi-grid {
@@ -1420,6 +1140,19 @@
   .blk-program-grid,
   .blk-kejuruan-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Kartu kejuruan jadi baris ringkas agar tidak memanjang ke bawah */
+  .blk-kejuruan-card {
+    flex-direction: row;
+    align-items: center;
+    min-height: 0;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .blk-kejuruan-icon {
+    flex-shrink: 0;
   }
 
   .blk-filter-count {

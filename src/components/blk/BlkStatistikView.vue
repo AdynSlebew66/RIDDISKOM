@@ -1,22 +1,31 @@
 <template>
-  <BlkPublicLayout active="statistik">
+  <PortalPublicLayout active="data">
     <main class="blk-container blk-page">
-      <div class="blk-topbar">
-        <div class="blk-breadcrumb">
-          <span>BLK</span>
-          <span>\</span>
-          <strong>Statistik</strong>
-        </div>
-      </div>
+      <nav class="ds-breadcrumb" aria-label="Breadcrumb">
+        <button class="ds-crumb-back" type="button" @click="go('/')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          Kembali
+        </button>
+        <span>Data</span>
+        <span>\</span>
+        <button type="button" class="blk-crumb-link" @click="go('/blk')">BLK</button>
+        <span>\</span>
+        <strong>Statistik</strong>
+      </nav>
 
-      <h1 class="blk-page-title">
+      <h1 class="ds-page-title blk-page-title">
         Statistik <span class="is-green">BLK</span>
         <span v-if="selected" class="is-orange" style="margin-left: 8px;">{{ selected }}</span>
       </h1>
-      <p class="blk-page-desc">
+      <p class="ds-page-sub blk-page-desc">
         Agregat lintas tahun, per tahun, dan per kejuruan. Tahun 2024 tidak punya data sehingga
         ditampilkan sebagai celah, bukan nol.
       </p>
+
+      <BlkSubnav active="statistik" />
 
       <div class="blk-tabs">
         <button class="blk-tab" :class="{ 'is-active': !selected }" @click="selectYear('')">Semua tahun</button>
@@ -169,11 +178,12 @@
         <p class="blk-note" style="margin-top: 18px;">Catatan: {{ stat.catatan_jp }}</p>
       </template>
     </main>
-  </BlkPublicLayout>
+  </PortalPublicLayout>
 </template>
 
 <script>
-import BlkPublicLayout from './BlkPublicLayout.vue'
+import PortalPublicLayout from '../public/PortalPublicLayout.vue'
+import BlkSubnav from './BlkSubnav.vue'
 import {
   getTahunList,
   getStatistik,
@@ -184,7 +194,7 @@ import {
 
 export default {
   name: 'BlkStatistikView',
-  components: { BlkPublicLayout },
+  components: { PortalPublicLayout, BlkSubnav },
   data() {
     return {
       loading: true,
@@ -234,6 +244,9 @@ export default {
   methods: {
     fmtNum,
     fmtDecimal,
+    go(path) {
+      if (this.$route.path !== path) this.$router.push(path)
+    },
     barHeight(row) {
       return Math.max(10, Math.round(((Number(row.total_peserta) || 0) / this.maxPeserta) * 190))
     },

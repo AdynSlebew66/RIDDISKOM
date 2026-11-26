@@ -1,23 +1,30 @@
 <template>
-  <BlkPublicLayout active="program">
+  <PortalPublicLayout active="data">
     <main class="blk-container blk-page">
-      <div class="blk-topbar">
-        <div class="blk-breadcrumb">
-          <span>BLK</span>
-          <span>\</span>
-          <span>Katalog Program</span>
-          <span>\</span>
-          <strong>{{ tahun ? `Tahun Anggaran ${tahun}` : 'Semua Tahun' }}</strong>
-        </div>
-      </div>
+      <nav class="ds-breadcrumb" aria-label="Breadcrumb">
+        <button class="ds-crumb-back" type="button" @click="go('/')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          Kembali
+        </button>
+        <span>Data</span>
+        <span>\</span>
+        <button type="button" class="blk-crumb-link" @click="go('/blk')">BLK</button>
+        <span>\</span>
+        <strong>Katalog Program</strong>
+      </nav>
 
-      <h1 class="blk-page-title">
+      <h1 class="ds-page-title blk-page-title">
         Katalog <span class="is-green">Program</span> <span class="is-orange">BLK</span>
       </h1>
-      <p class="blk-page-desc">
+      <p class="ds-page-sub blk-page-desc">
         Daftar program pelatihan BLK Kota Banjarmasin. Urut dari tanggal mulai terbaru; tahun 2024 kosong
         ditandai sebagai celah data.
       </p>
+
+      <BlkSubnav active="program" />
 
       <div class="blk-filterbar">
         <input
@@ -109,11 +116,12 @@
         </div>
       </section>
     </main>
-  </BlkPublicLayout>
+  </PortalPublicLayout>
 </template>
 
 <script>
-import BlkPublicLayout from './BlkPublicLayout.vue'
+import PortalPublicLayout from '../public/PortalPublicLayout.vue'
+import BlkSubnav from './BlkSubnav.vue'
 import {
   getTahunList,
   getKejuruanList,
@@ -127,7 +135,7 @@ const PER_PAGE = 6
 
 export default {
   name: 'BlkProgramView',
-  components: { BlkPublicLayout },
+  components: { PortalPublicLayout, BlkSubnav },
   data() {
     return {
       loading: true,
@@ -178,6 +186,9 @@ export default {
   methods: {
     fmtNum,
     fmtPeriode,
+    go(path) {
+      if (this.$route.path !== path) this.$router.push(path)
+    },
     kejuruanShort(name) {
       if (!name) return 'TANPA KEJURUAN'
       const map = {

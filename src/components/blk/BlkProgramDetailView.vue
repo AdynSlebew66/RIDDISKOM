@@ -1,15 +1,22 @@
 <template>
-  <BlkPublicLayout active="program">
+  <PortalPublicLayout active="data">
     <main class="blk-container blk-page">
-      <div class="blk-topbar">
-        <div class="blk-breadcrumb">
-          <span>BLK</span>
-          <span>\</span>
-          <span>Katalog Program</span>
-          <span>\</span>
-          <strong>{{ program ? `${program.nama_program} ${program.tahun}` : 'Detail Program' }}</strong>
-        </div>
-      </div>
+      <nav class="ds-breadcrumb" aria-label="Breadcrumb">
+        <button class="ds-crumb-back" type="button" @click="go('/')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          Kembali
+        </button>
+        <span>Data</span>
+        <span>\</span>
+        <button type="button" class="blk-crumb-link" @click="go('/blk')">BLK</button>
+        <span>\</span>
+        <button type="button" class="blk-crumb-link" @click="go('/blk/program')">Katalog Program</button>
+        <span>\</span>
+        <strong>{{ program ? `${program.nama_program} ${program.tahun}` : 'Detail Program' }}</strong>
+      </nav>
 
       <div v-if="loading" class="blk-loading">
         <div class="blk-spinner"></div>
@@ -17,8 +24,8 @@
       </div>
 
       <div v-else-if="!program" class="blk-card" style="margin-top: 26px;">
-        <h1 class="blk-page-title" style="margin-top: 0;">Program tidak ditemukan</h1>
-        <p class="blk-page-desc">Program yang kamu cari mungkin sudah dihapus atau tautannya salah.</p>
+        <h1 class="ds-page-title" style="margin-top: 0;">Program tidak ditemukan</h1>
+        <p class="ds-page-sub blk-page-desc">Program yang kamu cari mungkin sudah dihapus atau tautannya salah.</p>
         <button class="blk-btn blk-btn--primary" style="margin-top: 18px;" @click="$router.push('/blk/program')">
           Kembali ke katalog
         </button>
@@ -35,7 +42,7 @@
             </span>
           </div>
 
-          <h1 class="blk-page-title" style="margin: 0 0 10px;">
+          <h1 class="ds-page-title blk-page-title" style="margin: 0 0 10px;">
             {{ program.nama_program }} <span class="is-green">{{ program.tahun }}</span>
           </h1>
 
@@ -169,11 +176,11 @@
         </section>
       </template>
     </main>
-  </BlkPublicLayout>
+  </PortalPublicLayout>
 </template>
 
 <script>
-import BlkPublicLayout from './BlkPublicLayout.vue'
+import PortalPublicLayout from '../public/PortalPublicLayout.vue'
 import {
   getProgramDetail,
   getProgramList,
@@ -185,7 +192,7 @@ import {
 
 export default {
   name: 'BlkProgramDetailView',
-  components: { BlkPublicLayout },
+  components: { PortalPublicLayout },
   data() {
     return {
       loading: true,
@@ -234,6 +241,9 @@ export default {
     fmtNum,
     fmtPeriode,
     pct,
+    go(path) {
+      if (this.$route.path !== path) this.$router.push(path)
+    },
     statusOf(p) {
       return programStatus(p)
     },

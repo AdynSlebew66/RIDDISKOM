@@ -1,5 +1,5 @@
 <template>
-  <BlkPublicLayout variant="dark" active="beranda">
+  <PortalPublicLayout variant="dark" active="data">
     <section class="blk-hero">
       <div class="blk-container blk-hero-inner">
         <span class="blk-hero-badge">Tahun Anggaran {{ currentYear || 2026 }}</span>
@@ -21,6 +21,10 @@
       </div>
       <div class="blk-hero-curve"></div>
     </section>
+
+    <div class="blk-container">
+      <BlkSubnav active="ringkasan" after-hero />
+    </div>
 
     <main class="blk-container blk-home-body">
       <div v-if="loading" class="blk-loading">
@@ -139,11 +143,12 @@
         </section>
       </template>
     </main>
-  </BlkPublicLayout>
+  </PortalPublicLayout>
 </template>
 
 <script>
-import BlkPublicLayout from './BlkPublicLayout.vue'
+import PortalPublicLayout from '../public/PortalPublicLayout.vue'
+import BlkSubnav from './BlkSubnav.vue'
 import {
   getRingkasan,
   getTahunList,
@@ -156,7 +161,7 @@ import {
 
 export default {
   name: 'BlkHomeView',
-  components: { BlkPublicLayout },
+  components: { PortalPublicLayout, BlkSubnav },
   data() {
     return {
       loading: true,
