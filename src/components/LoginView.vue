@@ -134,6 +134,7 @@ export default {
         // akun BLK ke dashboard BLK,
         // akun P3TK ke dashboard Pencaker,
         // akun lain tetap ke Dashboard Admin UMKM.
+        let target = '/admin/umkm'
         const isPhijs = ['phijs', 'hubungan industrial', 'jaminan sosial']
           .some((key) => userRole.includes(key) || userEmail.includes(key))
         const isBlk = ['blk', 'balai latihan kerja', 'blk uptd']
@@ -141,18 +142,25 @@ export default {
         const isP3tk = ['p3tk', 'pencaker', 'naker', 'tenaga kerja', 'tenagakerja', 'pelatihan', 'penempatan', 'migran']
           .some((key) => userRole.includes(key) || userEmail.includes(key))
         if (userRole.includes('sekretariat') || userEmail.includes('sekretariat')) {
-          this.$router.push('/admin/pegawai')
+          target = '/admin/pegawai'
         } else if (isPhijs) {
-          this.$router.push('/admin/phijs')
+          target = '/admin/phijs'
         } else if (isBlk) {
-          this.$router.push('/admin/blk')
+          target = '/admin/blk'
         } else if (isP3tk) {
-          this.$router.push('/admin/p3tk')
+          target = '/admin/p3tk'
         } else if (userRole.includes('umkm') || userEmail.includes('umkm') || userRole === '' || userRole.includes('admin')) {
-          this.$router.push('/admin/umkm')
+          target = '/admin/umkm'
         } else {
-          this.$router.push('/admin/umkm')
+          target = '/admin/umkm'
         }
+
+        // Kalau tadi terlempar ke login karena membuka halaman admin tertentu,
+        // kembalikan ke halaman itu — tapi hanya bila masih di modul yang sama
+        // dengan peran akun, supaya tidak mendarat di modul yang bukan haknya.
+        const redirect = String(this.$route.query.redirect || '')
+        const safeToReturn = redirect === target || redirect.startsWith(`${target}/`)
+        this.$router.push(safeToReturn ? redirect : target)
       } catch (err) {
         this.errorMessage = err.message || 'Terjadi kesalahan koneksi ke server.'
       } finally {

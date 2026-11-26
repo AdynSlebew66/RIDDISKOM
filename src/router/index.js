@@ -285,4 +285,17 @@ const router = createRouter({
   routes
 })
 
+// Halaman /admin/* hanya untuk pengguna yang sudah login. Ini penjaga
+// tampilan, bukan pengaman data: otorisasi sebenarnya tetap di API
+// (token tidak valid -> 401 -> sesi dibersihkan oleh tiap halaman admin).
+router.beforeEach((to) => {
+  const needsAuth = to.path === '/admin' || to.path.startsWith('/admin/')
+  if (!needsAuth) return true
+  if (localStorage.getItem('access_token')) return true
+  return {
+    path: '/login',
+    query: to.fullPath === '/login' ? {} : { redirect: to.fullPath }
+  }
+})
+
 export default router
