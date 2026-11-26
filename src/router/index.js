@@ -10,7 +10,6 @@ import UmkmAdminDataView from '../components/umkm/admin/UmkmAdminDataView.vue'
 import UmkmAdminRasioView from '../components/umkm/admin/UmkmAdminRasioView.vue'
 import UmkmAdminJadwalView from '../components/umkm/admin/UmkmAdminJadwalView.vue'
 import UmkmAdminKegiatanView from '../components/umkm/admin/UmkmAdminKegiatanView.vue'
-import PegawaiAdminView from '../components/PegawaiAdminView.vue'
 import StrukturOrganisasiView from '../components/profil/StrukturOrganisasiView.vue'
 import VisiMisiView from '../components/profil/VisiMisiView.vue'
 import MottoPelayananView from '../components/profil/MottoPelayananView.vue'
@@ -18,7 +17,11 @@ import TataNilaiPelayananView from '../components/profil/TataNilaiPelayananView.
 import TataTertibPegawaiView from '../components/profil/TataTertibPegawaiView.vue'
 import KodeEtikPegawaiView from '../components/profil/KodeEtikPegawaiView.vue'
 import ProfilPlaceholderView from '../components/profil/ProfilPlaceholderView.vue'
-import SekretariatView from '../components/SekretariatView.vue'
+import SekretariatHomeView from '../components/sekretariat/SekretariatHomeView.vue'
+import SekretariatLayananView from '../components/sekretariat/SekretariatLayananView.vue'
+import SekretariatStrukturView from '../components/sekretariat/SekretariatStrukturView.vue'
+import SekretariatAdminDashboard from '../components/sekretariat/admin/SekretariatAdminDashboard.vue'
+import SekretariatAdminDataView from '../components/sekretariat/admin/SekretariatAdminDataView.vue'
 import P3tkPublicView from '../components/P3tkPublicView.vue'
 import PencakerAdminView from '../components/PencakerAdminView.vue'
 import PmiAdminView from '../components/PmiAdminView.vue'
@@ -90,7 +93,17 @@ const routes = [
   {
     path: '/sekretariat',
     name: 'Sekretariat',
-    component: SekretariatView
+    component: SekretariatHomeView
+  },
+  {
+    path: '/sekretariat/layanan',
+    name: 'SekretariatLayanan',
+    component: SekretariatLayananView
+  },
+  {
+    path: '/sekretariat/struktur',
+    name: 'SekretariatStruktur',
+    component: SekretariatStrukturView
   },
   {
     path: '/p3tk',
@@ -221,8 +234,17 @@ const routes = [
   },
   {
     path: '/admin/pegawai',
-    name: 'AdminPegawai',
-    component: PegawaiAdminView
+    redirect: '/admin/sekretariat/pegawai'
+  },
+  {
+    path: '/admin/sekretariat',
+    name: 'AdminSekretariatDashboard',
+    component: SekretariatAdminDashboard
+  },
+  {
+    path: '/admin/sekretariat/pegawai',
+    name: 'AdminSekretariatPegawai',
+    component: SekretariatAdminDataView
   },
   {
     path: '/admin/pencaker',

@@ -1,0 +1,614 @@
+/* =========================================================
+   Modul Sekretariat - halaman publik
+   Melengkapi design system .ds-* di portal.css.
+   Prefix .sek- agar tidak bentrok dengan bidang lain.
+   ========================================================= */
+
+/* ---------- Hero ---------- */
+.sek-hero {
+  position: relative;
+  background:
+    radial-gradient(900px 420px at 18% -10%, rgba(185, 58, 43, 0.28) 0%, rgba(185, 58, 43, 0) 58%),
+    radial-gradient(1000px 480px at 82% 0%, #24395c 0%, rgba(36, 57, 92, 0) 62%),
+    linear-gradient(165deg, #13233d 0%, #101d33 55%, #0d1829 100%);
+  color: #fff;
+  padding: 168px 0 116px;
+  overflow: hidden;
+}
+
+.sek-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sek-hero-badge {
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 26px;
+}
+
+.sek-hero-title {
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.sek-hero-sub {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  margin: 12px 0 0;
+  color: #fff;
+}
+
+.sek-hero-sub .is-dim {
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+  margin: 0 6px;
+}
+
+.sek-hero-desc {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.66);
+  margin: 14px 0 0;
+  max-width: 640px;
+}
+
+.sek-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.sek-hero-curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 52px;
+  background: var(--ds-bg);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* ---------- Isi halaman ---------- */
+.sek-body {
+  padding-top: 42px;
+  padding-bottom: 72px;
+}
+
+.sek-section {
+  margin-top: 6px;
+}
+
+.sek-section + .sek-section,
+.sek-section + .sek-grid-2,
+.sek-grid-2 + .sek-section,
+.sek-privacy + .sek-section {
+  margin-top: 26px;
+}
+
+.sek-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sek-section-head h2 {
+  margin: 4px 0 0;
+}
+
+.sek-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  margin-top: 26px;
+  align-items: stretch;
+}
+
+.sek-grid-2 > .ds-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sek-grid-2 > .ds-card > .ds-card-body {
+  flex: 1 1 auto;
+}
+
+/* ---------- Bar unit kerja ---------- */
+.sek-unit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sek-unit-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.15fr) minmax(70px, 1.9fr) 46px;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 12.5px;
+}
+
+.sek-unit-name {
+  color: var(--ds-text);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.sek-unit-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e7e6de;
+  overflow: hidden;
+}
+
+.sek-unit-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ds-navy-soft);
+}
+
+.sek-unit-fill.is-lead {
+  background: var(--ds-red);
+}
+
+.sek-unit-value {
+  text-align: right;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Unit terbesar ---------- */
+.sek-top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sek-top-card {
+  border: 1px solid var(--ds-line);
+  border-radius: 10px;
+  background: var(--ds-surface-muted);
+  padding: 14px 15px;
+}
+
+.sek-top-value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ds-ink);
+  letter-spacing: -0.5px;
+}
+
+.sek-top-value.is-green {
+  color: var(--ds-green);
+}
+
+.sek-top-label {
+  margin-top: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ds-text);
+  line-height: 1.35;
+}
+
+.sek-top-note {
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--ds-muted);
+}
+
+/* ---------- Banner struktur ---------- */
+.sek-org-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(560px 240px at 88% -20%, rgba(185, 58, 43, 0.32) 0%, rgba(185, 58, 43, 0) 60%),
+    linear-gradient(150deg, #16243d 0%, #101c30 100%);
+  color: #fff;
+  border-radius: var(--ds-radius-lg);
+  padding: 34px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.sek-org-banner-copy {
+  max-width: 640px;
+}
+
+.sek-org-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.sek-org-title {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin: 8px 0 0;
+}
+
+.sek-org-desc {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 8px 0 0;
+}
+
+.sek-org-stats {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.sek-org-stat-value {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sek-org-stat-label {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.62);
+  margin-top: 5px;
+}
+
+/* ---------- Kartu unit & pegawai ---------- */
+.sek-org-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sek-org-grid > .ds-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sek-org-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--ds-line-soft);
+}
+
+.sek-org-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  line-height: 1.35;
+}
+
+.sek-org-count {
+  font-size: 11px;
+  color: var(--ds-muted);
+  white-space: nowrap;
+}
+
+.sek-person-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 10px;
+  flex: 1 1 auto;
+}
+
+.sek-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 8px;
+  border-radius: 9px;
+}
+
+.sek-person:hover {
+  background: var(--ds-surface-muted);
+}
+
+.sek-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ds-navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.sek-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sek-avatar.is-lead {
+  background: var(--ds-red);
+}
+
+.sek-person-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sek-person-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ds-ink);
+  line-height: 1.35;
+}
+
+.sek-person-meta {
+  font-size: 10.5px;
+  color: var(--ds-muted);
+  margin-top: 2px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.sek-person-gol {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--ds-navy-soft);
+  background: #eaf0f9;
+  border-radius: 999px;
+  padding: 4px 9px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sek-more {
+  margin: 2px 10px 10px;
+  border: 1px dashed var(--ds-line-strong);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ds-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 9px 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sek-more:hover {
+  color: var(--ds-ink);
+  border-color: var(--ds-navy-soft);
+  background: var(--ds-surface-muted);
+}
+
+/* ---------- Privasi & catatan ---------- */
+.sek-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 16px 18px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface);
+}
+
+.sek-privacy-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--ds-green-soft);
+  color: var(--ds-green-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sek-privacy-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+
+.sek-privacy-desc {
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--ds-muted);
+  margin-top: 3px;
+}
+
+/* ---------- Halaman dalam ---------- */
+.sek-breadcrumb {
+  margin-top: 26px;
+}
+
+.sek-page-head {
+  margin-top: 18px;
+}
+
+.sek-page-head .ds-page-sub {
+  max-width: 860px;
+}
+
+/* ---------- CTA ---------- */
+.sek-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding: 26px 28px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-lg);
+  background: #fff;
+}
+
+.sek-cta h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  margin: 0;
+}
+
+.sek-cta p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ds-muted);
+  margin: 5px 0 0;
+  max-width: 640px;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1080px) {
+  .sek-grid-2,
+  .sek-org-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .sek-hero {
+    padding: 136px 0 96px;
+  }
+
+  .sek-hero-title {
+    font-size: 38px;
+  }
+
+  .sek-org-banner {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sek-hero {
+    padding: 118px 0 84px;
+  }
+
+  .sek-hero-title {
+    font-size: 32px;
+    letter-spacing: 1.4px;
+  }
+
+  .sek-hero-sub {
+    font-size: 15px;
+  }
+
+  .sek-hero-desc {
+    font-size: 12.5px;
+  }
+
+  .sek-hero-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .sek-hero-actions .ds-btn {
+    width: 100%;
+  }
+
+  .sek-body {
+    padding-top: 30px;
+    padding-bottom: 54px;
+  }
+
+  .sek-unit-row {
+    grid-template-columns: minmax(96px, 1.1fr) minmax(46px, 1.5fr) 38px;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .sek-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sek-org-banner {
+    padding: 24px 20px;
+  }
+
+  .sek-org-title {
+    font-size: 21px;
+  }
+
+  .sek-org-stats {
+    gap: 18px;
+  }
+
+  .sek-org-stat-value {
+    font-size: 25px;
+  }
+
+  .sek-org-head {
+    padding: 14px 14px;
+  }
+
+  .sek-org-name {
+    font-size: 13px;
+  }
+
+  .sek-person {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 6px;
+  }
+
+  .sek-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+  }
+
+  .sek-person-gol {
+    display: none;
+  }
+
+  .sek-person-name {
+    font-size: 12px;
+  }
+
+  .sek-privacy {
+    padding: 14px;
+  }
+
+  .sek-cta {
+    padding: 20px;
+  }
+
+  .sek-cta .ds-btn {
+    width: 100%;
+  }
+}

@@ -7,6 +7,8 @@ import './components/blk/blkAdmin.css'
 import './components/koperasi/koperasi.css'
 import './components/umkm/umkm.css'
 import './components/umkm/admin/umkmAdmin.css'
+import './components/sekretariat/sekretariat.css'
+import './components/sekretariat/admin/sekretariatAdmin.css'
 
 const app = createApp(App)
 

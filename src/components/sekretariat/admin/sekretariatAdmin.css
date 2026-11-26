@@ -1,0 +1,509 @@
+/* =========================================================
+   Modul Sekretariat - halaman admin
+   Melengkapi design system .ds-* di portal.css.
+   Prefix .seka- agar tidak bentrok dengan bidang lain.
+   ========================================================= */
+
+.seka-page {
+  padding: 26px 30px 56px;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.seka-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.seka-title {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--ds-ink);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.seka-sub {
+  font-size: 12.5px;
+  color: var(--ds-muted);
+  line-height: 1.65;
+  margin: 6px 0 0;
+  max-width: 760px;
+}
+
+.seka-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Dasbor ---------- */
+.seka-dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.55fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-top: 16px;
+}
+
+.seka-dash-grid > .ds-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.seka-dash-grid > .ds-card > .ds-card-body {
+  flex: 1 1 auto;
+}
+
+.seka-attention {
+  background:
+    radial-gradient(420px 220px at 100% 0%, rgba(185, 58, 43, 0.24) 0%, rgba(185, 58, 43, 0) 62%),
+    linear-gradient(155deg, #16243d 0%, #101c30 100%);
+  border-radius: var(--ds-radius);
+  padding: 22px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.seka-attention-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0;
+}
+
+.seka-attention-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 14px;
+}
+
+.seka-attention-item:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.seka-attention-value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.seka-attention-label {
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.66);
+  margin-top: 6px;
+}
+
+/* ---------- Tabel ---------- */
+.seka-table-card {
+  margin-top: 16px;
+}
+
+.seka-table-card .ds-card-head {
+  padding-bottom: 12px;
+}
+
+.seka-table-card .ds-table thead th {
+  padding: 9px 12px;
+  font-size: 10px;
+}
+
+.seka-table-card .ds-table tbody td {
+  padding: 11px 12px;
+  vertical-align: middle;
+}
+
+.seka-name {
+  font-weight: 600;
+  color: var(--ds-ink);
+  line-height: 1.35;
+}
+
+.seka-name-sub {
+  font-size: 10px;
+  color: var(--ds-muted-2);
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+/* Hanya tampil di layar sempit: menggantikan kolom yang disembunyikan. */
+.seka-cell-sub {
+  display: none;
+}
+
+.seka-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.seka-muted {
+  color: var(--ds-muted);
+}
+
+.seka-strong {
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.seka-empty {
+  text-align: center;
+  color: var(--ds-muted);
+  padding: 28px 12px;
+  font-size: 12px;
+}
+
+.seka-table-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-top: 1px solid var(--ds-line-soft);
+  font-size: 11.5px;
+  color: var(--ds-muted);
+}
+
+.seka-foot-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Filter ---------- */
+.seka-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 16px 14px;
+}
+
+.seka-filter-row .ds-search {
+  flex: 1 1 240px;
+  min-width: 180px;
+}
+
+.seka-filter-row .ds-select {
+  width: auto;
+  flex: 0 1 auto;
+  min-width: 168px;
+}
+
+/* ---------- Urutan / drag ---------- */
+.seka-order-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.seka-drag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  color: var(--ds-muted-2);
+  cursor: grab;
+  padding: 0;
+}
+
+.seka-drag:active {
+  cursor: grabbing;
+}
+
+.seka-order-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 22px;
+}
+
+.seka-order-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.seka-order-btn {
+  width: 16px;
+  height: 12px;
+  border: 1px solid var(--ds-line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ds-muted);
+  font-size: 8px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.seka-order-btn:hover:not(:disabled) {
+  color: var(--ds-ink);
+  border-color: var(--ds-navy-soft);
+}
+
+.seka-order-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.seka-row-dragging {
+  opacity: 0.5;
+}
+
+.seka-row-drop {
+  outline: 2px dashed var(--ds-navy-soft);
+  outline-offset: -2px;
+}
+
+.seka-reorder-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ds-muted);
+}
+
+/* ---------- Form ---------- */
+.seka-form-section + .seka-form-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ds-line-soft);
+}
+
+.seka-form-section h4 {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ds-muted-2);
+  margin: 0 0 12px;
+}
+
+.seka-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.seka-field-wide {
+  grid-column: 1 / -1;
+}
+
+.seka-form-hint {
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--ds-muted-2);
+  margin-top: 5px;
+}
+
+.seka-photo-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.seka-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ds-navy);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.seka-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.seka-photo-note {
+  font-size: 10.5px;
+  color: var(--ds-muted);
+  line-height: 1.5;
+}
+
+.seka-detail-avatar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--ds-line);
+  border-radius: 10px;
+  background: var(--ds-surface-muted);
+  margin-bottom: 16px;
+}
+
+.seka-detail-avatar .seka-avatar {
+  width: 54px;
+  height: 54px;
+  font-size: 16px;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1080px) {
+  .seka-dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .seka-page {
+    padding: 18px 16px 40px;
+  }
+
+  .seka-title {
+    font-size: 21px;
+  }
+
+  .seka-head {
+    gap: 12px;
+  }
+
+  .seka-actions {
+    width: 100%;
+  }
+
+  .seka-actions .ds-btn {
+    flex: 1 1 auto;
+  }
+
+  .seka-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seka-filter-row {
+    padding: 0 12px 12px;
+  }
+
+  .seka-filter-row .ds-search {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .seka-filter-row .ds-select {
+    min-width: 0;
+    flex: 1 1 44%;
+    width: 100%;
+  }
+
+  .seka-table-card .ds-table thead th,
+  .seka-table-card .ds-table tbody td {
+    padding: 9px 10px;
+    font-size: 11.5px;
+  }
+
+  /* Tabel pegawai: NIP, golongan, dan unit kerja pindah ke bawah nama. */
+  .seka-pegawai-table thead th:nth-child(3),
+  .seka-pegawai-table tbody td:nth-child(3),
+  .seka-pegawai-table thead th:nth-child(4),
+  .seka-pegawai-table tbody td:nth-child(4),
+  .seka-pegawai-table thead th:nth-child(5),
+  .seka-pegawai-table tbody td:nth-child(5) {
+    display: none;
+  }
+
+  .seka-table-card .seka-pegawai-table {
+    min-width: 100%;
+    table-layout: fixed;
+  }
+
+  .seka-pegawai-table thead th:nth-child(1),
+  .seka-pegawai-table tbody td:nth-child(1) {
+    width: 54px;
+    padding-left: 6px;
+    padding-right: 2px;
+  }
+
+  .seka-pegawai-table thead th:nth-child(6),
+  .seka-pegawai-table tbody td:nth-child(6) {
+    width: 72px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .seka-pegawai-table thead th:nth-child(7),
+  .seka-pegawai-table tbody td:nth-child(7) {
+    width: 82px;
+    padding-left: 2px;
+    padding-right: 6px;
+  }
+
+  .seka-pegawai-table .seka-name,
+  .seka-pegawai-table .seka-name-sub {
+    overflow-wrap: anywhere;
+  }
+
+  .seka-pegawai-table .ds-row-actions {
+    gap: 3px;
+  }
+
+  .seka-pegawai-table .ds-icon-btn {
+    width: 23px;
+    height: 23px;
+  }
+
+  .seka-cell-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 9.5px;
+    line-height: 1.4;
+    color: var(--ds-muted-2);
+  }
+
+  .seka-dash-table thead th:nth-child(4),
+  .seka-dash-table tbody td:nth-child(4) {
+    display: none;
+  }
+
+  .seka-dash-table thead th:nth-child(1),
+  .seka-dash-table tbody td:nth-child(1) {
+    width: 58%;
+  }
+
+  .seka-attention {
+    padding: 18px;
+  }
+
+  /* Di layar sempit drag handle disembunyikan agar kolom urut muat;
+     reorder tetap bisa lewat tombol panah. */
+  .seka-drag {
+    display: none;
+  }
+
+  .seka-cell-sub {
+    overflow-wrap: anywhere;
+  }
+}

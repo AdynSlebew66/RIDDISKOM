@@ -18,7 +18,8 @@
             :key="item.to"
             :to="item.to"
             class="sidebar-link"
-            active-class="active"
+            :active-class="item.exact ? '' : 'active'"
+            :exact-active-class="item.exact ? 'active' : ''"
           >
             <span class="sidebar-icon" v-html="item.icon"></span>
             <span class="sidebar-label">{{ item.label }}</span>
@@ -136,7 +137,8 @@ const SECTIONS = {
     {
       title: 'MENU',
       items: [
-        { to: '/admin/pegawai', label: 'Dashboard', icon: ICON_DASHBOARD }
+        { to: '/admin/sekretariat', label: 'Dashboard', icon: ICON_DASHBOARD, exact: true },
+        { to: '/admin/sekretariat/pegawai', label: 'Pegawai', icon: ICON_USER }
       ]
     }
   ],

@@ -142,7 +142,7 @@ export default {
         const isP3tk = ['p3tk', 'pencaker', 'naker', 'tenaga kerja', 'tenagakerja', 'pelatihan', 'penempatan', 'migran']
           .some((key) => userRole.includes(key) || userEmail.includes(key))
         if (userRole.includes('sekretariat') || userEmail.includes('sekretariat')) {
-          target = '/admin/pegawai'
+          target = '/admin/sekretariat'
         } else if (isPhijs) {
           target = '/admin/phijs'
         } else if (isBlk) {
