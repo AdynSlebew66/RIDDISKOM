@@ -3,14 +3,20 @@
     <header class="pp-header" :class="{ 'pp-header--dark': variant === 'dark' }">
       <div class="ds-container pp-header-inner">
         <button class="pp-brand" type="button" @click="go('/')">
-          <span class="ds-brand-mark">D</span>
-          <span class="pp-brand-text">
-            <span class="pp-brand-name">DISKOPUMKER</span>
-            <span class="pp-brand-sub">Kota Banjarmasin</span>
-          </span>
+          <img
+            class="pp-brand-logo"
+            :src="brandLogo"
+            alt="DISKOPUMKER Kota Banjarmasin"
+          />
         </button>
 
-        <button class="pp-menu-toggle" type="button" aria-label="Buka menu" @click="menuOpen = !menuOpen">
+        <button
+          v-if="isDashboardAwal"
+          class="pp-menu-toggle"
+          type="button"
+          :aria-label="menuOpen ? 'Tutup menu' : 'Buka menu'"
+          @click="menuOpen = !menuOpen"
+        >
           <svg v-if="!menuOpen" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
@@ -22,17 +28,45 @@
           </svg>
         </button>
 
-        <nav class="pp-nav" :class="{ 'is-open': menuOpen }">
-          <button
-            v-for="item in menu"
-            :key="item.key"
-            type="button"
-            class="pp-nav-link"
-            :class="{ 'is-active': currentKey === item.key }"
-            @click="go(item.to)"
-          >
-            {{ item.label }}
-          </button>
+        <nav class="pp-nav" :class="{ 'is-open': menuOpen, 'is-simple': !isDashboardAwal }">
+          <template v-if="isDashboardAwal">
+            <button
+              v-for="item in menu"
+              :key="item.key"
+              type="button"
+              class="pp-nav-link"
+              :class="{ 'is-active': currentKey === item.key }"
+              @click="go(item.to)"
+            >
+              {{ item.label }}
+            </button>
+
+            <div class="pp-dropdown" :class="{ 'is-open': profilOpen }">
+              <button
+                type="button"
+                class="pp-nav-link pp-nav-link--dropdown"
+                :class="{ 'is-active': currentKey === 'profil' }"
+                @click="profilOpen = !profilOpen"
+              >
+                Profil
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="pp-dropdown-menu">
+                <button
+                  v-for="item in profilMenu"
+                  :key="item.to"
+                  type="button"
+                  class="pp-dropdown-link"
+                  @click="go(item.to)"
+                >
+                  {{ item.label }}
+                </button>
+              </div>
+            </div>
+          </template>
+
           <button class="pp-login" type="button" @click="go('/login')">
             Login
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -49,11 +83,11 @@
     <footer class="pp-footer">
       <div class="ds-container pp-footer-inner">
         <div class="pp-footer-brand">
-          <span class="ds-brand-mark ds-brand-mark--sm">D</span>
-          <span class="pp-brand-text">
-            <span class="pp-brand-name">DISKOPUMKER</span>
-            <span class="pp-brand-sub">Kota Banjarmasin</span>
-          </span>
+          <img
+            class="pp-footer-logo"
+            :src="logoBlack"
+            alt="DISKOPUMKER Kota Banjarmasin"
+          />
         </div>
 
         <div class="pp-footer-info">
@@ -71,6 +105,9 @@
 </template>
 
 <script>
+import logoWhite from '../../assets/logo.png'
+import logoBlack from '../../assets/logo2.png'
+
 export default {
   name: 'PortalPublicLayout',
   props: {
@@ -86,33 +123,46 @@ export default {
   },
   data() {
     return {
+      logoBlack,
       menuOpen: false,
+      profilOpen: false,
       menu: [
         { to: '/', label: 'Beranda', key: 'beranda' },
-        { to: '/umkm', label: 'Data', key: 'data' },
-        { to: '/layanan', label: 'Layanan', key: 'layanan' },
-        { to: '/jadwal', label: 'Jadwal', key: 'jadwal' },
-        { to: '/galeri', label: 'Galeri', key: 'galeri' }
+        { to: '/informasi', label: 'Informasi', key: 'informasi' },
+        { to: '/layanan', label: 'Layanan', key: 'layanan' }
+      ],
+      profilMenu: [
+        { to: '/profil/visi-misi', label: 'Visi dan Misi' },
+        { to: '/profil/struktur-organisasi', label: 'Struktur Organisasi' },
+        { to: '/profil/motto-pelayanan', label: 'Motto Pelayanan' },
+        { to: '/profil/tata-nilai-pelayanan', label: 'Tata Nilai Pelayanan' },
+        { to: '/profil/tata-tertib-pegawai', label: 'Tata Tertib Pegawai' },
+        { to: '/profil/kode-etik-pegawai', label: 'Kode Etik Pegawai' }
       ]
     }
   },
   computed: {
+    brandLogo() {
+      return this.variant === 'dark' ? logoWhite : logoBlack
+    },
+    isDashboardAwal() {
+      return this.$route.path === '/'
+    },
     currentKey() {
       if (this.active) return this.active
       const path = this.$route.path
-      if (path.startsWith('/koperasi')) return 'data'
-      if (path.startsWith('/umkm')) return 'data'
-      if (path.startsWith('/layanan')) return 'layanan'
-      if (path.startsWith('/jadwal')) return 'jadwal'
-      if (path.startsWith('/galeri')) return 'galeri'
       if (path === '/') return 'beranda'
+      if (path.startsWith('/profil')) return 'profil'
+      if (path.startsWith('/layanan')) return 'layanan'
+      if (path.startsWith('/informasi') || path.startsWith('/jadwal') || path.startsWith('/galeri')) return 'informasi'
       return ''
     }
   },
   methods: {
     go(path) {
       this.menuOpen = false
-      if (this.$route.path !== path) this.$router.push(path)
+      this.profilOpen = false
+      if (this.$route.fullPath !== path) this.$router.push(path)
     }
   }
 }
@@ -121,33 +171,10 @@ export default {
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
-.ds-brand-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: var(--ds-red);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1;
-  flex-shrink: 0;
-  letter-spacing: -0.5px;
-}
-
-.ds-brand-mark--sm {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  font-size: 17px;
-}
-
 /* ---------- Header ---------- */
 .pp-header {
   position: relative;
-  z-index: 30;
+  z-index: 40;
   background: var(--ds-bg);
   border-bottom: 1px solid transparent;
 }
@@ -162,7 +189,7 @@ export default {
 }
 
 .pp-header-inner {
-  height: 96px;
+  height: 88px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -181,65 +208,85 @@ export default {
   text-align: left;
 }
 
-.pp-brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.pp-brand-name {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-  color: inherit;
-}
-
-.pp-brand-sub {
-  font-size: 10px;
-  color: var(--ds-muted);
-  margin-top: 2px;
-}
-
-.pp-header--dark .pp-brand-sub {
-  color: rgba(255, 255, 255, 0.6);
+.pp-brand-logo {
+  display: block;
+  height: 48px;
+  width: auto;
 }
 
 .pp-nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 34px;
 }
 
 .pp-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   background: transparent;
   border: 0;
   padding: 6px 0;
-  font-size: 13.5px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--ds-text);
   cursor: pointer;
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .pp-nav-link:hover,
 .pp-nav-link.is-active {
-  color: var(--ds-ink);
-  font-weight: 600;
-}
-
-.pp-nav-link.is-active {
-  border-bottom-color: var(--ds-ink);
+  color: var(--ds-red);
 }
 
 .pp-header--dark .pp-nav-link {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .pp-header--dark .pp-nav-link:hover,
 .pp-header--dark .pp-nav-link.is-active {
   color: #fff;
-  border-bottom-color: #fff;
+}
+
+.pp-dropdown {
+  position: relative;
+}
+
+.pp-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  min-width: 232px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 16px 36px rgba(15, 28, 49, 0.16);
+  padding: 8px;
+  z-index: 60;
+}
+
+.pp-dropdown:hover .pp-dropdown-menu,
+.pp-dropdown.is-open .pp-dropdown-menu {
+  display: block;
+}
+
+.pp-dropdown-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ds-text);
+  cursor: pointer;
+}
+
+.pp-dropdown-link:hover {
+  background: var(--ds-bg-2);
+  color: var(--ds-ink);
 }
 
 .pp-login {
@@ -249,10 +296,10 @@ export default {
   background: transparent;
   border: 1.5px solid var(--ds-ink);
   color: var(--ds-ink);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 9px 18px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -263,7 +310,7 @@ export default {
 }
 
 .pp-header--dark .pp-login {
-  border-color: rgba(255, 255, 255, 0.75);
+  border-color: rgba(255, 255, 255, 0.8);
   color: #fff;
 }
 
@@ -289,7 +336,7 @@ export default {
 }
 
 .pp-footer-inner {
-  min-height: 96px;
+  min-height: 110px;
   display: flex;
   align-items: center;
   gap: 54px;
@@ -301,6 +348,12 @@ export default {
   display: flex;
   align-items: center;
   gap: 11px;
+}
+
+.pp-footer-logo {
+  display: block;
+  height: 42px;
+  width: auto;
 }
 
 .pp-footer-info {
@@ -320,14 +373,22 @@ export default {
   font-size: 10.5px;
   color: #9a9f98;
   text-align: right;
-  max-width: 340px;
+  max-width: 460px;
   line-height: 1.6;
 }
 
 /* ---------- Responsif ---------- */
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .pp-header-inner {
-    height: 76px;
+    height: 68px;
+  }
+
+  .pp-brand-logo {
+    height: 40px;
+  }
+
+  .pp-footer-logo {
+    height: 36px;
   }
 
   .pp-menu-toggle {
@@ -337,15 +398,15 @@ export default {
   .pp-nav {
     display: none;
     position: absolute;
-    top: 76px;
+    top: 68px;
     left: 0;
     right: 0;
     background: #fff;
     color: var(--ds-ink);
     flex-direction: column;
     align-items: flex-start;
-    gap: 2px;
-    padding: 14px 24px 18px;
+    gap: 0;
+    padding: 14px 24px 20px;
     border-bottom: 1px solid var(--ds-line);
     box-shadow: 0 14px 26px rgba(15, 23, 42, 0.1);
   }
@@ -360,20 +421,62 @@ export default {
     display: flex;
   }
 
+  .pp-nav.is-simple {
+    display: flex;
+    position: static;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .pp-header--dark .pp-nav.is-simple {
+    background: transparent;
+    color: inherit;
+  }
+
+  .pp-nav.is-simple .pp-login {
+    width: auto;
+    margin-top: 0;
+    justify-content: flex-start;
+  }
+
   .pp-nav-link {
     width: 100%;
     text-align: left;
-    padding: 10px 0;
+    padding: 11px 0;
+    font-size: 13.5px;
     color: inherit;
-    border-bottom: 0;
   }
 
-  .pp-header--dark .pp-nav-link {
-    color: #fff;
+  .pp-dropdown {
+    width: 100%;
+  }
+
+  .pp-dropdown-menu {
+    display: block;
+    position: static;
+    min-width: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0 0 6px 14px;
+  }
+
+  .pp-dropdown-link {
+    color: inherit;
+    opacity: 0.72;
+    padding: 7px 0;
+    font-size: 12px;
+  }
+
+  .pp-dropdown-link:hover {
+    background: transparent;
+    opacity: 1;
   }
 
   .pp-login {
-    margin-top: 8px;
+    margin-top: 10px;
     width: 100%;
     justify-content: center;
   }

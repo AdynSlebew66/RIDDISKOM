@@ -26,7 +26,7 @@
             </div>
           </div>
           <div class="blkad-actions">
-            <button class="blkad-btn blkad-btn--outline" @click="$router.push('/admin/blk/program')">
+            <button class="blkad-btn blkad-btn--outline" @click="$router.back()">
               Kembali
             </button>
             <button class="blkad-btn blkad-btn--gold" :disabled="exporting" @click="exportPesertaProgram">

@@ -2,285 +2,193 @@
   <PortalPublicLayout variant="dark" active="beranda">
     <section class="home-hero">
       <div class="ds-container home-hero-inner">
-        <span class="home-hero-badge">Portal Resmi &middot; Pemerintah Kota Banjarmasin</span>
-        <h1 class="home-hero-title">Dinas Koperasi Usaha Mikro<br />dan Tenaga Kerja</h1>
+        <span class="home-hero-badge">Portal Data &amp; Layanan</span>
+        <h1 class="home-hero-title">
+          Dinas Koperasi, Usaha Mikro<br />
+          dan Tenaga Kerja
+        </h1>
         <p class="home-hero-sub">
           <span class="is-dim">~</span>
           Kota Banjarmasin
           <span class="is-dim">~</span>
         </p>
         <p class="home-hero-desc">
-          Satu pintu informasi koperasi, usaha mikro, ketenagakerjaan, hubungan industrial,
-          dan pelatihan kerja Kota Banjarmasin.
+          Data dan layanan lima bidang dalam satu portal: koperasi, usaha mikro,
+          ketenagakerjaan, hubungan industrial, dan balai latihan kerja.
         </p>
-        <div class="home-hero-actions">
-          <button class="ds-btn ds-btn--primary" type="button" @click="go('/umkm')">
-            Lihat Data Publik
-          </button>
-          <button class="ds-btn ds-btn--ghost-light" type="button" @click="go('/layanan')">
-            Layanan &amp; Program
-          </button>
-        </div>
-        <ul class="home-hero-meta">
-          <li><strong>6</strong> bidang</li>
-          <li>Data per periode</li>
-          <li>Tanpa data pribadi</li>
-        </ul>
+        <button class="home-hero-cta" type="button" @click="go('/layanan')">
+          Lihat Layanan
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
       </div>
-      <div class="home-hero-curve"></div>
+      <svg class="home-hero-curve" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 C420,28 1020,28 1440,0 L1440,28 L0,28 Z" fill="var(--ds-bg)" />
+      </svg>
     </section>
 
     <main class="ds-container home-body">
-      <!-- Data per bidang -->
-      <section class="home-section">
-        <div class="home-section-head">
-          <div>
-            <span class="ds-eyebrow">Data Publik</span>
-            <h2 class="ds-section-title">Ringkasan Enam Bidang</h2>
-            <p class="ds-section-sub">
-              Angka resmi dari endpoint tiap bidang, sesuai periode datanya masing-masing.
-            </p>
+      <div class="home-top-grid">
+        <!-- Informasi terkini -->
+        <section id="informasi" class="home-panel">
+          <div class="home-panel-head">
+            <h2 class="home-panel-title">Informasi Terkini</h2>
+            <button class="home-more" type="button" @click="go('/informasi')">
+              Lihat semua &rarr;
+            </button>
           </div>
-          <button v-if="adaGagal" class="ds-btn ds-btn--sm ds-btn--outline" type="button" @click="loadRingkasan">
-            Muat ulang data
-          </button>
-        </div>
 
-        <div class="home-bidang-grid">
-          <article
-            v-for="card in bidangCards"
-            :key="card.key"
-            class="home-bidang"
-            :class="[`is-${card.accent}`, `is-${card.state}`]"
-          >
-            <div class="home-bidang-top">
-              <span class="home-bidang-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path v-for="path in card.paths" :key="path" :d="path" />
+          <ul class="home-info-list">
+            <li v-for="item in news" :key="item.id" class="home-info-item">
+              <span class="home-info-thumb" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
               </span>
-              <span class="ds-badge ds-badge--outline">{{ card.tag }}</span>
-            </div>
-
-            <h3 class="home-bidang-name">{{ card.name }}</h3>
-            <p class="home-bidang-desc">{{ card.desc }}</p>
-
-            <div class="home-bidang-stats">
-              <div class="home-bidang-stat">
-                <span class="home-bidang-value">{{ card.primary.value }}</span>
-                <span class="home-bidang-label">{{ card.primary.label }}</span>
-              </div>
-              <div class="home-bidang-stat home-bidang-stat--sm">
-                <span class="home-bidang-value">{{ card.secondary.value }}</span>
-                <span class="home-bidang-label">{{ card.secondary.label }}</span>
-              </div>
-            </div>
-
-            <p class="home-bidang-note">{{ card.note }}</p>
-
-            <button class="ds-link home-bidang-link" type="button" @click="go(card.to)">
-              Buka bidang &rarr;
-            </button>
-          </article>
-        </div>
-
-        <div class="ds-callout ds-callout--navy home-catatan">
-          <strong>Catatan data.</strong>
-          <span>
-            Setiap angka berasal dari endpoint resmi bidangnya sendiri dan tidak dijumlahkan
-            antarbidang. Data pribadi (nama, NIK, kontak) tidak ditampilkan di portal publik.
-            Angka kosong berarti data belum tersedia, bukan nol.
-          </span>
-        </div>
-      </section>
-
-      <!-- Informasi terkini & jadwal -->
-      <div class="home-grid-2">
-        <section class="ds-card">
-          <div class="ds-card-head">
-            <div>
-              <span class="ds-eyebrow">Informasi</span>
-              <h2 class="ds-section-title">Informasi Terkini</h2>
-              <p class="ds-section-sub">Kegiatan dan pengumuman dinas.</p>
-            </div>
-          </div>
-          <div class="ds-card-body">
-            <ul v-if="news.length" class="home-news">
-              <li v-for="(item, index) in news" :key="item.id" class="home-news-item">
-                <span class="home-news-no">{{ String(index + 1).padStart(2, '0') }}</span>
-                <div class="home-news-body">
-                  <h3 class="home-news-title">{{ item.title }}</h3>
-                  <p class="home-news-desc">{{ item.desc }}</p>
-                  <p v-if="item.date" class="home-news-date">{{ item.date }}</p>
+              <div class="home-info-body">
+                <h3 class="home-info-title">{{ item.title }}</h3>
+                <p class="home-info-desc">{{ item.desc }}</p>
+                <div class="home-info-meta">
+                  <span class="home-tag" :class="tagClass(item.tag)">{{ item.tag || 'INFORMASI' }}</span>
+                  <span class="home-info-date">{{ item.date }}</span>
                 </div>
-              </li>
-            </ul>
-            <div v-else class="ds-empty">Belum ada informasi terbaru saat ini.</div>
-          </div>
+              </div>
+            </li>
+          </ul>
         </section>
 
-        <section class="ds-card">
-          <div class="ds-card-head">
-            <div>
-              <span class="ds-eyebrow">Jadwal</span>
-              <h2 class="ds-section-title">Jadwal Kegiatan</h2>
-              <p class="ds-section-sub">Kegiatan yang dipublikasikan melalui portal.</p>
-            </div>
-            <button class="ds-link" type="button" @click="go('/jadwal')">Semua jadwal &rarr;</button>
+        <!-- Pimpinan -->
+        <section class="home-leader">
+          <div class="home-leader-head">
+            <h2 class="home-panel-title">Pimpinan</h2>
+            <span class="home-leader-caption">Kepala Dinas &amp; Kepala Bidang</span>
           </div>
-          <div class="ds-card-body">
-            <div v-if="loadingJadwal" class="ds-loading">
-              <span class="ds-spin"></span>
-              Memuat jadwal...
-            </div>
-            <div v-else-if="jadwalError" class="ds-callout ds-callout--red">
-              <span>{{ jadwalError }}</span>
-              <button class="ds-btn ds-btn--sm ds-btn--outline ds-right" type="button" @click="loadJadwal">
-                Coba lagi
-              </button>
-            </div>
-            <div v-else-if="!jadwal.length" class="ds-empty">
-              Belum ada jadwal kegiatan yang dipublikasikan.
-            </div>
-            <ul v-else class="home-jadwal">
-              <li v-for="row in jadwal" :key="row.id" class="home-jadwal-item">
-                <div class="home-jadwal-date">
-                  <span class="home-jadwal-day">{{ dayOf(row.tanggal) }}</span>
-                  <span class="home-jadwal-month">{{ monthOf(row.tanggal) }}</span>
-                </div>
-                <div class="home-jadwal-body">
-                  <h3 class="home-jadwal-title">{{ row.nama_kegiatan }}</h3>
-                  <p class="home-jadwal-meta">
-                    {{ jamText(row.jam) }} &middot; {{ pesertaText(row.jumlah_peserta) }}
-                  </p>
-                  <p v-if="keteranganText(row.keterangan)" class="home-jadwal-note">
-                    {{ keteranganText(row.keterangan) }}
-                  </p>
-                  <a
-                    v-if="row.link_pendaftaran"
-                    class="ds-link"
-                    :href="row.link_pendaftaran"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    Daftar sekarang &rarr;
-                  </a>
-                  <span v-else class="ds-badge ds-badge--gray">Pendaftaran belum dibuka</span>
-                </div>
-              </li>
-            </ul>
-            <p v-if="jadwal.length" class="home-jadwal-foot">
-              {{ jadwalFoot }}
-            </p>
+
+          <div class="home-leader-photo">
+            <span>Foto pimpinan</span>
           </div>
+
+          <div class="home-leader-info">
+            <strong>{{ leader.role }}</strong>
+            <span>{{ leader.unit }}</span>
+          </div>
+
+          <div class="home-leader-dots" role="tablist" aria-label="Pilih pimpinan">
+            <button
+              v-for="(item, index) in leaders"
+              :key="item.role"
+              type="button"
+              class="home-leader-dot"
+              :class="{ 'is-active': leaderIndex === index }"
+              :aria-label="`Tampilkan ${item.role}`"
+              :aria-selected="leaderIndex === index"
+              @click="leaderIndex = index"
+            ></button>
+          </div>
+          <p class="home-leader-hint">Geser atau tekan untuk melihat pimpinan lainnya</p>
         </section>
       </div>
 
-      <!-- Profil instansi -->
-      <section class="home-section">
-        <div class="home-section-head">
+      <!-- Layanan -->
+      <section class="home-layanan">
+        <div class="home-layanan-head">
           <div>
-            <span class="ds-eyebrow">Profil</span>
-            <h2 class="ds-section-title">Profil Instansi</h2>
-            <p class="ds-section-sub">Dokumen dasar pelayanan dan tata kelola dinas.</p>
+            <h2 class="home-layanan-title">Layanan DISKOPUMKER</h2>
+            <p class="home-layanan-sub">Pilih bidang untuk masuk ke halamannya.</p>
           </div>
+          <span class="home-layanan-count">6 bidang</span>
         </div>
-        <div class="home-profil-grid">
+
+        <div class="home-bidang-grid">
           <button
-            v-for="item in profil"
-            :key="item.to"
-            class="home-profil"
+            v-for="card in bidangCards"
+            :key="card.key"
             type="button"
-            @click="go(item.to)"
+            class="home-bidang"
+            @click="go(card.to)"
           >
-            <span class="home-profil-title">{{ item.label }}</span>
-            <span class="home-profil-desc">{{ item.desc }}</span>
-            <span class="home-profil-arrow" aria-hidden="true">&rarr;</span>
+            <span class="home-bidang-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path v-for="path in card.paths" :key="path" :d="path" />
+              </svg>
+            </span>
+            <span class="home-bidang-arrow" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </span>
+
+            <h3 class="home-bidang-name">{{ card.name }}</h3>
+            <p class="home-bidang-desc">{{ card.summary }}</p>
+            <span class="home-bidang-link">
+              Buka bidang
+              <span class="home-bidang-link-arrow" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+            </span>
           </button>
         </div>
       </section>
 
-      <!-- Lokasi & kontak -->
-      <section class="home-section">
-        <div class="home-section-head">
-          <div>
-            <span class="ds-eyebrow">Kunjungi</span>
-            <h2 class="ds-section-title">Lokasi &amp; Kontak</h2>
-            <p class="ds-section-sub">Kantor Dinas Koperasi Usaha Mikro dan Tenaga Kerja Kota Banjarmasin.</p>
-          </div>
+      <!-- Lokasi -->
+      <section class="home-lokasi">
+        <div class="home-map">
+          <iframe
+            src="https://maps.google.com/maps?q=Dinas%20Koperasi%20Usaha%20Mikro%20Dan%20Tenaga%20Kerja%20Kota%20Banjarmasin%2C%20Jl.%20Pramuka%20Banjarmasin&t=&z=17&ie=UTF8&iwloc=&hl=id&output=embed"
+            title="Lokasi DISKOPUMKER Kota Banjarmasin"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <span class="home-map-label">Peta Lokasi</span>
+          <a
+            class="home-map-link"
+            href="https://maps.app.goo.gl/TdmgmQwcqjgdUAWh7"
+            target="_blank"
+            rel="noopener"
+          >
+            Buka di Google Maps
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </a>
         </div>
 
-        <div class="home-grid-2 home-lokasi">
-          <div class="home-map">
-            <iframe
-              src="https://maps.google.com/maps?q=Dinas%20Koperasi%20Usaha%20Mikro%20Dan%20Tenaga%20Kerja%20Kota%20Banjarmasin%2C%20Jl.%20Pramuka%20Banjarmasin&t=&z=17&ie=UTF8&iwloc=&hl=id&output=embed"
-              title="Lokasi DISKOPUMKER Kota Banjarmasin"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
-            <a
-              class="home-map-link ds-btn ds-btn--sm ds-btn--outline"
-              href="https://maps.app.goo.gl/TdmgmQwcqjgdUAWh7"
-              target="_blank"
-              rel="noopener"
-            >
-              Buka di Google Maps
-            </a>
-          </div>
+        <aside class="home-kantor">
+          <h2 class="home-kantor-title">Lokasi Kantor</h2>
+          <strong class="home-kantor-name">
+            Dinas Koperasi, Usaha Mikro dan Tenaga Kerja Kota Banjarmasin
+          </strong>
+          <p class="home-kantor-address">
+            Jl. Pramuka Komp. Semanda, Sungai Lulut, Kec. Banjarmasin Timur,
+            Kota Banjarmasin, Kalimantan Selatan 70653
+          </p>
 
-          <div class="home-kontak">
-            <div class="ds-card home-kontak-card">
-              <div class="ds-card-body">
-                <h3 class="home-kontak-title">Alamat</h3>
-                <p class="home-kontak-text">
-                  Jl. Pramuka Komp. Semanda, Kec. Banjarmasin Timur,
-                  Kota Banjarmasin, Kalimantan Selatan
-                </p>
-                <dl class="home-kontak-list">
-                  <div>
-                    <dt>Telepon</dt>
-                    <dd>085287564751</dd>
-                  </div>
-                  <div>
-                    <dt>Situs</dt>
-                    <dd>
-                      <a href="https://diskopumker.banjarmasinkota.go.id" target="_blank" rel="noopener">
-                        diskopumker.banjarmasinkota.go.id
-                      </a>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Instagram</dt>
-                    <dd>
-                      <a href="https://instagram.com/diskopumkerbanjarmasin" target="_blank" rel="noopener">
-                        @diskopumkerbanjarmasin
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
-              </div>
+          <dl class="home-kantor-list">
+            <div>
+              <dt>Jam layanan</dt>
+              <dd>Senin &ndash; Jumat, 08.00 &ndash; 15.00</dd>
             </div>
-
-            <div class="ds-card ds-card--dark home-pengaduan">
-              <div class="ds-card-body">
-                <h3 class="home-pengaduan-title">Pengaduan Hubungan Industrial</h3>
-                <p class="home-pengaduan-text">
-                  Sampaikan pengaduan perselisihan kerja atau jaminan sosial. Nomor tiket
-                  dipakai untuk melacak tindak lanjut tanpa menampilkan identitas pelapor.
-                </p>
-                <div class="home-pengaduan-actions">
-                  <button class="ds-btn ds-btn--primary ds-btn--sm" type="button" @click="go('/pengaduan')">
-                    Kirim Pengaduan
-                  </button>
-                  <button class="ds-btn ds-btn--ghost-light ds-btn--sm" type="button" @click="go('/pengaduan/lacak')">
-                    Lacak Tiket
-                  </button>
-                </div>
-              </div>
+            <div>
+              <dt>Telepon</dt>
+              <dd>0852 8756 4751</dd>
             </div>
-          </div>
-        </div>
+            <div>
+              <dt>Email</dt>
+              <dd>diskopumker@banjarmasinkota.go.id</dd>
+            </div>
+          </dl>
+        </aside>
       </section>
     </main>
   </PortalPublicLayout>
@@ -289,99 +197,55 @@
 <script>
 import PortalPublicLayout from './public/PortalPublicLayout.vue'
 import { infoTerbaru } from '../data/infoTerbaru.js'
-import {
-  PORTAL_BIDANG_LOADERS,
-  getJadwalRingkas,
-  fmtNum,
-  fmtPct,
-  jamText,
-  pesertaText,
-  keteranganText
-} from './public/portalApi'
+import { PORTAL_BIDANG_LOADERS, fmtNum } from './public/portalApi'
 
 const BIDANG_META = [
   {
     key: 'sekretariat',
     name: 'Sekretariat',
-    tag: 'Layanan',
-    desc: 'Administrasi dinas, kepegawaian, dan struktur organisasi.',
+    desc: 'Data pegawai ASN, struktur organisasi, dan layanan administrasi.',
     to: '/sekretariat',
-    accent: 'navy',
-    paths: ['M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z']
+    paths: ['M8 6h13', 'M8 12h13', 'M8 18h13', 'M3 6h.01', 'M3 12h.01', 'M3 18h.01']
+  },
+  {
+    key: 'koperasi',
+    name: 'Koperasi',
+    desc: 'Kelembagaan koperasi, kelompok usaha, dan statistik anggota.',
+    to: '/koperasi',
+    paths: ['M6 3h12l4 6-10 12L2 9z', 'M2 9h20', 'M12 3l4 6-4 12-4-12z']
   },
   {
     key: 'umkm',
     name: 'Usaha Mikro',
-    tag: 'Data',
     desc: 'Pendataan UMKM, sektor usaha, dan rasio kewirausahaan.',
     to: '/umkm',
-    accent: 'red',
-    paths: ['M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', 'M9 22V12h6v10']
+    paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z', 'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z']
   },
   {
     key: 'p3tk',
     name: 'P3TK',
-    tag: 'Data',
-    desc: 'Pembinaan, pelatihan, dan penempatan tenaga kerja.',
+    desc: 'Pencari kerja, pekerja migran, penempatan, dan BKK.',
     to: '/p3tk',
-    accent: 'navy',
+    paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M12 6v6l4 2']
+  },
+  {
+    key: 'blk',
+    name: 'UPTD BLK',
+    desc: 'Pelatihan kerja, sertifikasi, dan penelusuran alumni.',
+    to: '/blk',
     paths: [
-      'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2',
-      'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
-      'M23 21v-2a4 4 0 0 0-3-3.87',
-      'M16 3.13a4 4 0 0 1 0 7.75'
+      'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      'M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'
     ]
   },
   {
     key: 'phijs',
     name: 'Hubungan & Jamsos',
-    tag: 'Data',
-    desc: 'Hubungan industrial, PP/PKB, dan jaminan sosial tenaga kerja.',
+    desc: 'Data PHIJS dan pengaduan perselisihan hubungan industrial.',
     to: '/phijs',
-    accent: 'green',
-    paths: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z']
-  },
-  {
-    key: 'koperasi',
-    name: 'Koperasi',
-    tag: 'Data',
-    desc: 'Kelembagaan koperasi, kelompok usaha, dan statistik anggota.',
-    to: '/koperasi',
-    accent: 'navy',
-    paths: [
-      'M3 21h18',
-      'M3 10h18',
-      'M5 6l7-3 7 3',
-      'M4 10v11',
-      'M20 10v11',
-      'M8 14v3',
-      'M12 14v3',
-      'M16 14v3'
-    ]
-  },
-  {
-    key: 'blk',
-    name: 'UPTD BLK',
-    tag: 'Layanan',
-    desc: 'Balai latihan kerja: program, peserta, dan penelusuran alumni.',
-    to: '/blk',
-    accent: 'red',
-    paths: [
-      'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'
-    ]
+    paths: ['M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8', 'M23 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75']
   }
 ]
-
-const PROFIL_LINKS = [
-  { label: 'Visi dan Misi', desc: 'Arah pembangunan koperasi dan tenaga kerja.', to: '/profil/visi-misi' },
-  { label: 'Struktur Organisasi', desc: 'Susunan unit kerja dan pejabat dinas.', to: '/profil/struktur-organisasi' },
-  { label: 'Motto Pelayanan', desc: 'Semboyan pelayanan harian dinas.', to: '/profil/motto-pelayanan' },
-  { label: 'Tata Nilai Pelayanan', desc: 'Nilai yang dipegang seluruh pegawai.', to: '/profil/tata-nilai-pelayanan' },
-  { label: 'Tata Tertib Pegawai', desc: 'Aturan kedisiplinan aparatur dinas.', to: '/profil/tata-tertib-pegawai' },
-  { label: 'Kode Etik Pegawai', desc: 'Etika profesi pegawai dinas.', to: '/profil/kode-etik-pegawai' }
-]
-
-const EMPTY_STAT = { value: '—', label: 'belum tersedia' }
 
 export default {
   name: 'PublicDashboard',
@@ -389,113 +253,52 @@ export default {
   data() {
     return {
       ringkasan: {},
-      jadwal: [],
-      jadwalTotal: 0,
-      loadingJadwal: true,
-      jadwalError: '',
-      news: infoTerbaru,
-      profil: PROFIL_LINKS
+      news: infoTerbaru.slice(0, 3),
+      leaderIndex: 0,
+      leaders: [
+        { role: 'Kepala Dinas', unit: 'Diskopumker Kota Banjarmasin' },
+        { role: 'Sekretaris', unit: 'Sekretariat Dinas' },
+        { role: 'Kepala Bidang', unit: 'Bidang Koperasi & Usaha Mikro' }
+      ]
     }
   },
   computed: {
-    adaGagal() {
-      return Object.values(this.ringkasan).some((item) => item.state === 'error')
-    },
     bidangCards() {
       return BIDANG_META.map((meta) => this.buildCard(meta))
     },
-    jadwalFoot() {
-      const total = this.jadwalTotal
-      const shown = this.jadwal.length
-      if (total > shown) {
-        return `Menampilkan ${shown} dari ${fmtNum(total)} jadwal terdekat. Lihat semua jadwal untuk daftar lengkap.`
-      }
-      return shown === 1
-        ? 'Satu jadwal dipublikasikan saat ini. Jadwal berikutnya akan tampil di sini.'
-        : 'Seluruh jadwal yang dipublikasikan sudah ditampilkan.'
+    leader() {
+      return this.leaders[this.leaderIndex] || this.leaders[0]
     }
   },
   created() {
     this.loadRingkasan()
-    this.loadJadwal()
   },
   methods: {
-    fmtNum,
-    fmtPct,
-    jamText,
-    pesertaText,
-    keteranganText,
     go(path) {
       if (this.$route.fullPath !== path) this.$router.push(path)
     },
-    dayOf(value) {
-      const parts = String(value == null ? '' : value).slice(0, 10).split('-')
-      return parts.length === 3 ? String(Number(parts[2])) : '–'
-    },
-    monthOf(value) {
-      const parts = String(value == null ? '' : value).slice(0, 10).split('-')
-      if (parts.length !== 3) return ''
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
-      const label = months[Number(parts[1]) - 1] || ''
-      return `${label} ${parts[0]}`.trim()
+    tagClass(tag) {
+      const key = String(tag || '').toLowerCase()
+      if (key === 'jadwal') return 'home-tag--jadwal'
+      if (key === 'statistik') return 'home-tag--statistik'
+      if (key === 'blk') return 'home-tag--blk'
+      if (key === 'kegiatan') return 'home-tag--kegiatan'
+      return 'home-tag--default'
     },
     buildCard(meta) {
       const entry = this.ringkasan[meta.key]
-      const base = {
-        ...meta,
-        state: 'loading',
-        primary: { value: '—', label: 'memuat data' },
-        secondary: { value: '—', label: 'memuat data' },
-        note: 'Memuat ringkasan bidang...'
-      }
-      if (!entry) return base
-      if (entry.state === 'error') {
-        return {
-          ...base,
-          state: 'error',
-          primary: EMPTY_STAT,
-          secondary: EMPTY_STAT,
-          note: entry.error || 'Data bidang belum dapat dimuat.'
+      let summary = meta.desc
+
+      if (entry && entry.state === 'ready' && entry.data) {
+        const d = entry.data
+        if (meta.key === 'koperasi') {
+          summary = `${fmtNum(d.koperasi)} koperasi · ${fmtNum(d.aktif)} aktif`
+        } else if (meta.key === 'umkm') {
+          summary = `${fmtNum(d.umkm)} UMKM${d.rasioText ? ` · rasio ${d.rasioText}` : ''}`
         }
       }
-      if (entry.state !== 'ready' || !entry.data) return base
 
-      const d = entry.data
-      const card = { ...base, state: 'ready', note: '' }
-
-      if (meta.key === 'sekretariat') {
-        card.primary = { value: fmtNum(d.pegawai), label: 'pegawai' }
-        card.secondary = { value: fmtNum(d.unit), label: 'unit kerja' }
-        card.note = 'Data kepegawaian publik, tanpa NIP dan kontak pribadi.'
-      } else if (meta.key === 'umkm') {
-        card.primary = { value: fmtNum(d.umkm), label: 'usaha mikro' }
-        card.secondary = { value: d.rasioText || '—', label: 'rasio kewirausahaan' }
-        card.note = d.tahun
-          ? `Tahun ${d.tahun} · ${fmtNum(d.penduduk)} penduduk`
-          : 'Periode belum tercatat.'
-      } else if (meta.key === 'p3tk') {
-        card.primary = { value: fmtNum(d.pencaker), label: 'pencari kerja' }
-        card.secondary = { value: `${fmtNum(d.laki)} / ${fmtNum(d.perempuan)}`, label: 'laki-laki / perempuan' }
-        card.note = d.tahun ? `Tahun ${d.tahun}` : 'Periode belum tercatat.'
-      } else if (meta.key === 'phijs') {
-        card.primary = { value: fmtNum(d.perusahaan), label: 'perusahaan' }
-        card.secondary = { value: fmtNum(d.tenagaKerja), label: 'tenaga kerja' }
-        card.note = d.label
-          ? `Periode ${d.label} · PP ${fmtNum(d.pp)} · PKB ${fmtNum(d.pkb)}`
-          : 'Periode belum tercatat.'
-      } else if (meta.key === 'koperasi') {
-        card.primary = { value: fmtNum(d.koperasi), label: 'koperasi' }
-        card.secondary = { value: fmtNum(d.aktif), label: 'aktif' }
-        const persen = d.persenAktif != null ? ` · ${fmtPct(d.persenAktif)} aktif` : ''
-        card.note = d.label ? `Periode ${d.label}${persen}` : 'Periode belum tercatat.'
-      } else if (meta.key === 'blk') {
-        card.primary = { value: fmtNum(d.peserta), label: 'peserta pelatihan' }
-        card.secondary = { value: fmtNum(d.jp), label: 'orang-JP' }
-        const rentang = d.dari && d.sampai ? `${d.dari}–${d.sampai}` : 'rentang belum tercatat'
-        card.note = `${rentang} · ${fmtNum(d.program)} program`
-      }
-
-      return card
+      return { ...meta, summary }
     },
     async loadRingkasan() {
       const keys = Object.keys(PORTAL_BIDANG_LOADERS)
@@ -525,22 +328,6 @@ export default {
           }
         })
       )
-    },
-    async loadJadwal() {
-      this.loadingJadwal = true
-      this.jadwalError = ''
-      try {
-        const rows = await getJadwalRingkas()
-        const sorted = rows
-          .slice()
-          .sort((a, b) => String(a.tanggal || '').localeCompare(String(b.tanggal || '')))
-        this.jadwalTotal = sorted.length
-        this.jadwal = sorted.slice(0, 3)
-      } catch (err) {
-        this.jadwalError = (err && err.message) || 'Jadwal kegiatan belum dapat dimuat.'
-      } finally {
-        this.loadingJadwal = false
-      }
     }
   }
 }
@@ -551,10 +338,10 @@ export default {
 .home-hero {
   position: relative;
   background:
-    radial-gradient(1000px 460px at 50% -8%, #2a2b2e 0%, rgba(42, 43, 46, 0) 62%),
-    linear-gradient(165deg, #17181b 0%, #131315 55%, #101012 100%);
+    radial-gradient(1100px 480px at 50% -10%, #2b2c2f 0%, rgba(43, 44, 47, 0) 64%),
+    linear-gradient(168deg, #17181b 0%, #131315 58%, #101012 100%);
   color: #fff;
-  padding: 158px 0 112px;
+  padding: 196px 0 96px;
   overflow: hidden;
 }
 
@@ -566,88 +353,69 @@ export default {
 }
 
 .home-hero-badge {
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 999px;
-  padding: 7px 18px;
-  font-size: 11px;
-  letter-spacing: 0.2px;
-  color: rgba(255, 255, 255, 0.82);
-  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 26px;
 }
 
 .home-hero-title {
-  font-size: 44px;
+  width: 100%;
+  font-size: clamp(32px, 3.6vw, 48px);
   font-weight: 700;
-  letter-spacing: 1.2px;
-  line-height: 1.14;
+  letter-spacing: 0.6px;
+  line-height: 1.3;
   margin: 0;
-  max-width: 900px;
+  max-width: 920px;
   text-transform: uppercase;
 }
 
 .home-hero-sub {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 2.4px;
-  margin: 16px 0 0;
-  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 3.4px;
+  margin: 20px 0 0;
+  color: rgba(255, 255, 255, 0.92);
   text-transform: uppercase;
 }
 
 .home-hero-sub .is-dim {
-  color: rgba(255, 255, 255, 0.32);
-  margin: 0 8px;
+  color: rgba(255, 255, 255, 0.36);
+  margin: 0 10px;
 }
 
 .home-hero-desc {
-  font-size: 13.5px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.66);
-  margin: 16px 0 0;
-  max-width: 620px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 18px 0 0;
+  max-width: 580px;
 }
 
-.home-hero-actions {
-  display: flex;
+.home-hero-cta {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
+  gap: 9px;
   margin-top: 28px;
+  background: var(--ds-red);
+  color: #fff;
+  border: 0;
+  border-radius: 5px;
+  padding: 12px 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.home-hero-meta {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 30px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.home-hero-meta li {
-  position: relative;
-}
-
-.home-hero-meta li + li::before {
-  content: '';
-  position: absolute;
-  left: -12px;
-  top: 50%;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-50%);
-}
-
-.home-hero-meta strong {
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 700;
+.home-hero-cta:hover {
+  background: var(--ds-red-dark);
+  transform: translateY(-1px);
 }
 
 .home-hero-curve {
@@ -655,43 +423,268 @@ export default {
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 52px;
-  background: var(--ds-bg);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  width: 100%;
+  height: 28px;
+  display: block;
 }
 
 /* ---------- Isi halaman ---------- */
 .home-body {
-  padding-top: 4px;
-  padding-bottom: 64px;
+  padding-top: 88px;
+  padding-bottom: 72px;
 }
 
-.home-section {
-  margin-top: 34px;
+/* Informasi & pimpinan */
+.home-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
 }
 
-.home-section-head {
+.home-panel {
+  background: #fbfbf7;
+  border: 1px solid var(--ds-line-soft);
+  border-radius: 12px;
+  padding: 22px 22px 16px;
+}
+
+.home-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.home-panel-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.home-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  cursor: pointer;
+}
+
+.home-more:hover {
+  color: var(--ds-red);
+}
+
+.home-info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid var(--ds-line-soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.home-info-thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: 8px;
+  background: var(--ds-surface-muted);
+  color: #b8b8ad;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.home-info-body {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.home-info-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.home-info-desc {
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--ds-muted);
+  margin: 3px 0 0;
+}
+
+.home-info-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+
+.home-tag {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: var(--ds-surface-muted);
+  color: var(--ds-muted);
+}
+
+.home-tag--jadwal,
+.home-tag--kegiatan {
+  background: var(--ds-amber-bg);
+  color: var(--ds-amber);
+}
+
+.home-tag--statistik {
+  background: var(--ds-green-soft);
+  color: var(--ds-green-dark);
+}
+
+.home-tag--blk {
+  background: #e4eaf4;
+  color: var(--ds-navy-soft);
+}
+
+.home-info-date {
+  font-size: 9.5px;
+  color: var(--ds-muted-2);
+}
+
+/* Pimpinan */
+.home-leader {
+  background: var(--ds-bg-2);
+  border-radius: 12px;
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-leader-head {
+  margin-bottom: 14px;
+}
+
+.home-leader-caption {
+  display: block;
+  margin-top: 3px;
+  font-size: 9.5px;
+  color: var(--ds-muted-2);
+}
+
+.home-leader-photo {
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  background: #e5e5db;
+  color: #a8a89d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  text-align: center;
+  padding: 10px;
+}
+
+.home-leader-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 14px;
+}
+
+.home-leader-info strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+
+.home-leader-info span {
+  font-size: 9.5px;
+  color: var(--ds-muted);
+}
+
+.home-leader-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.home-leader-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #cbcbc2;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.home-leader-dot.is-active {
+  background: var(--ds-green);
+}
+
+.home-leader-hint {
+  font-size: 8.5px;
+  line-height: 1.5;
+  color: var(--ds-muted-2);
+  margin: 12px 0 0;
+}
+
+/* ---------- Layanan ---------- */
+.home-layanan {
+  margin-top: 52px;
+}
+
+.home-layanan-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 18px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
-.home-section-head h2 {
-  margin: 4px 0 0;
+.home-layanan-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--ds-ink);
+  margin: 0;
 }
 
-.home-catatan {
-  margin-top: 14px;
+.home-layanan-sub {
+  font-size: 11.5px;
+  color: var(--ds-muted);
+  margin: 5px 0 0;
 }
 
-.home-catatan strong {
-  flex-shrink: 0;
+.home-layanan-count {
+  font-size: 10.5px;
+  color: var(--ds-muted-2);
+  padding-bottom: 3px;
 }
 
-/* ---------- Kartu bidang ---------- */
 .home-bidang-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -702,464 +695,210 @@ export default {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-line-soft);
-  border-radius: var(--ds-radius);
-  box-shadow: var(--ds-shadow);
-  padding: 20px 20px 18px;
-  overflow: hidden;
-  text-align: left;
-}
-
-.home-bidang::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--ds-navy);
-}
-
-.home-bidang.is-red::before {
+  align-items: flex-start;
+  min-height: 172px;
   background: var(--ds-red);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 20px 20px 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-.home-bidang.is-green::before {
-  background: var(--ds-green);
-}
-
-.home-bidang.is-error::before {
-  background: var(--ds-line-strong);
-}
-
-.home-bidang-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+.home-bidang:hover {
+  background: var(--ds-red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(185, 58, 43, 0.24);
 }
 
 .home-bidang-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: #e4eaf4;
-  color: var(--ds-navy);
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
 
-.home-bidang.is-red .home-bidang-icon {
-  background: var(--ds-red-soft);
-  color: var(--ds-red);
-}
-
-.home-bidang.is-green .home-bidang-icon {
-  background: var(--ds-green-soft);
-  color: var(--ds-green-dark);
+.home-bidang-arrow {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .home-bidang-name {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
-  color: var(--ds-ink);
   letter-spacing: -0.2px;
-  margin: 14px 0 0;
+  margin: 20px 0 0;
 }
 
 .home-bidang-desc {
   font-size: 11.5px;
-  line-height: 1.6;
-  color: var(--ds-muted);
-  margin: 4px 0 0;
-}
-
-.home-bidang-stats {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--ds-line-soft);
-}
-
-.home-bidang-stat {
-  min-width: 0;
-}
-
-.home-bidang-value {
-  display: block;
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: -0.6px;
-  line-height: 1.15;
-  color: var(--ds-ink);
-}
-
-.home-bidang-stat--sm .home-bidang-value {
-  font-size: 15px;
-  letter-spacing: -0.2px;
-  padding-top: 6px;
-  color: var(--ds-text);
-}
-
-.home-bidang.is-loading .home-bidang-value {
-  color: var(--ds-muted-2);
-}
-
-.home-bidang-label {
-  display: block;
-  font-size: 10.5px;
-  line-height: 1.4;
-  color: var(--ds-muted);
-  margin-top: 3px;
-}
-
-.home-bidang-note {
-  font-size: 10.5px;
-  line-height: 1.55;
-  color: var(--ds-muted-2);
-  margin: 12px 0 0;
-  min-height: 32px;
-}
-
-.home-bidang.is-error .home-bidang-note {
-  color: var(--ds-amber);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 6px 0 0;
 }
 
 .home-bidang-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   margin-top: auto;
-  padding-top: 12px;
-  font-size: 12px;
-  align-self: flex-start;
-}
-
-/* ---------- Informasi & jadwal ---------- */
-.home-grid-2 {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 16px;
-  align-items: stretch;
-  margin-top: 34px;
-}
-
-.home-news {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.home-news-item {
-  display: flex;
-  gap: 14px;
-  padding: 14px 0;
-  border-top: 1px solid var(--ds-line-soft);
-}
-
-.home-news-item:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.home-news-item:last-child {
-  padding-bottom: 0;
-}
-
-.home-news-no {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ds-muted-2);
-  letter-spacing: 0.6px;
-  padding-top: 2px;
-  flex-shrink: 0;
-}
-
-.home-news-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ds-ink);
-  margin: 0;
-  line-height: 1.45;
-}
-
-.home-news-desc {
-  font-size: 11.5px;
-  line-height: 1.6;
-  color: var(--ds-muted);
-  margin: 3px 0 0;
-}
-
-.home-news-date {
+  padding-top: 18px;
   font-size: 10.5px;
-  font-weight: 600;
-  color: var(--ds-red);
-  margin: 6px 0 0;
-}
-
-.home-jadwal {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.home-jadwal-item {
-  display: flex;
-  gap: 14px;
-  padding: 14px 0;
-  border-top: 1px solid var(--ds-line-soft);
-}
-
-.home-jadwal-item:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.home-jadwal-date {
-  width: 54px;
-  flex-shrink: 0;
-  border: 1px solid var(--ds-line);
-  border-radius: var(--ds-radius-sm);
-  padding: 8px 4px;
-  text-align: center;
-  background: var(--ds-surface-muted);
-}
-
-.home-jadwal-day {
-  display: block;
-  font-size: 18px;
   font-weight: 700;
-  color: var(--ds-ink);
-  line-height: 1.1;
+  color: #fff;
 }
 
-.home-jadwal-month {
-  display: block;
-  font-size: 9.5px;
-  font-weight: 600;
-  color: var(--ds-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  margin-top: 2px;
-}
-
-.home-jadwal-body {
-  min-width: 0;
-}
-
-.home-jadwal-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ds-ink);
-  margin: 0;
-  line-height: 1.45;
-}
-
-.home-jadwal-meta {
-  font-size: 11px;
-  color: var(--ds-muted);
-  margin: 3px 0 0;
-}
-
-.home-jadwal-note {
-  font-size: 11px;
-  line-height: 1.6;
-  color: var(--ds-muted);
-  margin: 6px 0 0;
-}
-
-.home-jadwal-body .ds-link,
-.home-jadwal-body .ds-badge {
-  margin-top: 8px;
-  font-size: 11px;
-}
-
-.home-jadwal-foot {
-  margin: 16px 0 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--ds-line-soft);
-  font-size: 10.5px;
-  line-height: 1.6;
-  color: var(--ds-muted-2);
-}
-
-/* ---------- Profil instansi ---------- */
-.home-profil-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.home-profil {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-line-soft);
-  border-radius: var(--ds-radius);
-  padding: 15px 40px 15px 16px;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: var(--ds-shadow);
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-
-.home-profil:hover {
-  border-color: var(--ds-line-strong);
-  transform: translateY(-1px);
-}
-
-.home-profil-title {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--ds-ink);
-}
-
-.home-profil-desc {
-  font-size: 11px;
-  line-height: 1.55;
-  color: var(--ds-muted);
-}
-
-.home-profil-arrow {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--ds-red);
-  font-size: 14px;
-  font-weight: 700;
+.home-bidang-link-arrow {
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
 }
 
 /* ---------- Lokasi ---------- */
 .home-lokasi {
-  margin-top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 40px;
 }
 
 .home-map {
   position: relative;
-  min-height: 360px;
-  border-radius: var(--ds-radius);
+  min-height: 308px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--ds-line-soft);
-  background: var(--ds-surface);
-  box-shadow: var(--ds-shadow);
+  background: #e9e8e0;
 }
 
 .home-map iframe {
   position: absolute;
-  top: -48px;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: calc(100% + 48px);
+  height: 100%;
   border: 0;
+}
+
+.home-map-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ds-muted);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 9.5px;
+  font-weight: 600;
 }
 
 .home-map-link {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: #fff;
+  color: var(--ds-ink);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(15, 28, 49, 0.14);
 }
 
-.home-kontak {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.home-map-link:hover {
+  color: var(--ds-red);
 }
 
-.home-kontak-card {
-  flex: 1;
+.home-kantor {
+  background: var(--ds-bg-2);
+  border-radius: 12px;
+  padding: 24px 24px 14px;
 }
 
-.home-kontak-card .ds-card-body {
-  padding: 20px 22px 22px;
-}
-
-.home-kontak-title {
-  font-size: 13px;
+.home-kantor-title {
+  font-size: 16px;
   font-weight: 700;
   color: var(--ds-ink);
-  margin: 0 0 6px;
-}
-
-.home-kontak-text {
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--ds-text);
   margin: 0;
 }
 
-.home-kontak-list {
-  margin: 14px 0 0;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--ds-line-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.home-kontak-list div {
-  display: flex;
-  gap: 12px;
-  font-size: 11.5px;
-}
-
-.home-kontak-list dt {
-  width: 74px;
-  flex-shrink: 0;
-  color: var(--ds-muted);
-}
-
-.home-kontak-list dd {
-  margin: 0;
-  color: var(--ds-text);
-  font-weight: 600;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.home-pengaduan-title {
-  font-size: 14px;
+.home-kantor-name {
+  display: block;
+  font-size: 12.5px;
   font-weight: 700;
-  color: #fff;
-  margin: 0 0 6px;
+  line-height: 1.55;
+  color: var(--ds-ink);
+  margin-top: 12px;
 }
 
-.home-pengaduan-text {
-  font-size: 11.5px;
+.home-kantor-address {
+  font-size: 10.5px;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.68);
-  margin: 0;
+  color: var(--ds-muted);
+  margin: 6px 0 0;
 }
 
-.home-pengaduan-actions {
+.home-kantor-list {
+  margin: 18px 0 0;
+  border-top: 1px solid #dcdcd2;
+}
+
+.home-kantor-list div {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #dcdcd2;
+}
+
+.home-kantor-list div:last-child {
+  border-bottom: 0;
+}
+
+.home-kantor-list dt {
+  font-size: 9.5px;
+  color: var(--ds-muted);
+  flex-shrink: 0;
+}
+
+.home-kantor-list dd {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  margin: 0;
+  text-align: right;
+  word-break: break-word;
 }
 
 /* ---------- Responsif ---------- */
-@media (max-width: 1200px) {
-  .home-bidang-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 1100px) {
+  .home-top-grid {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
   }
 
-  .home-profil-grid {
+  .home-bidang-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
   .home-hero {
-    padding: 126px 0 96px;
+    padding: 136px 0 76px;
   }
 
   .home-hero-title {
@@ -1167,54 +906,76 @@ export default {
   }
 
   .home-hero-sub {
-    font-size: 12px;
-    letter-spacing: 1.8px;
+    font-size: 11px;
+    letter-spacing: 2.4px;
   }
 
-  .home-grid-2 {
+  .home-hero-curve {
+    height: 18px;
+  }
+
+  .home-body {
+    padding-top: 56px;
+    padding-bottom: 48px;
+  }
+
+  .home-top-grid,
+  .home-lokasi {
     grid-template-columns: 1fr;
   }
 
-  .home-map {
-    min-height: 280px;
+  .home-leader-photo {
+    aspect-ratio: 16 / 7;
+  }
+
+  .home-layanan {
+    margin-top: 40px;
   }
 }
 
 @media (max-width: 640px) {
   .home-hero {
-    padding: 112px 0 84px;
+    padding: 120px 0 64px;
+  }
+
+  .home-hero-badge {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    padding: 7px 12px;
   }
 
   .home-hero-title {
-    font-size: 23px;
-    letter-spacing: 0.6px;
+    font-size: 24px;
+    letter-spacing: 0.2px;
   }
 
   .home-hero-desc {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
-  .home-hero-meta {
-    gap: 18px;
-    font-size: 10.5px;
-  }
-
-  .home-hero-meta li + li::before {
-    left: -10px;
-  }
-
-  .home-hero-actions .ds-btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .home-bidang-grid,
-  .home-profil-grid {
+  .home-bidang-grid {
     grid-template-columns: 1fr;
   }
 
-  .home-bidang-note {
-    min-height: 0;
+  .home-info-item {
+    gap: 11px;
+  }
+
+  .home-info-thumb {
+    width: 58px;
+    height: 58px;
+  }
+
+  .home-layanan-title {
+    font-size: 20px;
+  }
+
+  .home-map {
+    min-height: 240px;
+  }
+
+  .home-kantor {
+    padding: 20px 18px 10px;
   }
 }
 </style>

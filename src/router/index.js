@@ -4,6 +4,7 @@ import LoginView from '../components/LoginView.vue'
 import UmkmHomeView from '../components/umkm/UmkmHomeView.vue'
 import UmkmLayananView from '../components/umkm/UmkmLayananView.vue'
 import UmkmJadwalView from '../components/umkm/UmkmJadwalView.vue'
+import InformasiView from '../components/public/InformasiView.vue'
 import UmkmGaleriView from '../components/umkm/UmkmGaleriView.vue'
 import UmkmAdminDashboard from '../components/umkm/admin/UmkmAdminDashboard.vue'
 import UmkmAdminDataView from '../components/umkm/admin/UmkmAdminDataView.vue'
@@ -105,6 +106,11 @@ const routes = [
     path: '/jadwal',
     name: 'Jadwal',
     component: UmkmJadwalView
+  },
+  {
+    path: '/informasi',
+    name: 'Informasi',
+    component: InformasiView
   },
   {
     path: '/sekretariat',

@@ -12,7 +12,7 @@
           <p class="pr-side-item-date">{{ item.date }}</p>
         </li>
       </ul>
-      <button class="pr-side-link" type="button" @click="goHome">
+      <button class="pr-side-link" type="button" @click="goInformasi">
         Lihat selengkapnya &rarr;
       </button>
     </div>
@@ -48,8 +48,8 @@ export default {
     }
   },
   methods: {
-    goHome() {
-      if (this.$route.fullPath !== '/') this.$router.push('/')
+    goInformasi() {
+      if (this.$route.fullPath !== '/informasi') this.$router.push('/informasi')
     }
   }
 }
