@@ -95,7 +95,7 @@
       </div>
 
       <!-- Layanan -->
-      <section class="home-layanan">
+      <section id="layanan" class="home-layanan">
         <div class="home-layanan-head">
           <div>
             <h2 class="home-layanan-title">Layanan DISKOPUMKER</h2>

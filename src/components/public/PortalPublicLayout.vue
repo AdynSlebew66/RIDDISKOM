@@ -36,7 +36,7 @@
               type="button"
               class="pp-nav-link"
               :class="{ 'is-active': currentKey === item.key }"
-              @click="go(item.to)"
+              @click="go(item.to, item.scrollTo)"
             >
               {{ item.label }}
             </button>
@@ -129,7 +129,7 @@ export default {
       menu: [
         { to: '/', label: 'Beranda', key: 'beranda' },
         { to: '/informasi', label: 'Informasi', key: 'informasi' },
-        { to: '/layanan', label: 'Layanan', key: 'layanan' }
+        { to: '/', label: 'Layanan', key: 'layanan', scrollTo: 'layanan' }
       ],
       profilMenu: [
         { to: '/profil/visi-misi', label: 'Visi dan Misi' },
@@ -159,10 +159,26 @@ export default {
     }
   },
   methods: {
-    go(path) {
+    go(path, scrollTo) {
       this.menuOpen = false
       this.profilOpen = false
+
+      if (scrollTo) {
+        if (this.$route.path === '/') {
+          this.scrollToSection(scrollTo)
+        } else {
+          this.$router.push('/').then(() => {
+            this.$nextTick(() => this.scrollToSection(scrollTo))
+          })
+        }
+        return
+      }
+
       if (this.$route.fullPath !== path) this.$router.push(path)
+    },
+    scrollToSection(id) {
+      const section = document.getElementById(id)
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
 }
