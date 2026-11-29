@@ -300,6 +300,11 @@ const routes = [
     component: UmkmAdminJadwalView
   },
   {
+    path: '/admin/super',
+    name: 'AdminSuper',
+    component: () => import('../components/SuperAdminHomeView.vue')
+  },
+  {
     path: '/admin/pegawai',
     redirect: '/admin/sekretariat/pegawai'
   },

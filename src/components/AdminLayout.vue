@@ -190,7 +190,27 @@ const SECTIONS = {
         { to: '/admin/koperasi/import', label: 'Import / Export', icon: ICON_UPLOAD }
       ]
     }
+  ],
+  super: [
+    {
+      title: 'MODUL',
+      items: [
+        { to: '/admin/super', label: 'Semua Modul', icon: ICON_DASHBOARD, exact: true },
+        { to: '/admin/sekretariat', label: 'Sekretariat', icon: ICON_USER },
+        { to: '/admin/koperasi', label: 'Bidang Koperasi', icon: ICON_LAYERS },
+        { to: '/admin/umkm', label: 'Bidang Usaha Mikro', icon: ICON_DATABASE },
+        { to: '/admin/p3tk', label: 'Bidang P3TK', icon: ICON_BRIEFCASE },
+        { to: '/admin/blk', label: 'UPTD BLK', icon: ICON_CALENDAR },
+        { to: '/admin/phijs', label: 'Bidang PHIJS', icon: ICON_DIAMOND }
+      ]
+    }
   ]
+}
+
+// Pintasan kembali ke halaman "Semua Modul" saat super admin sedang di modul bidang.
+const SUPER_SHORTCUT = {
+  title: 'SUPER ADMIN',
+  items: [{ to: '/admin/super', label: 'Semua Modul', icon: ICON_LAYERS, exact: true }]
 }
 
 const PROFILE_NAMES = {
@@ -199,7 +219,8 @@ const PROFILE_NAMES = {
   phijs: 'Admin Hubungan & Jamsos',
   pegawai: 'Admin Sekretariat',
   blk: 'Admin BLK',
-  koperasi: 'Admin Koperasi'
+  koperasi: 'Admin Koperasi',
+  super: 'Super Admin'
 }
 
 const PUBLIC_PATHS = {
@@ -208,7 +229,8 @@ const PUBLIC_PATHS = {
   phijs: '/phijs',
   pegawai: '/sekretariat',
   blk: '/blk',
-  koperasi: '/koperasi'
+  koperasi: '/koperasi',
+  super: '/'
 }
 
 const STORAGE_KEY = 'admin-sidebar-open'
@@ -219,7 +241,7 @@ export default {
     group: {
       type: String,
       default: 'umkm',
-      validator: (v) => ['umkm', 'p3tk', 'phijs', 'pegawai', 'blk', 'koperasi'].includes(v)
+      validator: (v) => ['umkm', 'p3tk', 'phijs', 'pegawai', 'blk', 'koperasi', 'super'].includes(v)
     },
     title: {
       type: String,
@@ -230,6 +252,7 @@ export default {
     return {
       sidebarOpen: true,
       showDropdown: false,
+      isSuperAdmin: false,
       logoWhite,
       ICON_EXTERNAL,
       ICON_LOGOUT
@@ -237,7 +260,9 @@ export default {
   },
   computed: {
     sections() {
-      return SECTIONS[this.group] || SECTIONS.umkm
+      const base = SECTIONS[this.group] || SECTIONS.umkm
+      if (!this.isSuperAdmin || this.group === 'super') return base
+      return [SUPER_SHORTCUT, ...base]
     },
     profileName() {
       return PROFILE_NAMES[this.group] || PROFILE_NAMES.umkm
@@ -256,6 +281,15 @@ export default {
       }
     } catch (e) {
       this.sidebarOpen = true
+    }
+
+    // Super admin boleh masuk ke semua modul, jadi di dalam modul bidang
+    // ia butuh pintasan kembali ke halaman "Semua Modul".
+    try {
+      const user = JSON.parse(localStorage.getItem('user') || '{}')
+      this.isSuperAdmin = String(user.role || '').toLowerCase() === 'super_admin'
+    } catch (e) {
+      this.isSuperAdmin = false
     }
   },
   methods: {

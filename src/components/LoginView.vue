@@ -102,44 +102,47 @@ export default {
         localStorage.setItem('access_token', data.access_token)
         localStorage.setItem('user', JSON.stringify(data.user))
 
-        // Cek role user dari data backend atau dari email
-        // Backend bisa mengembalikan: role / type / level / is_admin, dll.
-        // Dibuat toleran agar admin tetap masuk dashboard, bukan ke route kosong.
-        const rawRole = data.user?.role ?? data.user?.type ?? data.user?.level ?? data.user?.role_name ?? ''
-        const userRole = String(rawRole).toLowerCase()
-        const userEmail = this.email.toLowerCase()
+        // Kontrak API (docs bab 21): role = super_admin | admin,
+        // bidang = sekretariat | p3tk | blk | koperasi | phijs | umkm (null untuk super admin).
+        const user = data.user || {}
+        const userRole = String(user.role || '').toLowerCase()
+        const userBidang = String(user.bidang || '').toLowerCase()
 
-        // Akun Sekretariat langsung ke dashboard Pegawai,
-        // akun PHIJS ke dashboard PHIJS,
-        // akun BLK ke dashboard BLK,
-        // akun P3TK ke dashboard Pencaker,
-        // akun lain tetap ke Dashboard Admin UMKM.
-        let target = '/admin/umkm'
-        const isPhijs = ['phijs', 'hubungan industrial', 'jaminan sosial']
-          .some((key) => userRole.includes(key) || userEmail.includes(key))
-        const isBlk = ['blk', 'balai latihan kerja', 'blk uptd']
-          .some((key) => userRole.includes(key) || userEmail.includes(key))
-        const isP3tk = ['p3tk', 'pencaker', 'naker', 'tenaga kerja', 'tenagakerja', 'pelatihan', 'penempatan', 'migran']
-          .some((key) => userRole.includes(key) || userEmail.includes(key))
-        if (userRole.includes('sekretariat') || userEmail.includes('sekretariat')) {
-          target = '/admin/sekretariat'
-        } else if (isPhijs) {
-          target = '/admin/phijs'
-        } else if (isBlk) {
-          target = '/admin/blk'
-        } else if (isP3tk) {
-          target = '/admin/p3tk'
-        } else if (userRole.includes('umkm') || userEmail.includes('umkm') || userRole === '' || userRole.includes('admin')) {
-          target = '/admin/umkm'
-        } else {
-          target = '/admin/umkm'
+        const BIDANG_DASHBOARD = {
+          sekretariat: '/admin/sekretariat',
+          p3tk: '/admin/p3tk',
+          phijs: '/admin/phijs',
+          blk: '/admin/blk',
+          koperasi: '/admin/koperasi',
+          umkm: '/admin/umkm'
+        }
+
+        // Super admin memegang semua bidang → mendarat di halaman "Semua Modul",
+        // bukan di salah satu dashboard bidang.
+        let target = userRole === 'super_admin' ? '/admin/super' : BIDANG_DASHBOARD[userBidang] || ''
+
+        // Cadangan untuk akun lama yang belum membawa role/bidang:
+        // tebak modul dari nama peran atau email agar tidak berakhir di route kosong.
+        if (!target) {
+          const legacyRole = String(user.type ?? user.level ?? user.role_name ?? userRole).toLowerCase()
+          const userEmail = this.email.toLowerCase()
+          const has = (keys) => keys.some((key) => legacyRole.includes(key) || userEmail.includes(key))
+
+          if (has(['super'])) target = '/admin/super'
+          else if (has(['sekretariat'])) target = '/admin/sekretariat'
+          else if (has(['phijs', 'hubungan industrial', 'jaminan sosial'])) target = '/admin/phijs'
+          else if (has(['blk', 'balai latihan kerja'])) target = '/admin/blk'
+          else if (has(['p3tk', 'pencaker', 'naker', 'tenaga kerja', 'pelatihan', 'penempatan', 'migran'])) target = '/admin/p3tk'
+          else target = '/admin/umkm'
         }
 
         // Kalau tadi terlempar ke login karena membuka halaman admin tertentu,
-        // kembalikan ke halaman itu — tapi hanya bila masih di modul yang sama
-        // dengan peran akun, supaya tidak mendarat di modul yang bukan haknya.
+        // kembalikan ke halaman itu. Super admin boleh kembali ke modul mana pun;
+        // admin bidang hanya boleh ke modulnya sendiri.
         const redirect = String(this.$route.query.redirect || '')
-        const safeToReturn = redirect === target || redirect.startsWith(`${target}/`)
+        const safeToReturn = userRole === 'super_admin'
+          ? redirect.startsWith('/admin')
+          : redirect === target || redirect.startsWith(`${target}/`)
         this.$router.push(safeToReturn ? redirect : target)
       } catch (err) {
         this.errorMessage = err.message || 'Terjadi kesalahan koneksi ke server.'
