@@ -196,7 +196,7 @@
             </div>
             <div>
               <dt>Email</dt>
-              <dd>diskopumker@banjarmasinkota.go.id</dd>
+              <dd>diskopumker@gmail.com</dd>
             </div>
           </dl>
         </aside>
@@ -224,28 +224,28 @@ const BIDANG_META = [
   },
   {
     key: 'koperasi',
-    name: 'Koperasi',
+    name: 'Bidang Koperasi',
     desc: 'Kelembagaan koperasi, kelompok usaha, dan statistik anggota.',
     to: '/koperasi',
     paths: ['M6 3h12l4 6-10 12L2 9z', 'M2 9h20', 'M12 3l4 6-4 12-4-12z']
   },
   {
     key: 'umkm',
-    name: 'Usaha Mikro',
+    name: 'Bidang Usaha Mikro',
     desc: 'Pendataan UMKM, sektor usaha, dan rasio kewirausahaan.',
     to: '/umkm',
     paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z', 'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z']
   },
   {
     key: 'p3tk',
-    name: 'P3TK',
+    name: 'Bidang Pembinaan, Pelatihan, dan Penempatan Tenaga Kerja',
     desc: 'Pencari kerja, pekerja migran, penempatan, dan BKK.',
     to: '/p3tk',
     paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M12 6v6l4 2']
   },
   {
     key: 'blk',
-    name: 'UPTD BLK',
+    name: 'UPTD Balai Latihan Kerja',
     desc: 'Pelatihan kerja, sertifikasi, dan penelusuran alumni.',
     to: '/blk',
     paths: [
@@ -255,7 +255,7 @@ const BIDANG_META = [
   },
   {
     key: 'phijs',
-    name: 'Hubungan & Jamsos',
+    name: 'Bidang Pembinaan Hubungan dan Jaminan Sosial',
     desc: 'Data PHIJS dan pengaduan perselisihan hubungan industrial.',
     to: '/phijs',
     paths: ['M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8', 'M23 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75']

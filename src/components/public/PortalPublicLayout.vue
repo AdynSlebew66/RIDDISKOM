@@ -91,7 +91,7 @@
         </div>
 
         <div class="pp-footer-info">
-          <a href="https://diskopumker.banjarmasinkota.go.id" target="_blank" rel="noopener">diskopumker.banjarmasinkota.go.id</a>
+          <a href="mailto:diskopumker@gmail.com">diskopumker@gmail.com</a>
           <span>diskopumkerbanjarmasin</span>
           <span>085287564751</span>
         </div>
