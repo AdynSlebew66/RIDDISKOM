@@ -2,7 +2,13 @@
   <aside class="pr-side">
     <div class="pr-side-card">
       <h3 class="pr-side-title">Info Terbaru</h3>
-      <div v-if="!infoList.length" class="pr-empty" style="padding: 18px 12px">
+      <div v-if="loading" class="pr-empty" style="padding: 18px 12px">
+        Memuat informasi terbaru...
+      </div>
+      <div v-else-if="error" class="pr-empty" style="padding: 18px 12px">
+        {{ error }}
+      </div>
+      <div v-else-if="!infoList.length" class="pr-empty" style="padding: 18px 12px">
         Belum ada informasi terbaru saat ini.
       </div>
       <ul v-else class="pr-side-list">
@@ -37,17 +43,37 @@
 </template>
 
 <script>
-import { infoTerbaru, socialMedia } from '../../data/infoTerbaru.js'
+import { socialMedia } from '../../data/socialMedia.js'
+import { getInformasi, toInformasiCard } from '../public/portalApi'
 
 export default {
   name: 'ProfilSidebar',
   data() {
     return {
-      infoList: infoTerbaru,
+      infoList: [],
+      loading: true,
+      error: '',
       socialMedia
     }
   },
+  created() {
+    this.loadInfo()
+  },
   methods: {
+    async loadInfo() {
+      this.loading = true
+      this.error = ''
+      try {
+        const page = await getInformasi({ per_page: 3 })
+        const rows = page && Array.isArray(page.data) ? page.data : []
+        this.infoList = rows.map(toInformasiCard)
+      } catch (err) {
+        this.infoList = []
+        this.error = 'Info terbaru belum dapat dimuat.'
+      } finally {
+        this.loading = false
+      }
+    },
     goInformasi() {
       if (this.$route.fullPath !== '/informasi') this.$router.push('/informasi')
     }

@@ -41,11 +41,22 @@
         </div>
       </div>
 
-      <div class="ds-container info-list">
-        <div v-if="pageItems.length" class="info-grid">
-          <article v-for="item in pageItems" :key="item.id" class="info-card">
-            <span class="info-thumb" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <div class="ds-container info-list" :aria-busy="loading">
+        <div v-if="loading" class="info-state">
+          Memuat informasi...
+        </div>
+
+        <div v-else-if="error" class="info-state info-state--error">
+          <strong>Informasi belum dapat dimuat.</strong>
+          <span>{{ error }}</span>
+          <button class="info-retry" type="button" @click="loadInformasi">Coba lagi</button>
+        </div>
+
+        <div v-else-if="items.length" class="info-grid">
+          <article v-for="item in items" :key="item.id" class="info-card">
+            <span class="info-thumb" :class="{ 'has-image': item.image }" aria-hidden="true">
+              <img v-if="item.image" :src="item.image" :alt="item.title" loading="lazy" />
+              <svg v-else xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="2" />
                 <circle cx="8.5" cy="8.5" r="1.5" />
                 <path d="M21 15l-5-5L5 21" />
@@ -55,11 +66,11 @@
             <div class="info-card-body">
               <div class="info-meta">
                 <span class="info-tag" :class="tagClass(item.tag)">{{ item.tag }}</span>
-                <span class="info-date">{{ item.date }}</span>
+                <span v-if="item.date" class="info-date">{{ item.date }}</span>
               </div>
               <h2 class="info-card-title">{{ item.title }}</h2>
-              <p class="info-card-desc">{{ item.desc }}</p>
-              <button class="info-more" type="button" @click="selected = item">
+              <p v-if="item.desc" class="info-card-desc">{{ item.desc }}</p>
+              <button class="info-more" type="button" @click="openDetail(item)">
                 Baca selengkapnya
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
@@ -71,13 +82,14 @@
         </div>
 
         <div v-else class="info-empty">
-          <strong>Informasi tidak ditemukan.</strong>
-          <span>Coba kata kunci lain atau pilih kategori Semua.</span>
+          <strong>{{ hasFilter ? 'Informasi tidak ditemukan.' : 'Belum ada informasi.' }}</strong>
+          <span v-if="hasFilter">Coba kata kunci lain atau pilih kategori Semua.</span>
+          <span v-else>Informasi akan tampil setelah admin menerbitkannya.</span>
         </div>
 
-        <div v-if="filtered.length" class="info-foot">
+        <div v-if="!loading && !error && pagination.total" class="info-foot">
           <p class="info-count">
-            Menampilkan {{ rangeStart }}&ndash;{{ rangeEnd }} dari {{ filtered.length }} informasi
+            Menampilkan {{ rangeStart }}&ndash;{{ rangeEnd }} dari {{ pagination.total }} informasi
           </p>
 
           <div v-if="totalPages > 1" class="info-pager">
@@ -85,7 +97,7 @@
               type="button"
               class="info-page-btn info-page-btn--wide"
               :disabled="page === 1"
-              @click="page--"
+              @click="changePage(page - 1)"
             >
               Sebelumnya
             </button>
@@ -97,7 +109,7 @@
               :class="{ 'is-active': page === n }"
               :aria-label="`Halaman ${n}`"
               :aria-current="page === n ? 'page' : undefined"
-              @click="page = n"
+              @click="changePage(n)"
             >
               {{ n }}
             </button>
@@ -105,7 +117,7 @@
               type="button"
               class="info-page-btn info-page-btn--wide"
               :disabled="page === totalPages"
-              @click="page++"
+              @click="changePage(page + 1)"
             >
               Berikutnya
             </button>
@@ -123,17 +135,32 @@
           </svg>
         </button>
 
+        <div v-if="selected.image" class="info-modal-image">
+          <img :src="selected.image" :alt="selected.title" />
+        </div>
+
         <div class="info-meta">
           <span class="info-tag" :class="tagClass(selected.tag)">{{ selected.tag }}</span>
-          <span class="info-date">{{ selected.date }}</span>
+          <span v-if="selected.date" class="info-date">{{ selected.date }}</span>
         </div>
         <h2 class="info-modal-title">{{ selected.title }}</h2>
-        <p class="info-modal-desc">{{ selected.desc }}</p>
+        <p v-if="selected.desc" class="info-modal-desc">{{ selected.desc }}</p>
         <p class="info-modal-note">
           Informasi lebih lanjut dapat diperoleh melalui kanal resmi Diskopumker Kota Banjarmasin.
         </p>
 
-        <button class="info-modal-action" type="button" @click="selected = null">Tutup</button>
+        <div class="info-modal-actions">
+          <a
+            v-if="selected.link"
+            class="info-modal-action info-modal-action--ghost"
+            :href="selected.link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Lihat di Instagram
+          </a>
+          <button class="info-modal-action" type="button" @click="selected = null">Tutup</button>
+        </div>
       </div>
     </div>
   </PortalPublicLayout>
@@ -141,9 +168,20 @@
 
 <script>
 import PortalPublicLayout from './PortalPublicLayout.vue'
-import { informasi } from '../../data/informasi.js'
+import {
+  getInformasi,
+  getInformasiDetail,
+  toInformasiCard
+} from './portalApi'
 
 const PER_PAGE = 6
+const EMPTY_PAGINATION = {
+  currentPage: 1,
+  lastPage: 1,
+  total: 0,
+  from: 0,
+  to: 0
+}
 
 export default {
   name: 'InformasiView',
@@ -154,6 +192,12 @@ export default {
       query: '',
       page: 1,
       selected: null,
+      items: [],
+      loading: false,
+      error: '',
+      pagination: { ...EMPTY_PAGINATION },
+      requestId: 0,
+      searchTimer: null,
       tabs: [
         { key: 'semua', label: 'Semua' },
         { key: 'jadwal', label: 'Jadwal' },
@@ -164,35 +208,36 @@ export default {
     }
   },
   computed: {
-    filtered() {
-      const q = this.query.trim().toLowerCase()
-      return informasi.filter((item) => {
-        const byTab = this.activeTab === 'semua' || String(item.tag || '').toLowerCase() === this.activeTab
-        const byQuery = !q || `${item.title} ${item.desc}`.toLowerCase().includes(q)
-        return byTab && byQuery
-      })
+    hasFilter() {
+      return this.activeTab !== 'semua' || this.query.trim() !== ''
     },
     totalPages() {
-      return Math.max(1, Math.ceil(this.filtered.length / PER_PAGE))
-    },
-    pageItems() {
-      const start = (this.page - 1) * PER_PAGE
-      return this.filtered.slice(start, start + PER_PAGE)
+      return Math.max(1, this.pagination.lastPage || 1)
     },
     rangeStart() {
-      return this.filtered.length ? (this.page - 1) * PER_PAGE + 1 : 0
+      return this.pagination.from || 0
     },
     rangeEnd() {
-      return Math.min(this.page * PER_PAGE, this.filtered.length)
+      return this.pagination.to || 0
     }
   },
   watch: {
     activeTab() {
+      if (this.searchTimer) clearTimeout(this.searchTimer)
       this.page = 1
+      this.loadInformasi()
     },
     query() {
       this.page = 1
+      if (this.searchTimer) clearTimeout(this.searchTimer)
+      this.searchTimer = setTimeout(() => this.loadInformasi(), 350)
     }
+  },
+  created() {
+    this.loadInformasi()
+  },
+  beforeUnmount() {
+    if (this.searchTimer) clearTimeout(this.searchTimer)
   },
   methods: {
     go(path) {
@@ -201,6 +246,58 @@ export default {
     tagClass(tag) {
       const key = String(tag || '').toLowerCase()
       return `info-tag--${key}`
+    },
+    async loadInformasi() {
+      const requestId = ++this.requestId
+      this.loading = true
+      this.error = ''
+
+      const params = { page: this.page, per_page: PER_PAGE }
+      if (this.activeTab !== 'semua') params.kategori = this.activeTab
+      const keyword = this.query.trim()
+      if (keyword) params.q = keyword
+
+      try {
+        const result = await getInformasi(params)
+        if (requestId !== this.requestId) return
+
+        const rows = result && Array.isArray(result.data) ? result.data : []
+        this.items = rows.map(toInformasiCard)
+        this.pagination = {
+          currentPage: Number(result && result.current_page) || 1,
+          lastPage: Number(result && result.last_page) || 1,
+          total: Number(result && result.total) || 0,
+          from: result && result.from != null ? Number(result.from) : 0,
+          to: result && result.to != null ? Number(result.to) : 0
+        }
+      } catch (err) {
+        if (requestId !== this.requestId) return
+        this.items = []
+        this.pagination = { ...EMPTY_PAGINATION }
+        this.error = (err && err.message) || 'Informasi belum dapat dimuat.'
+      } finally {
+        if (requestId === this.requestId) this.loading = false
+      }
+    },
+    changePage(nextPage) {
+      if (nextPage < 1 || nextPage > this.totalPages || nextPage === this.page) return
+      this.page = nextPage
+      this.loadInformasi()
+      this.$nextTick(() => {
+        const toolbar = this.$el.querySelector('.info-toolbar')
+        if (toolbar) toolbar.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+    },
+    async openDetail(item) {
+      this.selected = item
+      try {
+        const detail = await getInformasiDetail(item.id)
+        if (this.selected && this.selected.id === item.id && detail) {
+          this.selected = toInformasiCard(detail)
+        }
+      } catch (err) {
+        // Data dari daftar tetap dipakai sebagai fallback bila detail gagal dimuat.
+      }
     }
   }
 }
@@ -374,6 +471,14 @@ export default {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.info-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .info-card-body {
@@ -454,6 +559,46 @@ export default {
 }
 
 /* ---------- Kosong & paginasi ---------- */
+.info-state {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed var(--ds-line-strong);
+  border-radius: 12px;
+  padding: 54px 20px;
+  color: var(--ds-muted);
+  font-size: 11.5px;
+}
+
+.info-state strong {
+  font-size: 14px;
+  color: var(--ds-ink);
+}
+
+.info-state--error strong {
+  color: var(--ds-red);
+}
+
+.info-retry {
+  margin-top: 8px;
+  background: transparent;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 4px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ds-ink);
+  cursor: pointer;
+}
+
+.info-retry:hover {
+  border-color: var(--ds-ink);
+}
+
 .info-empty {
   display: flex;
   flex-direction: column;
@@ -567,6 +712,20 @@ export default {
   border-radius: 6px;
   color: var(--ds-text);
   cursor: pointer;
+  z-index: 1;
+}
+
+.info-modal-image {
+  margin: -30px -30px 20px;
+  overflow: hidden;
+  background: var(--ds-bg-2);
+}
+
+.info-modal-image img {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
 }
 
 .info-modal-title {
@@ -595,19 +754,41 @@ export default {
 }
 
 .info-modal-action {
-  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--ds-navy);
   color: #fff;
   border: 0;
   border-radius: 4px;
   padding: 10px 18px;
+  font-family: inherit;
   font-size: 11.5px;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 
 .info-modal-action:hover {
   background: var(--ds-navy-deep);
+}
+
+.info-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.info-modal-action--ghost {
+  background: #fff;
+  color: var(--ds-ink);
+  border: 1px solid var(--ds-line-strong);
+}
+
+.info-modal-action--ghost:hover {
+  background: var(--ds-bg-2);
 }
 
 /* ---------- Responsif ---------- */
@@ -672,6 +853,10 @@ export default {
 
   .info-modal-card {
     padding: 24px 20px 22px;
+  }
+
+  .info-modal-image {
+    margin: -24px -20px 18px;
   }
 }
 </style>

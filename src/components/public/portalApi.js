@@ -44,6 +44,9 @@ async function publicGet(path, query) {
     return payload
   } catch (err) {
     if (err && err.name === 'AbortError') throw new Error('Waktu permintaan habis.')
+    // TypeError dari fetch berarti jaringan gagal; pesan aslinya ("Failed to fetch")
+    // tidak layak ditampilkan ke pengunjung.
+    if (err instanceof TypeError) throw new Error('Tidak dapat terhubung ke server.')
     throw err
   } finally {
     clearTimeout(timer)
@@ -154,6 +157,17 @@ export async function getJadwalRingkas() {
   return Array.isArray(rows) ? rows : []
 }
 
+/* ------------------------- Informasi terkini ------------------------- */
+
+// Mengembalikan objek paginasi Laravel: { data: [...], current_page, last_page, ... }.
+export async function getInformasi(params = {}) {
+  return publicGet('/informasi', params)
+}
+
+export async function getInformasiDetail(id) {
+  return publicGet(`/informasi/${encodeURIComponent(id)}`)
+}
+
 /* ------------------------- Gabungan ------------------------- */
 
 // Dipakai beranda: tiap bidang dimuat terpisah supaya satu bidang gagal
@@ -208,6 +222,21 @@ export function fmtDateLong(value) {
   const month = MONTHS_LONG[Number(m) - 1]
   if (!month) return '-'
   return `${Number(d)} ${month} ${y}`
+}
+
+// Adapter respons API Informasi Terkini ke model kartu yang dipakai UI lama.
+export function toInformasiCard(item = {}) {
+  const kategori = String(item.kategori || 'informasi').toLowerCase()
+  return {
+    id: item.id,
+    title: item.judul || '',
+    desc: item.ringkasan || '',
+    tag: kategori.toUpperCase(),
+    date: item.tanggal ? fmtDateLong(item.tanggal) : '',
+    image: item.thumbnail_url || null,
+    link: item.url_instagram || null,
+    source: item.bidang || null
+  }
 }
 
 export function jamText(value, emptyText = 'Jam menyusul') {

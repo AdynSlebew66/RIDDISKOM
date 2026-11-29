@@ -40,10 +40,18 @@
             </button>
           </div>
 
-          <ul class="home-info-list">
+          <div v-if="newsState === 'loading'" class="home-info-state">
+            Memuat informasi...
+          </div>
+          <div v-else-if="newsState === 'error'" class="home-info-state home-info-state--error">
+            <span>{{ newsError }}</span>
+            <button class="home-info-retry" type="button" @click="loadNews">Coba lagi</button>
+          </div>
+          <ul v-else-if="news.length" class="home-info-list">
             <li v-for="item in news" :key="item.id" class="home-info-item">
-              <span class="home-info-thumb" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <span class="home-info-thumb" :class="{ 'has-image': item.image }" aria-hidden="true">
+                <img v-if="item.image" :src="item.image" :alt="item.title" loading="lazy" />
+                <svg v-else xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="4" width="18" height="18" rx="2" />
                   <line x1="16" y1="2" x2="16" y2="6" />
                   <line x1="8" y1="2" x2="8" y2="6" />
@@ -52,14 +60,17 @@
               </span>
               <div class="home-info-body">
                 <h3 class="home-info-title">{{ item.title }}</h3>
-                <p class="home-info-desc">{{ item.desc }}</p>
+                <p v-if="item.desc" class="home-info-desc">{{ item.desc }}</p>
                 <div class="home-info-meta">
                   <span class="home-tag" :class="tagClass(item.tag)">{{ item.tag || 'INFORMASI' }}</span>
-                  <span class="home-info-date">{{ item.date }}</span>
+                  <span v-if="item.date" class="home-info-date">{{ item.date }}</span>
                 </div>
               </div>
             </li>
           </ul>
+          <div v-else class="home-info-state">
+            Belum ada informasi terbaru.
+          </div>
         </section>
 
         <!-- Pimpinan -->
@@ -196,8 +207,12 @@
 
 <script>
 import PortalPublicLayout from './public/PortalPublicLayout.vue'
-import { infoTerbaru } from '../data/infoTerbaru.js'
-import { PORTAL_BIDANG_LOADERS, fmtNum } from './public/portalApi'
+import {
+  PORTAL_BIDANG_LOADERS,
+  fmtNum,
+  getInformasi,
+  toInformasiCard
+} from './public/portalApi'
 
 const BIDANG_META = [
   {
@@ -253,7 +268,9 @@ export default {
   data() {
     return {
       ringkasan: {},
-      news: infoTerbaru.slice(0, 3),
+      news: [],
+      newsState: 'loading',
+      newsError: '',
       leaderIndex: 0,
       leaders: [
         { role: 'Kepala Dinas', unit: 'Diskopumker Kota Banjarmasin' },
@@ -272,10 +289,25 @@ export default {
   },
   created() {
     this.loadRingkasan()
+    this.loadNews()
   },
   methods: {
     go(path) {
       if (this.$route.fullPath !== path) this.$router.push(path)
+    },
+    async loadNews() {
+      this.newsState = 'loading'
+      this.newsError = ''
+      try {
+        const page = await getInformasi({ per_page: 3 })
+        const rows = page && Array.isArray(page.data) ? page.data : []
+        this.news = rows.map(toInformasiCard)
+        this.newsState = 'ready'
+      } catch (err) {
+        this.news = []
+        this.newsState = 'error'
+        this.newsError = (err && err.message) || 'Informasi belum dapat dimuat.'
+      }
     },
     tagClass(tag) {
       const key = String(tag || '').toLowerCase()
@@ -491,6 +523,40 @@ export default {
   gap: 10px;
 }
 
+.home-info-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fff;
+  border: 1px dashed var(--ds-line-strong);
+  border-radius: 10px;
+  padding: 26px 18px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ds-muted);
+}
+
+.home-info-state--error {
+  color: var(--ds-red);
+}
+
+.home-info-retry {
+  background: transparent;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ds-ink);
+  cursor: pointer;
+}
+
+.home-info-retry:hover {
+  border-color: var(--ds-ink);
+}
+
 .home-info-item {
   display: flex;
   align-items: flex-start;
@@ -511,6 +577,14 @@ export default {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.home-info-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .home-info-body {
