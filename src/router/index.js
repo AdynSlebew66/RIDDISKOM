@@ -310,6 +310,11 @@ const routes = [
     component: () => import('../components/admin/ManajemenPenggunaView.vue')
   },
   {
+    path: '/admin/informasi',
+    name: 'AdminInformasi',
+    component: () => import('../components/informasi/InformasiTerkiniAdminView.vue')
+  },
+  {
     path: '/admin/pegawai',
     redirect: '/admin/sekretariat/pegawai'
   },

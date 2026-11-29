@@ -102,6 +102,13 @@ const ICON_LAYERS = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="
 const ICON_EXTERNAL = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>'
 const ICON_LOGOUT = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>'
 
+// Menu konten yang sama untuk semua modul. Rutenya satu, tetapi isinya
+// menyesuaikan peran/bidang akun yang login.
+const KONTEN_SECTION = {
+  title: 'KONTEN',
+  items: [{ to: '/admin/informasi', label: 'Informasi Terkini', icon: ICON_IMAGE }]
+}
+
 const SECTIONS = {
   umkm: [
     {
@@ -113,7 +120,8 @@ const SECTIONS = {
         { to: '/admin/jadwal', label: 'Jadwal', icon: ICON_CALENDAR },
         { to: '/admin/kegiatan', label: 'Galeri', icon: ICON_IMAGE }
       ]
-    }
+    },
+    KONTEN_SECTION
   ],
   p3tk: [
     {
@@ -125,7 +133,8 @@ const SECTIONS = {
         { to: '/admin/p3tk/ditempatkan', label: 'Pekerja Ditempatkan', icon: ICON_USER },
         { to: '/admin/p3tk/bkk', label: 'BKK', icon: ICON_BRIEFCASE }
       ]
-    }
+    },
+    KONTEN_SECTION
   ],
   phijs: [
     {
@@ -144,7 +153,8 @@ const SECTIONS = {
         { to: '/admin/phijs/periode', label: 'Periode', icon: ICON_CALENDAR },
         { to: '/admin/phijs/import', label: 'Import / Export', icon: ICON_UPLOAD }
       ]
-    }
+    },
+    KONTEN_SECTION
   ],
   pegawai: [
     {
@@ -153,7 +163,8 @@ const SECTIONS = {
         { to: '/admin/sekretariat', label: 'Dashboard', icon: ICON_DASHBOARD, exact: true },
         { to: '/admin/sekretariat/pegawai', label: 'Pegawai', icon: ICON_USER }
       ]
-    }
+    },
+    KONTEN_SECTION
   ],
   blk: [
     {
@@ -172,7 +183,8 @@ const SECTIONS = {
       items: [
         { to: '/admin/blk/import', label: 'Import / Export', icon: ICON_UPLOAD }
       ]
-    }
+    },
+    KONTEN_SECTION
   ],
   koperasi: [
     {
@@ -190,7 +202,8 @@ const SECTIONS = {
         { to: '/admin/koperasi/periode', label: 'Periode', icon: ICON_CALENDAR },
         { to: '/admin/koperasi/import', label: 'Import / Export', icon: ICON_UPLOAD }
       ]
-    }
+    },
+    KONTEN_SECTION
   ],
   super: [
     {
@@ -205,6 +218,7 @@ const SECTIONS = {
         { to: '/admin/phijs', label: 'Bidang PHIJS', icon: ICON_DIAMOND }
       ]
     },
+    KONTEN_SECTION,
     {
       title: 'PENGATURAN',
       items: [
