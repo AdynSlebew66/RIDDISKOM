@@ -137,11 +137,16 @@ export default {
         }
 
         // Kalau tadi terlempar ke login karena membuka halaman admin tertentu,
-        // kembalikan ke halaman itu. Super admin boleh kembali ke modul mana pun;
-        // admin bidang hanya boleh ke modulnya sendiri.
+        // kembalikan ke halaman itu.
+        //
+        // Khusus super admin: redirect ke DASHBOARD BIDANG (mis.
+        // ?redirect=/admin/umkm karena sesi habis di sana) diabaikan, supaya
+        // super admin selalu mulai dari dasbornya sendiri. Tautan dalam
+        // (/admin/koperasi/data, /admin/users, ...) tetap dihormati.
         const redirect = String(this.$route.query.redirect || '')
+        const BIDANG_ROOTS = new Set(Object.values(BIDANG_DASHBOARD))
         const safeToReturn = userRole === 'super_admin'
-          ? redirect.startsWith('/admin')
+          ? redirect.startsWith('/admin') && !BIDANG_ROOTS.has(redirect)
           : redirect === target || redirect.startsWith(`${target}/`)
         this.$router.push(safeToReturn ? redirect : target)
       } catch (err) {
