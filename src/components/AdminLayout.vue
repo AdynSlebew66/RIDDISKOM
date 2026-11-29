@@ -97,6 +97,7 @@ const ICON_LIST = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17
 const ICON_SEARCH = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'
 const ICON_UPLOAD = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>'
 const ICON_DIAMOND = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 20.8 12 12 20.8 3.2 12z"></path></svg>'
+const ICON_USERS = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>'
 const ICON_LAYERS = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>'
 const ICON_EXTERNAL = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>'
 const ICON_LOGOUT = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>'
@@ -203,6 +204,12 @@ const SECTIONS = {
         { to: '/admin/blk', label: 'UPTD BLK', icon: ICON_CALENDAR },
         { to: '/admin/phijs', label: 'Bidang PHIJS', icon: ICON_DIAMOND }
       ]
+    },
+    {
+      title: 'PENGATURAN',
+      items: [
+        { to: '/admin/users', label: 'Manajemen Pengguna', icon: ICON_USERS }
+      ]
     }
   ]
 }
@@ -210,7 +217,10 @@ const SECTIONS = {
 // Pintasan kembali ke halaman "Semua Modul" saat super admin sedang di modul bidang.
 const SUPER_SHORTCUT = {
   title: 'SUPER ADMIN',
-  items: [{ to: '/admin/super', label: 'Semua Modul', icon: ICON_LAYERS, exact: true }]
+  items: [
+    { to: '/admin/super', label: 'Semua Modul', icon: ICON_LAYERS, exact: true },
+    { to: '/admin/users', label: 'Manajemen Pengguna', icon: ICON_USERS }
+  ]
 }
 
 const PROFILE_NAMES = {

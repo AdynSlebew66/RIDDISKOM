@@ -305,6 +305,11 @@ const routes = [
     component: () => import('../components/SuperAdminHomeView.vue')
   },
   {
+    path: '/admin/users',
+    name: 'AdminUsers',
+    component: () => import('../components/admin/ManajemenPenggunaView.vue')
+  },
+  {
     path: '/admin/pegawai',
     redirect: '/admin/sekretariat/pegawai'
   },
