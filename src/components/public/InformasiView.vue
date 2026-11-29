@@ -2,11 +2,18 @@
   <PortalPublicLayout>
     <main class="info-page">
       <div class="ds-container info-head">
-        <nav class="info-breadcrumb" aria-label="Breadcrumb">
-          <button type="button" @click="go('/')">Beranda</button>
-          <span aria-hidden="true">/</span>
-          <span class="is-active" aria-current="page">Informasi Terkini</span>
-        </nav>
+        <div class="ds-breadcrumb">
+          <button class="ds-crumb-back" type="button" @click="$router.back()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            Kembali
+          </button>
+          <span>Beranda</span>
+          <span>\</span>
+          <strong>Informasi Terkini</strong>
+        </div>
 
         <h1 class="info-title">Informasi Terkini</h1>
         <p class="info-sub">
@@ -240,9 +247,6 @@ export default {
     if (this.searchTimer) clearTimeout(this.searchTimer)
   },
   methods: {
-    go(path) {
-      if (this.$route.fullPath !== path) this.$router.push(path)
-    },
     tagClass(tag) {
       const key = String(tag || '').toLowerCase()
       return `info-tag--${key}`
@@ -308,34 +312,6 @@ export default {
 .info-head {
   padding-top: 34px;
   padding-bottom: 28px;
-}
-
-.info-breadcrumb {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  font-size: 10.5px;
-  line-height: 1.6;
-  color: var(--ds-muted-2);
-}
-
-.info-breadcrumb button {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  font-size: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
-.info-breadcrumb button:hover {
-  color: var(--ds-ink);
-}
-
-.info-breadcrumb .is-active {
-  font-weight: 700;
-  color: var(--ds-ink);
 }
 
 .info-title {
