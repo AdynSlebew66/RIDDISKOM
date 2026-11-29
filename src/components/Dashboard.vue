@@ -16,7 +16,7 @@
           Data dan layanan lima bidang dalam satu portal: koperasi, usaha mikro,
           ketenagakerjaan, hubungan industrial, dan balai latihan kerja.
         </p>
-        <button class="home-hero-cta" type="button" @click="go('/layanan')">
+        <button class="home-hero-cta" type="button" @click="scrollToLayanan">
           Lihat Layanan
           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12" />
@@ -294,6 +294,11 @@ export default {
   methods: {
     go(path) {
       if (this.$route.fullPath !== path) this.$router.push(path)
+    },
+    // CTA hero tidak berpindah halaman: gulir halus ke bagian "Layanan DISKOPUMKER".
+    scrollToLayanan() {
+      const section = document.getElementById('layanan')
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' })
     },
     async loadNews() {
       this.newsState = 'loading'
