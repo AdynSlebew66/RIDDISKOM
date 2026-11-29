@@ -3,11 +3,12 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar" :class="{ closed: !sidebarOpen }">
       <div class="sidebar-brand">
-        <span class="brand-mark">D</span>
-        <span class="brand-text">
-          <span class="brand-name">DISKOPUMKER</span>
-          <span class="brand-sub">{{ profileName }}</span>
-        </span>
+        <img
+          class="brand-logo"
+          :src="logoWhite"
+          alt="DISKOPUMKER Kota Banjarmasin"
+        />
+        <span class="brand-sub">{{ profileName }}</span>
       </div>
 
       <nav class="sidebar-nav">
@@ -81,6 +82,8 @@
 </template>
 
 <script>
+import logoWhite from '../assets/logo.png'
+
 const ICON_HOME = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>'
 const ICON_USER = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>'
 const ICON_GLOBE = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>'
@@ -227,6 +230,7 @@ export default {
     return {
       sidebarOpen: true,
       showDropdown: false,
+      logoWhite,
       ICON_EXTERNAL,
       ICON_LOGOUT
     }
@@ -334,45 +338,24 @@ export default {
 
 .sidebar-brand {
   display: flex;
-  align-items: center;
-  gap: 11px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
   padding: 22px 20px 18px;
 }
 
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: var(--ad-red);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1;
-  flex-shrink: 0;
-  letter-spacing: -0.5px;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-  min-width: 0;
-}
-
-.brand-name {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  color: #fff;
+.brand-logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: 100%;
 }
 
 .brand-sub {
   font-size: 9.5px;
   color: rgba(255, 255, 255, 0.55);
-  margin-top: 2px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
 }
 
 .sidebar-nav {
