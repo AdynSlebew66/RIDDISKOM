@@ -85,6 +85,8 @@
 
 <script>
 import AdminLayout from './AdminLayout.vue'
+import { API_BASE } from '../config/api'
+
 export default {
   name: 'UmkmView',
   components: { AdminLayout },
@@ -187,7 +189,7 @@ export default {
     async fetchSektorData() {
       this.loading = true
       try {
-        const response = await fetch('https://harvest-protegee-symptom.ngrok-free.dev/api/statistik/sektor', {
+        const response = await fetch(`${API_BASE}/statistik/sektor`, {
           method: 'GET',
           headers: {
             'Accept': 'application/json',
@@ -208,7 +210,7 @@ export default {
     async fetchWilayahData() {
       this.loading = true
       try {
-        const response = await fetch('https://harvest-protegee-symptom.ngrok-free.dev/api/statistik/wilayah', {
+        const response = await fetch(`${API_BASE}/statistik/wilayah`, {
           method: 'GET',
           headers: {
             'Accept': 'application/json',
@@ -229,7 +231,7 @@ export default {
     async fetchTenagaKerjaData() {
       this.loading = true
       try {
-        const response = await fetch('https://harvest-protegee-symptom.ngrok-free.dev/api/statistik/tenaga-kerja', {
+        const response = await fetch(`${API_BASE}/statistik/tenaga-kerja`, {
           method: 'GET',
           headers: {
             'Accept': 'application/json',

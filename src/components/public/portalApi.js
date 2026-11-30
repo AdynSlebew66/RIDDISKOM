@@ -9,7 +9,9 @@
 // - Angka yang tidak tersedia dibiarkan kosong (null), bukan 0.
 // =========================================================
 
-export const PORTAL_API_BASE = 'https://harvest-protegee-symptom.ngrok-free.dev/api'
+import { API_BASE } from '../../config/api'
+
+export const PORTAL_API_BASE = API_BASE
 const NGROK_HEADER = '69420'
 const DEFAULT_TIMEOUT = 20000
 

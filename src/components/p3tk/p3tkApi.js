@@ -6,7 +6,9 @@
 //         /admin/pekerja-ditempatkan, /admin/bkk
 // =========================================================
 
-export const P3TK_API_BASE = 'https://harvest-protegee-symptom.ngrok-free.dev/api'
+import { API_BASE } from '../../config/api'
+
+export const P3TK_API_BASE = API_BASE
 const TOKEN_KEY = 'access_token'
 const NGROK_HEADER = '69420'
 

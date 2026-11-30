@@ -302,6 +302,8 @@
 
 <script>
 import AdminLayout from './AdminLayout.vue'
+import { API_BASE } from '../config/api'
+
 export default {
   name: 'RasioKewirausahaanView',
   components: { AdminLayout },
@@ -409,7 +411,7 @@ export default {
 
         if (token) headers['Authorization'] = `Bearer ${token}`
 
-        const url = `https://harvest-protegee-symptom.ngrok-free.dev/api/admin/penduduk?${queryParams.toString()}`
+        const url = `${API_BASE}/admin/penduduk?${queryParams.toString()}`
         const response = await fetch(url, { method: 'GET', headers })
 
         if (response.status === 401) {
@@ -460,7 +462,7 @@ export default {
         }
         if (token) headers['Authorization'] = `Bearer ${token}`
 
-        const url = `https://harvest-protegee-symptom.ngrok-free.dev/api/admin/penduduk/${item.id}?ngrok-skip-browser-warning=69420`
+        const url = `${API_BASE}/admin/penduduk/${item.id}?ngrok-skip-browser-warning=69420`
         const response = await fetch(url, { method: 'GET', headers })
 
         if (!response.ok) throw new Error('Gagal menarik data detail dari server.')
@@ -574,8 +576,8 @@ export default {
 
         const isEdit = this.isEditMode && this.formData.id
         const url = isEdit 
-          ? `https://harvest-protegee-symptom.ngrok-free.dev/api/admin/penduduk/${this.formData.id}`
-          : `https://harvest-protegee-symptom.ngrok-free.dev/api/admin/penduduk`
+          ? `${API_BASE}/admin/penduduk/${this.formData.id}`
+          : `${API_BASE}/admin/penduduk`
 
         const method = isEdit ? 'PUT' : 'POST'
 
@@ -633,7 +635,7 @@ export default {
         }
         if (token) headers['Authorization'] = `Bearer ${token}`
 
-        const url = `https://harvest-protegee-symptom.ngrok-free.dev/api/admin/penduduk/${this.itemToDelete.id}`
+        const url = `${API_BASE}/admin/penduduk/${this.itemToDelete.id}`
         const response = await fetch(url, { method: 'DELETE', headers })
 
         if (!response.ok) throw new Error('Gagal menghapus data dari server.')

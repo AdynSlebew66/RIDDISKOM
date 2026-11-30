@@ -135,6 +135,8 @@
 </template>
 
 <script>
+import { API_BASE } from '../config/api'
+
 export default {
   name: 'JadwalView',
   data() {
@@ -183,7 +185,7 @@ export default {
       this.loading = true
       this.error = null
       try {
-        const response = await fetch('https://harvest-protegee-symptom.ngrok-free.dev/api/jadwal', {
+        const response = await fetch(`${API_BASE}/jadwal`, {
           headers: {
             'ngrok-skip-browser-warning': 'true'
           }

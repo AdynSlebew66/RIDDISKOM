@@ -306,7 +306,9 @@
 
 <script>
 import AdminLayout from './AdminLayout.vue'
-const API_BASE = 'https://harvest-protegee-symptom.ngrok-free.dev/api/admin/kegiatan'
+import { API_BASE as API_ROOT } from '../config/api'
+
+const API_BASE = `${API_ROOT}/admin/kegiatan`
 
 export default {
   name: 'KegiatanView',

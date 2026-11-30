@@ -11,7 +11,9 @@ import {
   mockPenelusuran
 } from './blkMock'
 
-export const BLK_API_BASE = 'https://harvest-protegee-symptom.ngrok-free.dev/api'
+import { API_BASE } from '../../config/api'
+
+export const BLK_API_BASE = API_BASE
 
 const DEFAULT_TIMEOUT = 9000
 

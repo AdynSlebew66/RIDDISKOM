@@ -150,6 +150,8 @@
 </template>
 
 <script>
+import { API_BASE } from '../config/api'
+
 export default {
   name: 'GaleriView',
   data() {
@@ -197,7 +199,7 @@ export default {
       this.loading = true
       this.error = null
       try {
-        const response = await fetch('https://harvest-protegee-symptom.ngrok-free.dev/api/galeri', {
+        const response = await fetch(`${API_BASE}/galeri`, {
           headers: {
             'ngrok-skip-browser-warning': 'true'
           }

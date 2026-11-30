@@ -63,6 +63,8 @@
 </template>
 
 <script>
+import { API_BASE } from '../config/api'
+
 export default {
   name: 'LoginView',
   data() {
@@ -79,7 +81,7 @@ export default {
       this.errorMessage = ''
 
       try {
-        const response = await fetch('https://harvest-protegee-symptom.ngrok-free.dev/api/login', {
+        const response = await fetch(`${API_BASE}/login`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

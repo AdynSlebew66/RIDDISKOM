@@ -448,6 +448,8 @@
 
 <script>
 import AdminLayout from './AdminLayout.vue'
+import { API_BASE } from '../config/api'
+
 export default {
   name: 'DataUmkmView',
   components: { AdminLayout },
@@ -601,7 +603,7 @@ export default {
 
         if (token) headers['Authorization'] = `Bearer ${token}`
 
-        const url = `https://harvest-protegee-symptom.ngrok-free.dev/api/admin/umkm?${queryParams.toString()}`
+        const url = `${API_BASE}/admin/umkm?${queryParams.toString()}`
         const response = await fetch(url, { method: 'GET', headers })
 
         if (response.status === 401) {
@@ -715,8 +717,8 @@ export default {
 
         const isEdit = this.isEditMode && this.formData.id
         const url = isEdit 
-          ? `https://harvest-protegee-symptom.ngrok-free.dev/api/admin/umkm/${this.formData.id}`
-          : `https://harvest-protegee-symptom.ngrok-free.dev/api/admin/umkm`
+          ? `${API_BASE}/admin/umkm/${this.formData.id}`
+          : `${API_BASE}/admin/umkm`
 
         const method = isEdit ? 'PUT' : 'POST'
 
@@ -796,7 +798,7 @@ export default {
         }
         if (token) headers['Authorization'] = `Bearer ${token}`
 
-        const url = `https://harvest-protegee-symptom.ngrok-free.dev/api/admin/umkm/${item.id}?ngrok-skip-browser-warning=69420`
+        const url = `${API_BASE}/admin/umkm/${item.id}?ngrok-skip-browser-warning=69420`
         const response = await fetch(url, { method: 'GET', headers })
 
         if (!response.ok) throw new Error('Gagal menarik data detail dari server.')
@@ -843,7 +845,7 @@ export default {
         }
         if (token) headers['Authorization'] = `Bearer ${token}`
 
-        const url = `https://harvest-protegee-symptom.ngrok-free.dev/api/admin/umkm/${this.itemToDelete.id}`
+        const url = `${API_BASE}/admin/umkm/${this.itemToDelete.id}`
         const response = await fetch(url, { method: 'DELETE', headers })
 
         if (!response.ok) throw new Error('Gagal menghapus data dari server.')
@@ -959,7 +961,7 @@ export default {
       if (this.exportingExcel) return
       this.exportingExcel = true
       this.exportProgress = 'Menyiapkan...'
-      const API_BASE = 'https://harvest-protegee-symptom.ngrok-free.dev/api/admin/umkm'
+      const UMKM_EXPORT_BASE = `${API_BASE}/admin/umkm`
       try {
         const xlsxPromise = import('xlsx')
         const token = this.getAuthToken()
@@ -978,7 +980,7 @@ export default {
         try {
           this.exportProgress = 'Meminta file ke server...'
           const query = this.buildExportQuery()
-          const expRes = await fetch(`${API_BASE}/export?${query}`, { method: 'GET', headers })
+          const expRes = await fetch(`${UMKM_EXPORT_BASE}/export?${query}`, { method: 'GET', headers })
           const ctype = (expRes.headers.get('content-type') || '').toLowerCase()
 
           if (expRes.status === 401) {
@@ -1049,7 +1051,7 @@ export default {
           return q.toString()
         }
         const fetchPage = async (page, perPage) => {
-          const res = await fetch(`${API_BASE}?${buildQuery(page, perPage)}`, { method: 'GET', headers: jsonHeaders })
+          const res = await fetch(`${UMKM_EXPORT_BASE}?${buildQuery(page, perPage)}`, { method: 'GET', headers: jsonHeaders })
           if (!res.ok) throw new Error(`Gagal mengambil data (status ${res.status})`)
           return res.json()
         }
@@ -1127,7 +1129,7 @@ export default {
           const token = this.getAuthToken()
           const headers = { 'Accept': 'application/json', 'ngrok-skip-browser-warning': '69420' }
           if (token) headers['Authorization'] = `Bearer ${token}`
-          const res = await fetch(`https://harvest-protegee-symptom.ngrok-free.dev/api/admin/umkm/${item.id}?ngrok-skip-browser-warning=69420`, { method: 'GET', headers })
+          const res = await fetch(`${API_BASE}/admin/umkm/${item.id}?ngrok-skip-browser-warning=69420`, { method: 'GET', headers })
           if (res.ok) {
             const j = await res.json()
             if (j.data) d = j.data

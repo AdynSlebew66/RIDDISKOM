@@ -315,6 +315,8 @@
 </template>
 
 <script>
+import { API_BASE } from '../config/api'
+
 export default {
   name: 'UmkmPublicView',
   data() {
@@ -622,11 +624,11 @@ export default {
 
     async fetchDataForTab(tabId, forceFetch = false) {
       if (tabId === 'sektor' && (forceFetch || !this.sektorRaw.length)) {
-        await this.fetchApi('https://harvest-protegee-symptom.ngrok-free.dev/api/statistik/sektor', (data) => {
+        await this.fetchApi(`${API_BASE}/statistik/sektor`, (data) => {
           this.sektorRaw = data || []
         })
       } else if ((tabId === 'kelurahan' || tabId === 'kecamatan') && (forceFetch || !this.wilayahRaw.length)) {
-        await this.fetchApi('https://harvest-protegee-symptom.ngrok-free.dev/api/statistik/wilayah', (data) => {
+        await this.fetchApi(`${API_BASE}/statistik/wilayah`, (data) => {
           const list = data || []
 
           this.wilayahRaw = list.map(item => {
@@ -657,11 +659,11 @@ export default {
           }
         })
       } else if (tabId === 'tenaga-kerja' && (forceFetch || !this.tenagaKerjaRaw?.grafik_kecamatan?.length)) {
-        await this.fetchApi('https://harvest-protegee-symptom.ngrok-free.dev/api/statistik/tenaga-kerja', (data) => {
+        await this.fetchApi(`${API_BASE}/statistik/tenaga-kerja`, (data) => {
           this.tenagaKerjaRaw = data || { total_keseluruhan: 0, grafik_kecamatan: [] }
         })
       } else if (tabId === 'rasio-kewirausahaan' && (forceFetch || !this.rasioRaw.length)) {
-        await this.fetchApi('https://harvest-protegee-symptom.ngrok-free.dev/api/statistik/rasio-kewirausahaan', (data) => {
+        await this.fetchApi(`${API_BASE}/statistik/rasio-kewirausahaan`, (data) => {
           this.rasioRaw = data || []
         })
       }
