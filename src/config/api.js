@@ -22,3 +22,38 @@ export const API_BASE = String(envBase || DEFAULT_API_BASE).replace(/\/+$/, '')
 
 // Nilai header untuk melewati halaman peringatan ngrok pada request API.
 export const NGROK_SKIP_HEADER = '69420'
+
+// Host backend (tanpa path), dipakai untuk mengenali URL file/thumbnail.
+const API_HOST = (() => {
+  try {
+    return new URL(API_BASE).hostname
+  } catch (e) {
+    return ''
+  }
+})()
+
+function isLocalHost() {
+  if (typeof window === 'undefined' || !window.location) return false
+  const host = window.location.hostname
+  return host === 'localhost' || host === '127.0.0.1' || host === '::1'
+}
+
+// URL gambar thumbnail yang aman dipakai di <img>.
+//
+// Tag <img> tidak bisa mengirim header "ngrok-skip-browser-warning", sehingga
+// ngrok membalas halaman peringatan HTML dan browser memblokirnya
+// (ERR_BLOCKED_BY_ORB). Di server (Vercel) gambar diambil lewat function
+// /api/thumb yang menambahkan header tersebut. Di localhost tetap memakai URL
+// asli supaya `npm run dev` tidak butuh function.
+export function thumbSrc(url) {
+  if (!url) return ''
+  let parsed
+  try {
+    parsed = new URL(url, typeof window !== 'undefined' ? window.location.origin : undefined)
+  } catch (e) {
+    return url
+  }
+  if (parsed.hostname !== API_HOST) return url
+  if (isLocalHost()) return url
+  return `/api/thumb?url=${encodeURIComponent(url)}`
+}

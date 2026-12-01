@@ -138,7 +138,7 @@
                       <span class="inf-thumb" :class="`inf-thumb--${row.kategori}`">
                         <img
                           v-if="row.thumbnail_url && !brokenThumbs[row.id]"
-                          :src="row.thumbnail_url"
+                          :src="thumbSrc(row.thumbnail_url)"
                           :alt="row.judul"
                           loading="lazy"
                           @error="markThumbBroken(row.id)"
@@ -448,6 +448,7 @@ import {
   fmtDate,
   isPublished
 } from './informasiAdminApi'
+import { thumbSrc } from '../../config/api'
 
 const MAX_FILE = 2 * 1024 * 1024
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
@@ -611,6 +612,7 @@ export default {
     bidangLabel,
     kategoriIcon,
     isPublished,
+    thumbSrc,
     fmtNum(value) {
       return new Intl.NumberFormat('id-ID').format(Number(value) || 0)
     },
@@ -722,8 +724,8 @@ export default {
         bidang: row.bidang || '',
         thumbnail: null
       }
-      this.existingThumbnailUrl = row.thumbnail_url || ''
-      this.previewUrl = row.thumbnail_url || ''
+      this.existingThumbnailUrl = row.thumbnail_url ? thumbSrc(row.thumbnail_url) : ''
+      this.previewUrl = this.existingThumbnailUrl
       this.formError = ''
       this.fieldErrors = {}
       this.formOpen = true

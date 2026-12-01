@@ -9,7 +9,7 @@
 // - Angka yang tidak tersedia dibiarkan kosong (null), bukan 0.
 // =========================================================
 
-import { API_BASE } from '../../config/api'
+import { API_BASE, thumbSrc } from '../../config/api'
 
 export const PORTAL_API_BASE = API_BASE
 const NGROK_HEADER = '69420'
@@ -235,7 +235,7 @@ export function toInformasiCard(item = {}) {
     desc: item.ringkasan || '',
     tag: kategori.toUpperCase(),
     date: item.tanggal ? fmtDateLong(item.tanggal) : '',
-    image: item.thumbnail_url || null,
+    image: item.thumbnail_url ? thumbSrc(item.thumbnail_url) : null,
     link: item.url_instagram || null,
     source: item.bidang || null
   }
