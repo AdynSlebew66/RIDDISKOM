@@ -19,6 +19,8 @@
         <p class="ds-page-sub">Dokumentasi foto kegiatan pemberdayaan dan pembinaan.</p>
       </header>
 
+      <UmkmSubnav active="galeri" />
+
       <div v-if="loading" class="ds-loading ds-mt-24">
         <span class="ds-spin"></span>
         Memuat galeri kegiatan...
@@ -104,6 +106,7 @@
 
 <script>
 import PortalPublicLayout from '../public/PortalPublicLayout.vue'
+import UmkmSubnav from './UmkmSubnav.vue'
 import {
   getGaleriPublik,
   galeriFotoList,
@@ -112,7 +115,7 @@ import {
 
 export default {
   name: 'UmkmGaleriView',
-  components: { PortalPublicLayout },
+  components: { PortalPublicLayout, UmkmSubnav },
   data() {
     return {
       loading: true,

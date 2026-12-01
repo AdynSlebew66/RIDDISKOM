@@ -169,19 +169,20 @@
           <div class="ph-section-head">
             <div>
               <span class="ds-eyebrow">Layanan</span>
-              <h2 class="ds-section-title">Layanan Hubungan Industrial</h2>
+              <h2 class="ds-section-title">Pengaduan Perselisihan</h2>
               <p class="ds-section-sub">
-                Enam layanan pembinaan hubungan industrial dan jaminan sosial.
+                Satu layanan hubungan industrial: penyampaian pengaduan perselisihan
+                hubungan industrial.
               </p>
             </div>
-            <button class="ds-btn ds-btn--outline ds-btn--sm" type="button" @click="go('/phijs/layanan')">
-              Semua layanan
+            <button class="ds-btn ds-btn--outline ds-btn--sm" type="button" @click="go('/pengaduan/lacak')">
+              Lacak pengaduan
             </button>
           </div>
 
           <div class="ph-service-grid">
             <button
-              v-for="service in services.slice(0, 3)"
+              v-for="service in services"
               :key="service.key"
               class="ph-service-card"
               type="button"
@@ -251,40 +252,10 @@ import {
 
 const SERVICES = [
   {
-    key: 'serikat',
+    key: 'perselisihan',
     no: '01',
-    title: 'Pendaftaran Serikat',
-    desc: 'Pencatatan serikat pekerja/federasi di wilayah kota.'
-  },
-  {
-    key: 'pkb',
-    no: '02',
-    title: 'Perjanjian Kerja Bersama',
-    desc: 'Fasilitasi penyusunan dan pendaftaran PKB.'
-  },
-  {
-    key: 'mediasi',
-    no: '03',
-    title: 'Mediasi Perselisihan',
-    desc: 'Permohonan mediasi perselisihan hak dan kepentingan.'
-  },
-  {
-    key: 'jamsos',
-    no: '04',
-    title: 'Jaminan Sosial',
-    desc: 'Pendataan kepesertaan BPJS Ketenagakerjaan.'
-  },
-  {
-    key: 'kecelakaan',
-    no: '05',
-    title: 'Laporan Kecelakaan Kerja',
-    desc: 'Pelaporan dan pendampingan kasus kecelakaan kerja.'
-  },
-  {
-    key: 'konsultasi',
-    no: '06',
-    title: 'Konsultasi HI',
-    desc: 'Konsultasi hubungan industrial pekerja dan pengusaha.'
+    title: 'Pengaduan Perselisihan',
+    desc: 'Sampaikan perselisihan hubungan industrial untuk ditindaklanjuti petugas.'
   }
 ]
 

@@ -17,9 +17,6 @@
           <button class="ds-btn ds-btn--primary" type="button" @click="go('/sekretariat/struktur')">
             Lihat Struktur Data Pegawai
           </button>
-          <button class="ds-btn ds-btn--ghost-light" type="button" @click="go('/sekretariat/layanan')">
-            Layanan Sekretariat
-          </button>
         </div>
       </div>
       <div class="sek-hero-curve"></div>
@@ -169,22 +166,6 @@
               Lihat Struktur Organisasi
             </button>
           </div>
-        </section>
-
-        <section class="sek-cta">
-          <div>
-            <h2>Layanan Bidang Sekretariat</h2>
-            <p>
-              Ringkasan pegawai ASN dan tautan menuju struktur organisasi lengkap.
-            </p>
-          </div>
-          <button class="ds-btn ds-btn--navy" type="button" @click="go('/sekretariat/layanan')">
-            Buka Layanan
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </button>
         </section>
       </template>
     </main>

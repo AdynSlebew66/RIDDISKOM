@@ -19,6 +19,8 @@
         <p class="ds-page-sub">Kegiatan pelatihan dan workshop yang terbuka untuk pendaftaran.</p>
       </header>
 
+      <UmkmSubnav active="kegiatan" />
+
       <div v-if="loading" class="ds-loading ds-mt-24">
         <span class="ds-spin"></span>
         Memuat jadwal kegiatan...
@@ -92,6 +94,7 @@
 
 <script>
 import PortalPublicLayout from '../public/PortalPublicLayout.vue'
+import UmkmSubnav from './UmkmSubnav.vue'
 import {
   getJadwalPublik,
   fmtDateLong,
@@ -101,7 +104,7 @@ import {
 
 export default {
   name: 'UmkmJadwalView',
-  components: { PortalPublicLayout },
+  components: { PortalPublicLayout, UmkmSubnav },
   data() {
     return {
       loading: true,

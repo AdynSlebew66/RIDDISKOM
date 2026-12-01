@@ -25,6 +25,8 @@
         </p>
       </header>
 
+      <UmkmSubnav active="layanan" />
+
       <div v-if="loading" class="ds-loading ds-mt-20">
         <span class="ds-spin"></span>
         Memuat ringkasan Usaha Mikro...
@@ -127,6 +129,7 @@
 
 <script>
 import PortalPublicLayout from '../public/PortalPublicLayout.vue'
+import UmkmSubnav from './UmkmSubnav.vue'
 import {
   getRasioKewirausahaan,
   getTenagaKerja,
@@ -138,7 +141,7 @@ import {
 
 export default {
   name: 'UmkmLayananView',
-  components: { PortalPublicLayout },
+  components: { PortalPublicLayout, UmkmSubnav },
   data() {
     return {
       loading: true,

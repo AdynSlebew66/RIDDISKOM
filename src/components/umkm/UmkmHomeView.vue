@@ -24,6 +24,10 @@
       <div class="um-hero-curve"></div>
     </section>
 
+    <div class="ds-container">
+      <UmkmSubnav active="data" after-hero />
+    </div>
+
     <main class="ds-container um-body">
       <div v-if="loading" class="ds-loading">
         <span class="ds-spin"></span>
@@ -638,6 +642,7 @@
 
 <script>
 import PortalPublicLayout from '../public/PortalPublicLayout.vue'
+import UmkmSubnav from './UmkmSubnav.vue'
 import {
   getRasioKewirausahaan,
   getTenagaKerja,
@@ -667,7 +672,7 @@ const YEAR_END = 2026
 
 export default {
   name: 'UmkmHomeView',
-  components: { PortalPublicLayout },
+  components: { PortalPublicLayout, UmkmSubnav },
   data() {
     return {
       loading: true,

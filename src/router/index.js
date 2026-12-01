@@ -19,7 +19,6 @@ import TataTertibPegawaiView from '../components/profil/TataTertibPegawaiView.vu
 import KodeEtikPegawaiView from '../components/profil/KodeEtikPegawaiView.vue'
 import ProfilPlaceholderView from '../components/profil/ProfilPlaceholderView.vue'
 import SekretariatHomeView from '../components/sekretariat/SekretariatHomeView.vue'
-import SekretariatLayananView from '../components/sekretariat/SekretariatLayananView.vue'
 import SekretariatStrukturView from '../components/sekretariat/SekretariatStrukturView.vue'
 import SekretariatAdminDashboard from '../components/sekretariat/admin/SekretariatAdminDashboard.vue'
 import SekretariatAdminDataView from '../components/sekretariat/admin/SekretariatAdminDataView.vue'
@@ -34,7 +33,6 @@ import P3tkAdminPmiView from '../components/p3tk/admin/P3tkAdminPmiView.vue'
 import P3tkAdminDitempatkanView from '../components/p3tk/admin/P3tkAdminDitempatkanView.vue'
 import P3tkAdminBkkView from '../components/p3tk/admin/P3tkAdminBkkView.vue'
 import PhijsHomeView from '../components/phijs/PhijsHomeView.vue'
-import PhijsLayananView from '../components/phijs/PhijsLayananView.vue'
 import PhijsDashboardView from '../components/phijs/PhijsDashboardView.vue'
 import PhijsTenagaKerjaView from '../components/phijs/PhijsTenagaKerjaView.vue'
 import PhijsKlasifikasiView from '../components/phijs/PhijsKlasifikasiView.vue'
@@ -119,8 +117,7 @@ const routes = [
   },
   {
     path: '/sekretariat/layanan',
-    name: 'SekretariatLayanan',
-    component: SekretariatLayananView
+    redirect: '/sekretariat'
   },
   {
     path: '/sekretariat/struktur',
@@ -215,8 +212,7 @@ const routes = [
   },
   {
     path: '/phijs/layanan',
-    name: 'PhijsPublicLayanan',
-    component: PhijsLayananView
+    redirect: '/pengaduan'
   },
   {
     path: '/phijs/dashboard',

@@ -4,7 +4,7 @@
       <div class="ph-crumb">
         <button type="button" @click="go('/')">Beranda</button>
         <span>/</span>
-        <button type="button" @click="go('/phijs/layanan')">Layanan</button>
+        <button type="button" @click="go('/phijs')">PHIJS</button>
         <span>/</span>
         <button type="button" @click="go('/pengaduan')">Pengaduan</button>
         <span>/</span>

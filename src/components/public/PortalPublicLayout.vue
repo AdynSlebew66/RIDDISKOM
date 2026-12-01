@@ -2,13 +2,28 @@
   <div class="ds-page portal-public">
     <header class="pp-header" :class="{ 'pp-header--dark': variant === 'dark' }">
       <div class="ds-container pp-header-inner">
-        <button class="pp-brand" type="button" @click="go('/')">
-          <img
-            class="pp-brand-logo"
-            :src="brandLogo"
-            alt="DISKOPUMKER Kota Banjarmasin"
-          />
-        </button>
+        <div class="pp-header-left">
+          <button class="pp-brand" type="button" @click="go('/')">
+            <img
+              class="pp-brand-logo"
+              :src="brandLogo"
+              alt="DISKOPUMKER Kota Banjarmasin"
+            />
+          </button>
+          <button
+            v-if="showBack"
+            class="pp-back"
+            type="button"
+            aria-label="Kembali ke dashboard utama publik"
+            @click="go('/')"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span>Kembali</span>
+          </button>
+        </div>
 
         <button
           v-if="isDashboardAwal"
@@ -148,6 +163,18 @@ export default {
     isDashboardAwal() {
       return this.$route.path === '/'
     },
+    // Tombol kembali hanya di halaman dashboard tiap bidang, bukan di
+    // subhalaman yang sudah punya breadcrumb "Kembali" sendiri.
+    showBack() {
+      return [
+        '/sekretariat',
+        '/koperasi',
+        '/umkm',
+        '/p3tk',
+        '/blk',
+        '/phijs'
+      ].includes(this.$route.path)
+    },
     currentKey() {
       if (this.active) return this.active
       const path = this.$route.path
@@ -210,6 +237,41 @@ export default {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+}
+
+.pp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.pp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  padding: 6px 0;
+  color: var(--ds-text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.pp-back:hover {
+  color: var(--ds-red);
+}
+
+.pp-header--dark .pp-back {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.pp-header--dark .pp-back:hover {
+  color: #ffffff;
 }
 
 .pp-brand {
