@@ -136,6 +136,37 @@
           {{ fmtNum(selisihSnapshot) }} antara snapshot rasio dan katalog wilayah berasal dari
           perbedaan sumber data, bukan kesalahan hitung.
         </p>
+
+        <section class="uma-quick">
+          <div class="uma-quick-head">
+            <h2 class="ds-section-title">Kelola Konten Usaha Mikro</h2>
+            <p class="ds-section-sub">Kegiatan dan dokumentasi foto yang tampil di situs publik.</p>
+          </div>
+          <div class="uma-quick-grid">
+            <button class="uma-quick-card" type="button" @click="go('/admin/jadwal')">
+              <span class="uma-quick-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </span>
+              <span class="uma-quick-copy">
+                <span class="uma-quick-title">Jadwal Kegiatan</span>
+                <span class="uma-quick-desc">Atur jadwal pelatihan dan tautan pendaftaran.</span>
+              </span>
+              <svg class="uma-quick-arrow" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <button class="uma-quick-card" type="button" @click="go('/admin/kegiatan')">
+              <span class="uma-quick-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </span>
+              <span class="uma-quick-copy">
+                <span class="uma-quick-title">Galeri Kegiatan</span>
+                <span class="uma-quick-desc">
+                  {{ galeri.length ? `${fmtNum(galeri.length)} kegiatan terpublikasi` : 'Tambah dokumentasi foto kegiatan.' }}
+                </span>
+              </span>
+              <svg class="uma-quick-arrow" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+        </section>
       </template>
     </main>
   </AdminLayout>

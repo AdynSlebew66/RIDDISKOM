@@ -6,7 +6,7 @@
           <h1 class="uma-title">Jadwal Kegiatan</h1>
           <p class="uma-sub">
             Jadwal pelatihan dan workshop yang tampil di halaman publik
-            <code>/umkm/jadwal</code>.
+            <code>/jadwal</code>.
           </p>
         </div>
         <div class="uma-actions">

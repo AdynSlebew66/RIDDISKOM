@@ -33,14 +33,15 @@
 
       <template v-else>
         <div v-if="kegiatan.length" class="um-galeri-grid">
-          <article v-for="(row, index) in kegiatan" :key="row.id" class="um-galeri-card">
+          <article v-for="row in kegiatan" :key="row.id" class="um-galeri-card">
             <div class="um-galeri-cover">
               <img
                 v-if="cover(row)"
                 :src="cover(row)"
                 :alt="row.judul_kegiatan || 'Foto kegiatan'"
                 loading="lazy"
-                @error="markBroken(index)"
+                referrerpolicy="no-referrer"
+                @error="onCoverError(row)"
               />
               <div v-else class="um-galeri-placeholder">
                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -87,7 +88,7 @@
 
     <div v-if="lightbox.open" class="um-lightbox" @click.self="closeLightbox">
       <div class="um-lightbox-inner">
-        <img :src="lightbox.urls[lightbox.index]" :alt="lightbox.title" />
+        <img :src="lightbox.urls[lightbox.index]" :alt="lightbox.title" referrerpolicy="no-referrer" />
         <div class="um-lightbox-bar">
           <span>{{ lightbox.title }}</span>
           <span>
@@ -110,6 +111,7 @@ import UmkmSubnav from './UmkmSubnav.vue'
 import {
   getGaleriPublik,
   galeriFotoList,
+  galeriFotoCandidates,
   fmtDateRange
 } from './umkmApi'
 
@@ -121,7 +123,9 @@ export default {
       loading: true,
       error: '',
       kegiatan: [],
-      broken: {},
+      // Berapa kali gambar sampul gagal dimuat per kegiatan; dipakai untuk
+      // pindah ke URL cadangan sebelum menampilkan placeholder.
+      coverTry: {},
       lightbox: {
         open: false,
         title: '',
@@ -141,16 +145,24 @@ export default {
   },
   methods: {
     fmtDateRange,
+    candidates(row) {
+      return galeriFotoCandidates(row)
+    },
     photos(row) {
       return galeriFotoList(row)
     },
     cover(row) {
-      if (this.broken[row.id]) return ''
-      return this.photos(row)[0] || ''
+      const group = this.candidates(row)[0] || []
+      const index = this.coverTry[row.id] || 0
+      return group[index] || ''
     },
-    markBroken(index) {
-      const row = this.kegiatan[index]
-      if (row) this.broken = { ...this.broken, [row.id]: true }
+    onCoverError(row) {
+      const group = this.candidates(row)[0] || []
+      const next = (this.coverTry[row.id] || 0) + 1
+      this.coverTry = {
+        ...this.coverTry,
+        [row.id]: Math.min(next, group.length)
+      }
     },
     openLightbox(row, index) {
       const urls = this.photos(row)

@@ -117,8 +117,8 @@ const SECTIONS = {
         { to: '/admin/umkm', label: 'Dashboard', icon: ICON_DASHBOARD },
         { to: '/admin/data', label: 'Data UMKM', icon: ICON_DATABASE },
         { to: '/admin/rasio', label: 'Rasio Kewirausahaan', icon: ICON_CHART },
-        { to: '/admin/jadwal', label: 'Jadwal', icon: ICON_CALENDAR },
-        { to: '/admin/kegiatan', label: 'Galeri', icon: ICON_IMAGE }
+        { to: '/admin/jadwal', label: 'Jadwal Kegiatan', icon: ICON_CALENDAR },
+        { to: '/admin/kegiatan', label: 'Galeri Kegiatan', icon: ICON_IMAGE }
       ]
     },
     KONTEN_SECTION

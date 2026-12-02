@@ -412,15 +412,54 @@ export function shortJenis(value) {
   return text
 }
 
-// Foto galeri: pakai foto_direct_url, lalu turunkan URL langsung dari
-// tautan Google Drive bila server tidak mengirimkannya.
+// Foto galeri disimpan sebagai tautan Google Drive.
+//
+// Tautan `drive.google.com/uc?export=view&id=...` sudah tidak bisa dipakai
+// di tag <img> (ditolak Google / diblokir browser), sehingga foto tampil
+// kosong. Endpoint `drive.google.com/thumbnail?id=...&sz=w1600` masih bisa
+// dimuat langsung oleh browser dan ukurannya sudah diperkecil server Google.
+const DRIVE_THUMB_SIZE = 'w1600'
+
+// Ambil ID berkas dari berbagai bentuk tautan Drive:
+//   /file/d/<id>/view?usp=sharing
+//   open?id=<id>
+//   uc?export=view&id=<id>
+//   drive.google.com/thumbnail?id=<id>&sz=w1600
+export function driveFileId(value) {
+  const raw = String(value || '')
+  const match =
+    raw.match(/\/file\/d\/([A-Za-z0-9_-]{10,})/) ||
+    raw.match(/[?&]id=([A-Za-z0-9_-]{10,})/) ||
+    raw.match(/\/d\/([A-Za-z0-9_-]{10,})/)
+  return match ? match[1] : ''
+}
+
+// URL gambar yang dikenal baik oleh browser untuk sebuah tautan Drive.
+export function driveImageUrl(value, size = DRIVE_THUMB_SIZE) {
+  const id = driveFileId(value)
+  if (!id) return ''
+  return `https://drive.google.com/thumbnail?id=${id}&sz=${size}`
+}
+
+// Kandidat URL untuk satu foto, urut dari yang paling ringan.
+// Kandidat kedua dipakai bila Google menolak yang pertama.
+export function fotoCandidates(item) {
+  if (!item) return []
+  const raw = String(item.foto_url || item.foto_direct_url || '')
+  const id = driveFileId(raw)
+  if (id) {
+    return [
+      `https://drive.google.com/thumbnail?id=${id}&sz=${DRIVE_THUMB_SIZE}`,
+      `https://lh3.googleusercontent.com/d/${id}=${DRIVE_THUMB_SIZE}`
+    ]
+  }
+  return [raw].filter(Boolean)
+}
+
+// URL tampil utama sebuah foto galeri (dipakai panel admin maupun publik).
 export function fotoDirectUrl(item) {
-  if (!item) return ''
-  if (item.foto_direct_url) return item.foto_direct_url
-  const raw = String(item.foto_url || '')
-  const match = raw.match(/\/file\/d\/([^/]+)/) || raw.match(/[?&]id=([^&]+)/)
-  if (match) return `https://drive.google.com/uc?export=view&id=${match[1]}`
-  return raw
+  const list = fotoCandidates(item)
+  return list[0] || ''
 }
 
 export function fotoUrlList(row) {
@@ -433,8 +472,21 @@ export function galeriFotoList(row) {
   if (!row) return []
   const list = Array.isArray(row.galeris) ? row.galeris : []
   const urls = list.map((g) => fotoDirectUrl(g)).filter(Boolean)
-  if (!urls.length && row.foto_direct_url) urls.push(String(row.foto_direct_url))
+  if (!urls.length && row.foto_url) urls.push(fotoDirectUrl(row))
   return urls
+}
+
+// Daftar kandidat per foto (array dua tingkat) untuk kegiatan galeri, supaya
+// tampilan bisa pindah ke kandidat berikutnya saat gambar gagal dimuat.
+export function galeriFotoCandidates(row) {
+  if (!row) return []
+  const list = Array.isArray(row.galeris) ? row.galeris : []
+  const groups = list.map((g) => fotoCandidates(g)).filter((g) => g.length)
+  if (!groups.length) {
+    const single = fotoCandidates(row)
+    if (single.length) groups.push(single)
+  }
+  return groups
 }
 
 export function todayISO() {

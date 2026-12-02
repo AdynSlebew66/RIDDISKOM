@@ -55,8 +55,27 @@
             <tbody>
               <tr v-for="row in rows" :key="row.id">
                 <td>
-                  <div class="uma-name">{{ row.judul_kegiatan || 'Kegiatan tanpa judul' }}</div>
-                  <div class="uma-name-sub">{{ fotoSummary(row) }}</div>
+                  <div class="uma-kegiatan-cell">
+                    <span class="uma-kegiatan-thumb">
+                      <img
+                        v-if="cover(row)"
+                        :src="cover(row)"
+                        alt=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                        @error="markBroken(row)"
+                      />
+                      <svg v-else xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <polyline points="21 15 16 10 5 21" />
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="uma-name">{{ row.judul_kegiatan || 'Kegiatan tanpa judul' }}</div>
+                      <div class="uma-name-sub">{{ fotoSummary(row) }}</div>
+                    </div>
+                  </div>
                 </td>
                 <td class="uma-muted">{{ fmtDateRange(row.tanggal_mulai, row.tanggal_selesai) }}</td>
                 <td class="uma-num">{{ fmtNum(fotoCount(row)) }}</td>
@@ -139,9 +158,21 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               Tambah baris foto
             </button>
+
+            <div v-if="formPreview.length" class="uma-photo-list uma-photo-list--preview">
+              <img
+                v-for="(item, i) in formPreview"
+                :key="i"
+                class="uma-photo-thumb"
+                :src="item.src"
+                :alt="`Pratinjau foto ${i + 1}`"
+                referrerpolicy="no-referrer"
+                @error="onPreviewError(item)"
+              />
+            </div>
             <p class="uma-hint">
               Thumbnail publik memakai URL langsung turunan Drive. Pastikan berkas dapat
-              diakses publik.
+              diakses publik ("Siapa saja yang memiliki link").
             </p>
           </div>
         </div>
@@ -188,13 +219,15 @@
 
           <div class="ds-detail-section">
             <h4>Foto</h4>
-            <div v-if="fotoUrls(info).length" class="uma-photo-list">
+            <div v-if="infoPhotos.length" class="uma-photo-list">
               <img
-                v-for="(url, i) in fotoUrls(info)"
-                :key="i"
+                v-for="item in infoPhotos"
+                :key="item.i"
                 class="uma-photo-thumb"
-                :src="url"
-                :alt="`Foto ${i + 1}`"
+                :src="item.src"
+                :alt="`Foto ${item.i + 1}`"
+                referrerpolicy="no-referrer"
+                @error="onInfoPhotoError(item)"
               />
             </div>
             <p v-else class="uma-photo-empty">Belum ada foto yang dapat ditampilkan.</p>
@@ -248,7 +281,8 @@ import {
   createKegiatan,
   updateKegiatan,
   deleteKegiatan,
-  galeriFotoList,
+  fotoCandidates,
+  galeriFotoCandidates,
   fotoUrlList,
   fmtNum,
   fmtDate,
@@ -283,7 +317,34 @@ export default {
       deleteOpen: false,
       deleteTarget: null,
       deleteError: '',
-      deleting: false
+      deleting: false,
+      // Kegagalan muat gambar: peta id/index -> kandidat URL berikutnya.
+      thumbTry: {},
+      previewTry: {},
+      infoTry: {}
+    }
+  },
+  computed: {
+    // Pratinjau langsung untuk tiap tautan foto di form.
+    formPreview() {
+      const out = []
+      ;(this.form.foto_urls || []).forEach((raw, index) => {
+        const srcs = fotoCandidates({ foto_url: String(raw || '').trim() })
+        if (!srcs.length) return
+        const tryIndex = this.previewTry[index] || 0
+        if (srcs[tryIndex]) {
+          out.push({ index, tryIndex, src: srcs[tryIndex] })
+        }
+      })
+      return out
+    },
+    infoPhotos() {
+      return galeriFotoCandidates(this.info)
+        .map((srcs, i) => {
+          const tryIndex = this.infoTry[i] || 0
+          return { i, tryIndex, src: srcs[tryIndex] }
+        })
+        .filter((item) => item.src)
     }
   },
   async created() {
@@ -310,8 +371,24 @@ export default {
       const list = Array.isArray(row && row.galeris) ? row.galeris : []
       return list.length
     },
-    fotoUrls(row) {
-      return galeriFotoList(row)
+    candidates(row) {
+      return galeriFotoCandidates(row)
+    },
+    // Sampul baris tabel: kandidat pertama, pindah ke cadangan bila gagal.
+    cover(row) {
+      const group = this.candidates(row)[0] || []
+      return group[this.thumbTry[row.id] || 0] || ''
+    },
+    markBroken(row) {
+      const group = this.candidates(row)[0] || []
+      const next = (this.thumbTry[row.id] || 0) + 1
+      this.thumbTry = { ...this.thumbTry, [row.id]: Math.min(next, group.length) }
+    },
+    onPreviewError(item) {
+      this.previewTry = { ...this.previewTry, [item.index]: item.tryIndex + 1 }
+    },
+    onInfoPhotoError(item) {
+      this.infoTry = { ...this.infoTry, [item.i]: item.tryIndex + 1 }
     },
     fotoSummary(row) {
       const count = this.fotoCount(row)
@@ -338,6 +415,7 @@ export default {
       this.editingId = null
       this.form = EMPTY_FORM()
       this.formError = ''
+      this.previewTry = {}
       this.formOpen = true
     },
     openEdit(row) {
@@ -352,6 +430,7 @@ export default {
         foto_urls: urls.length ? urls : ['']
       }
       this.formError = ''
+      this.previewTry = {}
       this.formOpen = true
     },
     closeForm() {
@@ -418,6 +497,7 @@ export default {
     },
     openInfo(row) {
       this.info = row || {}
+      this.infoTry = {}
       this.infoOpen = true
     },
     closeInfo() {

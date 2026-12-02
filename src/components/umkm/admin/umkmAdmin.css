@@ -367,6 +367,41 @@
   background: #eef2f8;
 }
 
+/* Sel judul di tabel kegiatan: sampul kecil + teks. */
+.uma-kegiatan-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.uma-kegiatan-thumb {
+  flex: none;
+  width: 46px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid var(--ds-line);
+  background: #eef2f8;
+  color: var(--ds-muted-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.uma-kegiatan-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.uma-photo-list--preview {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ds-line);
+}
+
 .uma-photo-empty {
   font-size: 10.5px;
   color: var(--ds-muted-2);
@@ -593,4 +628,77 @@
   .uma-link-cell {
     max-width: 100%;
   }
+}
+
+/* ---------- Pintasan kelola konten di dasbor ---------- */
+.uma-quick {
+  margin-top: 24px;
+}
+
+.uma-quick-head {
+  margin-bottom: 12px;
+}
+
+.uma-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.uma-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--ds-line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.uma-quick-card:hover {
+  border-color: var(--ds-navy);
+  box-shadow: 0 6px 18px rgba(19, 35, 61, 0.08);
+  transform: translateY(-1px);
+}
+
+.uma-quick-icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #eef2f8;
+  color: var(--ds-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uma-quick-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.uma-quick-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+
+.uma-quick-desc {
+  font-size: 11px;
+  color: var(--ds-muted);
+  line-height: 1.45;
+}
+
+.uma-quick-arrow {
+  flex: none;
+  color: var(--ds-muted-2);
 }
