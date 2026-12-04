@@ -242,7 +242,9 @@ export default {
     openUrl(url) {
       if (!url) return
       if (url.startsWith('http://') || url.startsWith('https://')) {
-        window.open(url, '_blank')
+        // noopener + noreferrer: halaman tujuan tidak boleh mengakses
+        // window.opener (mencegah tabnabbing) dan tidak menerima referer.
+        window.open(url, '_blank', 'noopener,noreferrer')
       } else {
         this.$router.push(url)
       }
